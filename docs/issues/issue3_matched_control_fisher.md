@@ -1,0 +1,10 @@
+**Proposal: subfield-matched comparator roster for the §4.2 Fisher test (and a PR using the repo's own frozen JSON).**
+
+The paper is admirably candid here: p = 0.0087912 is an "exact directional check on this specific roster", n_W = 4 non-Soviet comparators, and the author's own sensitivity table shows p → 0.0812 if one comparator loses a citation and p = 0.0707 at n_W = 6. I re-derived all of it exactly (math.comb), so the arithmetic is not in question — the *design* is: the comparator roster is backprop-adjacent, so the test partly measures "how cited is the deep-learning canon", not "are Soviet pioneers under-cited relative to peers".
+
+**Matched-control design (this is the missing state-matched null):**
+1. For each Soviet pioneer in the 48-roster, pick the nearest non-Soviet contemporary in the *same subfield and career window* (e.g. kernel-methods: Aizerman/Rozonoer ↔ Cover/Hart 1967; filtering: Stratonovich ↔ Kalman/Bucy; GMDH ↔ Ivakhnenko-vs-early-regression-tree peers; VC: Vapnik ↔ the VC-adjacent Western comparators already in the roster; momentum: Polyak ↔ Western optimization peers of the same window).
+2. Recompute the one-sided hypergeometric on the ~96-name roster against the Hinton/LeCun/Bengio reference sets.
+3. If p stays < 0.05 → the claim survives the matched null; if p ≥ 0.05 → the headline should be restated as roster-specific (the paper's own caveat becomes load-bearing rather than a footnote).
+
+**Feasibility note:** this can run fully offline against `data/LeCun_Bengio_OpenAlex_Raw_Audit_2026-12-14.json` + `godfathers_scientific_audit.json` already in this repo — no API access needed. I've started the matched roster in our fork-of-record: https://github.com/vikingdude81/hidden-soviet-ai-lane (`probes/hsa_b/b_a4/`, pre-registration: `docs/PREREG_HSA_BATTERY_2026-12-24.md`). Happy to open a PR with the matched roster + recomputed test under your stdlib+numpy standard once you've had a look — and to fold in any objection to the matching rule first (the matching rule is the part that could be contested, so I'd rather agree it here than after a PR).

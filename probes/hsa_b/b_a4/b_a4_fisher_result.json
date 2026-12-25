@@ -1,0 +1,36 @@
+{
+ "N": 52,
+ "K": 17,
+ "comparators_cited": [
+  "Fukushima",
+  "Schmidhuber",
+  "Werbos"
+ ],
+ "p_union": null,
+ "leave_one_out": [
+  [
+   "Fukushima",
+   51,
+   16,
+   0.02689075630252101
+  ],
+  [
+   "Linnainmaa",
+   51,
+   17,
+   0.0326530612244898
+  ],
+  [
+   "Schmidhuber",
+   51,
+   16,
+   0.02689075630252101
+  ],
+  [
+   "Werbos",
+   51,
+   16,
+   0.02689075630252101
+  ]
+ ]
+}

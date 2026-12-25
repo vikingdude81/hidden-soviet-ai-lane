@@ -1,0 +1,47 @@
+{
+ "n": 6046,
+ "raw": {
+  "cov90": 0.7484287131988091,
+  "cov50": 0.48180615282831624
+ },
+ "conf0.1_all_global": {
+  "evaluated": 5975,
+  "coverage": 0.915,
+  "mean_log_width": 1.4112
+ },
+ "conf0.1_all_norm": {
+  "evaluated": 5975,
+  "coverage": 0.9565,
+  "mean_log_width": 7.8466
+ },
+ "conf0.1_sane_global": {
+  "evaluated": 5465,
+  "coverage": 0.9096,
+  "mean_log_width": 1.4063
+ },
+ "conf0.1_sane_norm": {
+  "evaluated": 5465,
+  "coverage": 0.9559,
+  "mean_log_width": 8.122
+ },
+ "conf0.5_all_global": {
+  "evaluated": 5975,
+  "coverage": 0.646,
+  "mean_log_width": 1.0051
+ },
+ "conf0.5_all_norm": {
+  "evaluated": 5975,
+  "coverage": 0.609,
+  "mean_log_width": 0.8434
+ },
+ "conf0.5_sane_global": {
+  "evaluated": 5465,
+  "coverage": 0.6408,
+  "mean_log_width": 1.0031
+ },
+ "conf0.5_sane_norm": {
+  "evaluated": 5465,
+  "coverage": 0.6051,
+  "mean_log_width": 0.8672
+ }
+}
