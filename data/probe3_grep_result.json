@@ -1,0 +1,34 @@
+{
+ "sutton_barto_draft_2018jan1": {
+  "chars": 1529231,
+  "omitted_pillars_hits": {
+   "Anokhin": 0,
+   "Pontryagin": 0,
+   "Stratonovich": 0,
+   "Varshavsky": 0,
+   "Vorontsova": 0,
+   "Tsypkin": 0,
+   "Yakubovich": 0,
+   "Krasovsky": 0,
+   "Sragovich": 0,
+   "Dynkin": 0,
+   "Yushkevich": 0
+  },
+  "fair_credit_hits": {
+   "Pavlov": 26,
+   "Tsetlin": 6,
+   "Feldbaum": 2
+  },
+  "momentum_p306_note": "see doc"
+ },
+ "vaswani_2017": {
+  "chars": 39602,
+  "hits": {
+   "Nadaraya": 0,
+   "Aizerman": 0,
+   "Watson": 0,
+   "kernel regression": 0,
+   "Kernel Regression": 0
+  }
+ }
+}

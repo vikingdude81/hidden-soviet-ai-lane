@@ -1,0 +1,2207 @@
+===== PAGE 1 =====
+The Hidden History of Soviet Artificial Intelligence:
+Seven Verbatim Citation Audits, Declassified Cold War Translations,
+and a 6-Axis Archival Coverage Framework (1930–1995)
+Valery Manokhin, PhD, MBA, CQF
+Independent Researcher & Author, The Hidden History of Soviet AI
+https://hiddensovietai.com · https://valeriy.ai
+December 2026
+Copyright & Non-Commercial Research Notice: Copyright (c) 2026 Valery Manokhin. All rights reserved. Released for
+personal reading and non-commercial academic research only; no commercial use or commercial derivatives permitted without
+written permission. Contact: https://valeriy.ai.
+Abstract
+Standard histories of artificial intelligence trace modern machine learning along a nearly unbroken North
+Atlantic trajectory from McCulloch–Pitts (1943) and Dartmouth (1956) through backpropagation (1986),
+deep convolutional networks (1989–1998), reinforcement learning, diffusion models, and Transformers (2017).
+When earlier Soviet mathematical derivations are noted—including the kernel trick (Aizerman et al., 1964),
+Gaussian kernel regression (Nadaraya, 1964), nonlinear conditional Markov filtering (Stratonovich, 1959),
+multilayer backpropagation (Galushkin, 1974), and sequential prototype clustering (Ivakhnenko and Lapa,
+1965)—their omission from Western AI bibliographies is conventionally attributed to an untranslated Russian
+“language barrier” behind the Iron Curtain.
+We test this hypothesis empirically across three independent pillars of primary evidence:
+• Declassified Cold War Intelligence & Public Translation Records. Across 92 primary-source-
+verified Cold War U.S. dossiers (26 CIA FOIA, 20 Dept. of Commerce JPRS, 12 USAF FTD/DTIC, 18
+RAND/DARPA, 11 NASA TT, 5 ONR/DIA/IFAC)—anchored by CIA OSI-SR/64-37 (1964, 48 pioneers
+from open journals; classified until 2018), CIA OSI-STIR/66-29 (1966, profiling Stratonovich), public
+clearinghouse editions JPRS 2696 (June 1960, Moscow’s 1959 BESM automatic differentiation) and JPRS
+37,803 (1966, $6.00 Ivakhnenko–Lapa), and cover-to-cover society journals (SIAM, ISA/Plenum, AMS,
+Pergamon)—52 dated Soviet originals appeared in English in a median of 8 months (mean 12.6, min 3
+months; 7-month median, 9.0-month mean, and 91.9% ≤ 18 months for the 37 publicly circulated
+translations).
+• Seven Verbatim Full-Text Citation Audits. Line-by-line scans of canonical Western AI texts reveal
+systematic disconnection: Transformers/Attention (0/14 papers, 938,165 characters); Reinforcement
+Learning (0/9 Soviet RL pillars across 548 pages of Sutton and Barto 2018; 0 Kantorovich in Bellman
+1957; 1/63 direct Soviet refs in Watkins 1989 dropping Yushkevich and 0/14 in Watkins and Dayan 1992);
+Deep Learning historiography (37/50 pioneers omitted in both Schmidhuber 2015 and Schmidhuber 2022;
+35/48 = 72.9% uncited across 2,104 OpenAlex works and 33,495 resolved references of Hinton, LeCun,
+and Bengio, exact Fisher p = 0.008791); k-Means (0/16 Eastern Bloc references in MacQueen 1967);
+Optimal Filtering (0 Kolmogorov 1941 and 0 Stratonovich 1959 in Kalman 1960); Diffusion SDEs (0/4
+citations to Girsanov, Kantorovich, Skorokhod, Stratonovich, and Pinsker across 107 pages); and Graph
+Neural Networks/Geometric Deep Learning (215 pages, pairing verified fair credit to Weisfeiler–Leman
+and Gromov with 0/5 citations across eight harmonic and topological Soviet pillars).
+• Stratified Archival Coverage Diagnostics, Descriptive Emigration Contrasts & Reproducible
+Checks. We formalize a 6-Axis Stratified Coverage Framework over the Soviet ML Brain archive
+(16,825 works, 14,499 researchers, 27,390 author–work links, 57 institutes across 15/15 republics, 16/16
+subdomains, 0/197 zero-work seed pioneers, 32/48 pre-targeting and 48/48 post-targeting CIA-1964 roster
+recovery, plus frame-conditional Good–Turing mass diagnostic ˆCGT = 71.2% and Chao1 lower bound
+ˆSChao1,bc = 29,041). Descriptive post-1991 emigration contrasts show a 37.8× career-total OpenAlex ratio
+between Vapnik and Chervonenkis, 9.8× for Fukushima vs. LeCun, and up to 461.2× for Galushkin; twelve
+foundational Soviet algorithms are further checked in deterministic pure-NumPy code.
+1
+===== PAGE 2 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 2
+Throughout, we maintain strict attribution boundaries distinguishing structural network disconnection from
+personal plagiarism and explicitly crediting genuine Western and Japanese engineering breakthroughs.
+Keywords: History of Artificial Intelligence; Soviet Cybernetics; Forensic Bibliometrics; Stigler’s Law of
+Eponymy; Declassified CIA Intelligence; Citation Audits; Good–Turing Coverage; Reproducible Computational
+Historiography.
+Primary Subject Classifications: cs.CY (Computers and Society); cs.DL (Digital Libraries); cs.LG (Machine
+Learning); stat.OT (Other Statistics).
+Contents
+1 Introduction and Motivation 3
+2 Declassified Cold War Documentary Evidence 4
+2.1 CIA Scientific Intelligence Report OSI-SR/64-37 (8 September 1964) . . . . . . . . . . . . . . . . 4
+2.2 U.S. Air Force FTD-TT-62-75 (1962) and Department of Commerce JPRS 37,803 (1966) . . . . . 5
+2.3 Cover-to-Cover Western Scientific Society Translation Infrastructure . . . . . . . . . . . . . . . . 6
+2.4 Expanded 92-Dossier Cold War U.S. Intelligence Ledger (1950–1991) . . . . . . . . . . . . . . . . 7
+3 Methodology: Verbatim Citation Auditing and 6-Axis Stratified Archival Coverage 8
+3.1 Six-Stage Deterministic Forensic Citation Audit Protocol . . . . . . . . . . . . . . . . . . . . . . 9
+3.2 6-Axis Stratified Archival Coverage Framework (Rounds 1–4) . . . . . . . . . . . . . . . . . . . . 9
+3.3 Good–Turing Coverage and Chao1 Archival Richness Theorems . . . . . . . . . . . . . . . . . . . 10
+4 Results: All Seven Verbatim Citation Audits 11
+4.1 Audit I: Transformers and Softmax Attention — Nadaraya (Tbilisi, 1964) vs. Fourteen Foundational
+Papers (2013–2021) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+4.2 Audit II: Reinforcement Learning — Pavlov (1927), Yakubovich (1968), Bellman (1957), and the
+548-Page Sutton–Barto Audit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+4.3 Audit III: Deep Learning Canon — Schmidhuber (2015 & 2022) and the 2,104-Paper Turing
+Laureate Audit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+4.4 Audit IV: k-Means, Competitive Learning, and Unsupervised EM Clustering . . . . . . . . . . . 17
+4.5 Audit V: Optimal State Estimation and Filtering — Stratonovich (1959) vs. Kalman (1960) . . . 17
+4.6 Audit VI: Diffusion Models, Reverse-Time SDEs, and Flow Matching (107-Page Verbatim Audit) 18
+4.7 Audit VII: Graph Neural Networks and Geometric Deep Learning (215-Page Verbatim Audit) . . 19
+5 Stigler’s Law of Eponymy and Post-1991 Emigration Contrasts 19
+5.1 Conceptual Multiplicative Visibility Decomposition . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+5.2 Empirical Multipliers, Emigrant vs. Stay-Behind Cohorts, and SFI Stability . . . . . . . . . . . . 20
+6 Reproducible Mathematical and Computational Verification 21
+6.1 Detailed Numerical Tables for Selected Benchmarks (Listings E.1–E.8) . . . . . . . . . . . . . . . 22
+6.2 Reproducible Forensic Bibliometrics Code Harness . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+7 Limitations, Balanced Attribution, and Open Research Agenda 24
+8 Conclusion 25
+===== PAGE 3 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 3
+1 Introduction and Motivation
+Artificial intelligence has become the defining scientific and economic technology of the twenty-first century, yet
+its canonical intellectual history remains remarkably narrow. Standard textbooks, university curricula, and award
+citations overwhelmingly trace modern statistical learning, deep neural architectures, reinforcement learning,
+generative diffusion, and graph neural networks along a North Atlantic lineage running from McCulloch–Pitts
+(1943) and the 1956 Dartmouth workshop through Rosenblatt (1958), Rumelhart et al. (1986), LeCun et al.
+(1989, 1998), Sutton and Barto (2018), and Vaswani et al. (2017).
+Over the past decade, however, scattered mathematical rediscoveries have repeatedly revealed that core
+equations powering contemporary AI appeared in the Soviet Union years or decades before their Western
+canonical adoption. The “kernel trick” mapping nonlinear pattern recognition into reproducing inner-product
+spaces was formalized at Moscow’s Institute of Control Sciences (IPU) in June 1964 (Bashkirov et al., 1964;
+Aizerman et al., 1964), twenty-eight years before kernel Support Vector Machines (Boser et al., 1992). The
+isotropic Gaussian kernel regression operator that is algebraically identical on constant-norm keys and queries
+to scaled dot-product softmax attention was published in Tbilisi, Georgian SSR in 1964 (Nadaraya, 1964),
+fifty-three years before the Transformer (Vaswani et al., 2017). Multilayer polynomial deep learning with
+external validation pruning was demonstrated in Kiev in 1965–1971 (Ivakhnenko and Lapa, 1965; Ivakhnenko,
+1971). Balanced-ternary {−1, 0, +1} computers (Setun) entered serial production at Moscow State University
+in 1958 (Brusentsov, 1962), sixty-six years before 1.58-bit ternary large language models (Ma et al., 2024).
+Conditional nonlinear Markov filtering was derived in Moscow in 1959 (Stratonovich, 1959, 1960) prior to the
+linear-Gaussian Kalman filter (Kalman, 1960). Finitely convergent adaptive reinforcement learning for embodied
+agents (Kuznechik, the “Grasshopper”) was proved in Leningrad in 1968–1972 (Yakubovich, 1968, 1969, 1972),
+while the 1-WL color-refinement ceiling governing message-passing graph neural networks was established in
+Moscow in 1968 (Weisfeiler and Leman, 1968; Xu et al., 2019).
+Whenever these chronological facts surface, the standard institutional response is almost automatic: Soviet
+mathematics was trapped behind the Iron Curtain in untranslated Russian journals that Western scientists could
+not access or read. That explanation is plausible, comforting, and widely repeated. It is also an empirical claim
+that can be tested—and refuted—using primary Cold War archives, full-text verbatim citation audits, exact
+nonparametric hypothesis tests, and computational historiography.
+This paper synthesizes the forensic, statistical, and computational evidence compiled during the construction
+of The Hidden History of Soviet AI and its underlying relational knowledge graph, Soviet ML Brain (1930–1995).
+Specifically, we make four primary contributions:
+1. Documentary Refutation of the “Untranslated Russian” Hypothesis (Section 2): Separating
+classified intelligence awareness (CIA OSI-SR/64-37 Central Intelligence Agency, Office of Scientific Intelli-
+gence 1964, OSI-STIR/66-29 Central Intelligence Agency 1966, SWM 86-20051 Central Intelligence Agency
+1986) from publicly accessible translations (JPRS 2696 Beda et al. 1959, JPRS 37,803 Ivakhnenko and Lapa
+1966, NASA TT, open RAND reports Feigenbaum 1961; Wirth 1967, and cover-to-cover Western society
+journals) across 92 verified Cold War U.S. dossiers, we establish an observed translation lag of 3 months
+minimum, 8 months median, and 12.6 months mean across 52 dated Soviet originals—and 7 months
+median, 9.0 months mean (91.9%≤ 18 months) across the 37 publicly circulated translations.
+2. Formal 6-Axis Stratified Archival Coverage Diagnostics (Section 3): To replace anecdotal curation
+with auditable computational historiography, we formalize a four-round, six-axis minimum-floor curation
+framework across 16,825 indexed works, 14,499 researchers (11,853 linked; 27,390 author–work links), 57
+institutes across all 15/15 Soviet republics, 16/16 AI/ML subdomains, 0/197 zero-work seed pioneers, 32/48
+(66.7%) pre-targeting and 48/48 (100.0%) post-targeting CIA-1964 roster recovery, and frame-conditional
+Good–Turing (ˆCGT = 71.2%) and Chao1 (ˆSChao1,bc = 29,041) diagnostics.
+3. Seven Verbatim Full-Text Western AI Citation Audits & Descriptive Emigration Contrasts
+(Sections 4–5): We present complete verbatim text-scan ledgers across Transformers/Attention, Rein-
+forcement Learning (including Watkins 1989/1992), Deep Learning historiography (2,104 OpenAlex works,
+33,495 resolved references of Hinton, LeCun, and Bengio; exact Fisher p = 0.008791 with explicit comparator-
+sensitivity caveats), k-Means/clustering, Optimal Filtering, Diffusion SDEs/Flow Matching, and Graph
+Neural Networks/Geometric Deep Learning. We then analyze descriptive career- and paper-level OpenAlex
+ratios across post-1991 emigrants and stay-behind pioneers (37.8× career ratio for Vapnik vs. Chervonenkis,
+===== PAGE 4 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 4
+9.8× for Fukushima vs. LeCun, up to 461.2× for Galushkin) alongside explicit caveats regarding post-1990
+output divergence and OpenAlex Cyrillic indexing gaps (Culbert et al., 2025).
+4. Deterministic Pure-NumPy Computational Verification Checks (Section 6): To make mathematical
+correspondencespreciseratherthanrhetorical, weexecuteandtabulatetwelveself-contained, zero-dependency
+NumPy verification scripts (verify_appendix_e.py), confirming exact machine-precision operator identities
+(3.33 × 10−16 for Nadaraya vs. constant-norm softmax attention; 1.78 × 10−15 for Setun ternary add-sub
+matmul vs. dequantized BitNet b1.58; 1.11 × 10−16 for Beda et al.’s 1959 BESM graph autodiff; 0.0 bitwise
+float64 difference for Galushkin’s 1974 arctan surrogate gradient vs. SpikingJelly ATan; 1.42 × 10−14 for
+batched Aizerman 1964 kernel identities) and quantitative benchmark gains across GMDH, Polyak/Nesterov
+momentum, Tsetlin/Yakubovich RL, 1-WL graph refinement, Stratonovich nonlinear filtering (30/30 wins
+over EKF and Linear KF), Vovk–Gammerman–Shafer split conformal prediction, and Krasulina (1969/70)
+online PCA.
+Strict Historical Fairness Principle. Rigorous historiography must resist both Western erasure and reverse
+chauvinism. Throughout this paper, we explicitly separate structural bibliographic disconnection from personal
+malice or plagiarism, report fair credits alongside omissions (e.g., Kipf and Welling’s 10× Weisfeiler–Leman
+credit, Sutton and Barto’s 29× Pavlov credit, Schmidhuber’s 14/18× Ivakhnenko credit), and delineate clearly
+what Soviet science did not invent—including Fukushima (1980)’s Neocognitron, Hochreiter and Schmidhuber
+(1997)’s LSTM, MacQueen (1967)’s independent 1962–1965 UCLA working papers, and modern GPU-scale
+generative engineering.
+2 Declassified Cold War Documentary Evidence
+If linguistic opacity and Iron Curtain secrecy caused the omission of Soviet mathematical foundations from
+Western AI citation graphs, then archival records from 1956–1974 should show sparse Western awareness and
+decades-long translation lags. Primary declassified intelligence files, federal translation catalogs, and Western
+scientific society publishing logs prove the exact opposite.
+2.1 CIA Scientific Intelligence Report OSI-SR/64-37 (8 September 1964)
+Prepared by the Life Sciences Division of the Central Intelligence Agency’s Office of Scientific Intelligence,
+Artificial-Intelligence Research in the USSR (Central Intelligence Agency, Office of Scientific Intelligence, 1964)
+carries report number OSI-SR/64-37 and Defense Documentation Center accession number AD-F630 175.
+The declassified document records its exact administrative chronology: manuscript submitted 11 May 1964,
+classification review memorandum 8 July 1964, formal publication 8 September 1964, information cut-off
+1 May 1964 (with an explicit verification note that additional material received through 1 July 1964 did not
+materially alter any conclusion), spanning 67 typeset pages (69 pages in the full FOIA packet). Declassified on
+28 March 2018 under Freedom of Information Act request F-2017-00295 as CIA Reading Room Document
+C06731721, the report establishes a contemporaneous Western baseline of Soviet AI years before modern neural
+learning terminology crystallized.
+Two verbatim passages from the Preface and Summary of OSI-SR/64-37 (pp. v–1) directly dismantle the
+Iron Curtain opacity thesis:
+“Soviet progress in research on machine techniques for search, pattern recognition, and learning
+compares favorably with US advances. Scientists and engineers engaged in research on pattern
+recognition in the Soviet Union have made original contributions... The material in this report is
+based chiefly on information from the Soviet open literature available as of 1 May 1964. Additional
+information obtained through 1 July 1964 does not materially affect the conclusions.”
+Three empirical facts follow immediately from this primary source:
+1. Open-Literature Accessibility: CIA analysts explicitly attested that their 67-page technical evaluation
+relied “chiefly on information from the Soviet open literature available as of 1 May 1964,” not clandestine
+espionage.
+===== PAGE 5 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 5
+2. Substantive Technical Parity: By May 1964—before the Soviet wave even reached its peak, on the eve
+of the kernel trick (Method of Potential Functions; Aizerman et al. 1964, June 1964), a year before deep
+multilayer polynomial networks (GMDH) and sequential online k-means (Ivakhnenko and Lapa, 1965), four
+years before unsupervised Expectation–Maximization (EM) clustering (Schlesinger, 1968), 1-WL graph color
+refinement (Weisfeiler and Leman, 1968), and Vapnik–Chervonenkis (VC) statistical learning theory (Vapnik
+and Chervonenkis, 1968), and a full decade before multilayer backpropagation with surrogate gradients
+(Galushkin, 1974)—U.S. intelligence already judged Soviet research in machine search, pattern recognition,
+and learning to compare favorably with U.S. advances and contain original theoretical contributions.
+3. Continental Pioneer Scope: Across its 67 pages, OSI-SR/64-37 tracks 48 distinct Soviet cybernetics
+and AI pioneers, led by Viktor M. Glushkov (39 mentions), Vladimir A. Kovalevsky (14), An-
+drey N. Kolmogorov (14), Emmanuil M. Braverman (11), Alexey A. Lyapunov (11), Alexey
+G. Ivakhnenko (9), Mikhail M. Bongard (8), Alexander A. Kharkevich (5), Nikolay M. Amosov
+(4), and Alexander A. Feldbaum (4). As summarized in Table 1 and proved in Section 4.3, nine of these
+top ten figures later received literally 0/2,104 citations across the complete career bibliographies of Hinton,
+LeCun, and Bengio combined (only Kolmogorov received 3 combined mentions: 0 in Hinton, 1 in LeCun
+2025, 2 in Bengio).
+Table 1: CIA OSI-SR/64-37 (8 September 1964; classified until 2018) Top-10 Mentioned Soviet AI Pioneers vs. Combined
+Career Citations Across All 2,104 OpenAlex Works of Hinton, LeCun, and Bengio. Pioneers marked (†) worked directly
+in statistical pattern recognition, neural learning, or adaptive control; those marked (‡) worked primarily in orthogonal
+symbolic algebra, operator programming, or economic cybernetics (7/8 direct-overlap pioneers received 0/2,104 citations).
+Soviet Pioneer Primary Center CIA 1964 Trio (/2,104) Core AI / Cybernetics Domain
+V. M. Glushkov (‡) Kiev IC 39× 0 Symbolic algebra (ANALITIK), self-organizing
+computers, OGAS
+V. A. Kovalevsky (†) Kiev IC 14× 0 Statistical pattern recognition, digital topology (0
+in Bronstein GDL)
+A. N. Kolmogorov (†) Moscow MSU 14× 3 Probability axioms, representation theorem (0
+Hinton, 1 LeCun, 2 Bengio)
+E. M. Braverman (†) Moscow IPU 11× 0 Kernel trick (1964), unsupervised potential-
+function clustering (1966)
+A. A. Lyapunov (‡) Moscow /
+Novosib.
+11× 0 Cybernetic theory, machine translation, operator
+programming
+A. G. Ivakhnenko (†) Kiev IC 9× 0 Alpha online k-means (1963/65), deep polynomial
+GMDH (1965–71)
+M. M. Bongard (†) Moscow IITP 8× 0 Kora recognition system, visual reasoning prob-
+lems (Bongard, 1967)
+A. A. Kharkevich (†) Moscow IITP 5× 0 Information value theory, pattern recognition
+feature spaces
+N. M. Amosov (†) Kiev IC 4× 0 Neurobionics, semantic M-networks, autonomous
+robot navigation (Amosov, 1967)
+A. A. Feldbaum (†) Moscow IPU 4× 0 Dual control theory (exploration–exploitation
+trade-off, 1960)
+Remark 2.1 (Balanced Reading of CIA Technical Criticisms). A balanced historical assessment must also
+note the critical evaluations inside OSI-SR/64-37. Alongside praising Soviet mathematical originality in pattern
+recognition and learning, CIA analysts estimated that Soviet physical self-organizing hardware trailed the United
+States by approximately two to three years as of 1961 and viewed Alexey Ivakhnenko’s early Kiev Alpha prototype
+as a perceptron-type architecture with structural modifications. This candid, non-alarmist tone underscores our
+central evidentiary point: Western government specialists read, evaluated, and critiqued Soviet AI literature in
+real time in 1964, whereas Western academic AI citation networks later treated the same literature as nonexistent.
+2.2 U.S. Air Force FTD-TT-62-75 (1962) and Department of Commerce JPRS 37,803 (1966)
+Federal translation bureaus placed primary Soviet cybernetics monographs directly into open, low-cost American
+public circulation. Two dated translations of Kiev cyberneticist Alexey G. Ivakhnenko establish an exact
+documentary chain:
+• USAF Foreign Technology Division (FTD-TT-62-75, 30 March 1962): Translated Ivakhnenko’s 1961
+Kiev paper (Avtomatyka, 1961, No. 5, pp. 3–12) on invariance principles and self-learning recognition systems
+into English within months of original publication (Ivakhnenko, 1962).
+===== PAGE 6 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 6
+• U.S. Department of Commerce JPRS 37,803 (TT 66-34231, 23 September 1966): Barely a year after
+Ivakhnenko and Lapa (1965) published Cybernetic Predicting Devices (Kiberneticheskie predskazyvayushchie
+ustroistva, Kiev: Naukova Dumka, 1965—citing Ivakhnenko 1963 as Reference [21]), the Joint Publications
+Research Service published a complete, cover-to-cover 264-page PDF English translation (front matter
+plus numbered body pp. 1–214) (Ivakhnenko and Lapa, 1966) sold publicly through the Clearinghouse for
+Federal Scientific and Technical Information for $6.00. Elsevier subsequently published a commercial English
+hardcover edition in New York in 1967 (Cybernetics and Forecasting Techniques).
+Pages 173–176 of JPRS 37,803 print verbatim in English the unsupervised self-learning prototype algorithm
+of the Kiev Alpha system:
+“When k(m) = 1 we obtain an ‘averaging’ feedback, where the prototype vector terminus is held at the
+‘center of gravity’ of the region of the given pattern:
+am+1 = um +um−1 +··· +u1 m . (1)
+It is possible to apply the exponential law of decrease of the coefficients as the given output operates:
+am+1 =am +λ(um−am), where 0<λ< 1.” (2)
+— A. G. Ivakhnenko & V. G. Lapa (Kiev, 1965), U.S. JPRS 37,803 (23 Sept. 1966), p. 174.
+Two pages later (p. 176), Ivakhnenko and Lapa explicitly contrast inner-product/Hamming prototype selection
+(arg maxi⟨ai,u⟩) with minimum squared Euclidean distance (arg mini
+∑
+j(uj −ai,j)2). Thus, in September
+1966—one year before MacQueen (1967) appeared in print and sixteen years before Kohonen (1982)—both
+sequential online k-means (1) and exponential competitive learning (2) were available in English for $6.00 from
+the U.S. Department of Commerce.
+2.3 Cover-to-Cover Western Scientific Society Translation Infrastructure
+Following 1957, the U.S. National Science Foundation (NSF), SIAM, the Instrument Society of America (ISA)
+with Consultants Bureau/Plenum Press, the American Mathematical Society (AMS), Pergamon Press, and the
+RAND Corporation operated an industrial-scale cover-to-cover English translation ecosystem covering nearly
+every leading Soviet journal in probability, control, optimization, and cybernetics:
+• Automation and Remote Control (ISA / Plenum): Cover-to-cover translation of Moscow IPU’s
+Avtomatika i Telemekhanika, carrying Feldbaum (1960) (dual control), Tsetlin (1961) (learning automata),
+Varshavsky and Vorontsova (1963) (variable-structure policy updates), Bashkirov et al. (1964) and Aizerman
+et al. (1964) (the Kernel Trick / Method of Potential Functions, Vol. 25(6):821–837, 1964), Braverman (1966)
+(unsupervised clustering, 1966), and Krasulina (1970) (online stochastic PCA, 1970).
+• Theory of Probability and Its Applications (SIAM): Cover-to-cover translation of Teoriya Veroyatnostei
+i ee Primeneniya, delivering same-year or near-same-year English texts of Skorokhod (1956), Stratonovich
+(1960) (Vol. 5(2):156–178, 1960), Girsanov (1960) (Vol. 5(3), 1960), Shiryaev (1963), Nadaraya (1964)
+(Vol. 9(1):141–142, DOI 10.1137/1109020, 1964), Dobrushin (1968, 1970), Epanechnikov (1969), and Vapnik
+and Chervonenkis (1971) (Vol. 16(2):264–280, 1971).
+• Soviet Mathematics — Doklady (AMS): Cover-to-cover translation of Doklady AN SSSR, circulating
+Adelson-Velsky and Landis (1962) (AVL trees), Tikhonov (1963), Yakubovich (1968, 1969), and Khachiyan
+(1979).
+• Cybernetics (Plenum/Springer) & USSR Comp. Math. and Math. Phys. (Pergamon): Cover-to-
+cover translations of Kiev’s Kibernetika (Vintsyuk, 1968; Schlesinger, 1968; Shor, 1970; Glushkov et al., 1971;
+Zhuravlev, 1977) and Moscow’s ZhVMiMF (Polyak, 1964; Krasulina, 1969; Tyugu, 1970).
+• RAND Corporation Translations & Soviet Cybernetics Review (1958–1974): RAND issued
+Translation T-86 of Kantorovich (1960) in April 1958 (published in Management Science 6(4), 1960) and
+monitored Soviet computing continuously through Soviet Cybernetics Review (1967–1974).
+===== PAGE 7 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 7
+Table 2 juxtaposes the exact English availability dates of eight foundational Soviet breakthroughs against
+their later verbatim citation counts in landmark Western AI papers, and Figure 1 illustrates the resulting
+structural bifurcation. These findings reinforce and sharpen peer-reviewed Cold War historiography (Gerovitch,
+2002; Peters, 2016; Kirtchik, 2023): Soviet AI developed inside mathematical cybernetics and adaptive control
+rather than cognitive-symbolic AI, so the barrier was disciplinary compartmentalization and closed co-authorship
+graphs—not missing translations.
+Table 2: Dated Cold War Public Translation Ledger: Publicly Accessible Western English Availability of Primary
+Soviet AI Breakthroughs vs. Verbatim Citation Counts in Strictly Later Western AI Publications. Classified CIA reports
+(declassified in 2018) and contemporaneous/pre-translation works (e.g., Bellman 1957; Kalman March 1960; MacQueen
+1962–65) are excluded from the post-translation omission column.
+Soviet Pioneer &
+Original Work
+Public
+Eng.
+Public Western English
+Channel
+Post-Translation Western AI Citation Audit
+L. V. Kantorovich
+(1939/1942): LP & Op-
+timal Transport (Kan-
+torovich, 1960, 1942)
+1958 /
+1960
+RAND T-86 (1958); Man-
+agement Science 6(4)
+(1960)
+0/4 Diffusion/FM papers (2015–2023, 107 pp., despite 12 OT
+mentions); 0 in Bronstein et al. (2021) (pre-1958 Bellman 1957
+excluded here)
+R. L. Stratonovich
+(1959/60): Nonlin-
+ear Markov Filtering
+(Stratonovich, 1959,
+1960)
+1960 SIAM Theory Probab.
+Appl. 5(2):156–178 (1960)
+0/4 Diffusion papers (2015–2023, 107 pp.); 0 in Sutton and Barto
+(2018) (548 pp.) (contemporaneous March 1960 Kalman 1960
+noted separately in Sec. 4.5)
+I. V. Girsanov (1960):
+Change of Measure for
+Diffusions (Girsanov,
+1960)
+1960 SIAM Theory Probab.
+Appl. 5(3) (1960)
+0/4 Diffusion papers (Sohl-Dickstein, DDPM, Score-SDE, Flow
+Matching) despite 152 SDE mentions
+A. G. Ivakhnenko
+& V. G. Lapa (Kiev,
+1961–65): Alpha, Online
+k-Means (Ivakhnenko,
+1963; Ivakhnenko and
+Lapa, 1965)
+1966 / 1967
+/ 1971
+U.S. JPRS 37,803 ($6.00,
+Sept. 1966) (Ivakhnenko
+and Lapa, 1966); Else-
+vier (1967); IEEE TSMC
+(Ivakhnenko, 1971)
+0/2,104 works across Hinton, LeCun, and Bengio combined
+(MacQueen 1967 worked independently 1962–65 prior to JPRS
+37,803)
+E. A. Nadaraya (Tbil-
+isi, 1964): Gaussian
+Kernel Regression
+(Nadaraya, 1964)
+1964 SIAM Theory Probab.
+Appl. 9(1):141–142 (1964)
+0/14 foundational Attention/Transformer papers (2013–2021,
+938,165 chars scanned; Watson 1964 also 0/14)
+M. A. Aizerman,
+E. M. Braverman
+& L. I. Rozonoer
+(Moscow, 1964): Kernel
+Trick (Aizerman et al.,
+1964)
+1964 ISA/Plenum Autom. Re-
+mote Control 25(6):821–
+837 (1964)
+0/14 Attention/Kernel-Transformer papers; 0/2,104 works
+across Hinton, LeCun, and Bengio
+V. A. Yakubovich
+(Leningrad, 1968–72):
+Finitely Convergent RL
+(Yakubovich, 1968, 1972)
+1968–1972 AMS Soviet Math. Dok-
+lady (1968–69); 5th IFAC
+Paris (1972)
+0 citations in Sutton and Barto (2018) (548 pp.) and 0 in
+Watkins (1989); Watkins and Dayan (1992)
+A. I. Galushkin
+(Moscow MIPT, 1973–
+74): Adaptive Nets &
+Multilayer Backprop
+(Galushkin, 1973, 1974,
+1992, 2007)
+1973 / 1992
+/ 2007
+Springer Cybernetics
+(1973, adaptive opt.); 9
+IEEE DOIs (1992, neu-
+rocomp.); complete 1974
+monograph in Springer
+(2007, 33-yr lag)
+0/2,104 in Hinton–LeCun–Bengio; 0 in Schmidhuber (2015); 0.5
+sentence in Schmidhuber (2022) (full backprop book translated
+2007)
+2.4 Expanded 92-Dossier Cold War U.S. Intelligence Ledger (1950–1991)
+Systematic primary-source mining across the CIA FOIA Reading Room (26 dossiers), U.S. Department of
+Commerce JPRS (20), USAF FTD/DTIC (12), RAND/DARPA (18), NASA Technical Translations (11), and
+ONR/DIA/IFAC (5) confirms that real-time U.S. translation was industrial rather than anecdotal (full 92-dossier
+machine-readable JSON frozen in the Zenodo replication bundle and searchable at https://hiddensovietai.
+com/what-did-the-west-know). Across all 52 dated translated Soviet originals, English release lagged
+original Soviet publication by a minimum of 3 months (JPRS 18,127 U.S. Joint Publications Research
+Service 1963; JPRS 4589 U.S. Joint Publications Research Service 1961), a median of 8.0 months, and a
+mean of 12.6 months (38/52 = 73.1% within 12 months; 41/52 = 78.8% within 18 months). Crucially,
+segregating publicly circulated Cold War channels (JPRS clearinghouse, NASA TT, open RAND/IFAC;
+n = 37) from classified CIA/military-intelligence dossiers (n = 15; median 20.0 mo, mean 21.5 mo) strengthens
+the public-accessibility result: the 37 publicly accessible translations achieved a 7.0-month median lag, a
+9.0-month mean lag, 32/37 = 86.5% within 12 months, and 34/37 = 91.9% within 18 months. Because
+===== PAGE 8 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 8
+Open Soviet Scientific
+Literature (1956–1974)
+AiT, TVP, DAN
+SSSR, Kibernetika,
+Kiev & Moscow Monographs
+Channel A: Classified Intelligence
+(Non-Public Until Declassification)
+CIA OSI-SR/64-37 (1964; declass. 2018)
+CIA OSI-STIR/66-29 (1966) & SWM 86-20051
+USAF FTD / ONR / DIA
+reports (15 dated lags)
+Channel B: Public Clearinghouse
+& Scientific Societies (Open Access)
+U.S. JPRS 2696 ($0.50,
+1960) & 37,803 ($6, 1966)
+SIAM TVP · ISA/Plenum
+ARC · AMS Doklady
+Pergamon · NASA TT · RAND
+(37 public lags: med. 7mo)
+Government & Open
+English Availability
+CIA 1964: “Compares favorably
+with US advances”
+91.9% of 37 public translations
+available within 3–18 months
+Western Academic
+AI Citation Graph
+0/14 Attention papers (Nadaraya)
+0/9 RL pillars in Sutton–Barto (548 pp.)
+0/4 Diffusion papers
+(Girsanov, Kantorovich)
+35/48 (72.9%) uncited in 2,104 DL works
+Real-Time Monitoring
+Network &
+Discipline
+Barrier
+Figure 1: The Cold War information asymmetry pipeline (1956–1974), explicitly separating classified intelligence
+monitoring (Channel A, non-public during the Cold War) from publicly accessible clearinghouse and scientific-society
+English translations (Channel B: median 7-month lag, 91.9% within 18 months across 37 dated public translations).
+this distribution conditions on works that were translated within our 92-dossier sample, it measures speed
+conditional on translation rather than an unconditional translation rate across all Soviet literature (countercases
+with multi-decade lags—such as Galushkin’s 1974 monograph translated in full in 2007—are noted explicitly in
+Section 7). Four newly verified records deepen this archive:
+1. 1959 Moscow BESM Automatic Differentiation (JPRS 2696, 16 June 1960, $0.50): Beda et al.
+(1959) (ITMVT AN SSSR, Moscow, 1959; translated 10 months later as JPRS 2696 / DTIC AD-A356813)
+implemented computer automatic differentiation on the BESM computer—explicitly decomposing formulas
+into three-address computation graphs (u4 = √x,u3 = sinu4,u2 = a + b,u1 = u2 + u3), differentiating
+elementary pairs, and performing backward elimination from the final node u1 back to initial parameters
+(p. 2)—5 years before Wengert (1964), 11 years before Linnainmaa’s numerical reverse-mode tape (1970),
+and 27 years before Rumelhart et al. (1986).
+2. CIA SECRET Profile of Ruslan Stratonovich (OSI-STIR/66-29, 3 Oct. 1966): Declassified CIA
+report 00355733 (Central Intelligence Agency, 1966) states verbatim in discussing optimal stochastic filtering
+and interception: “Although this theory was created in the US, the most significant work is now being done in
+the USSR by I. V. Romanovsky, L. I. Rozonoev, R. L. Stratonovich, N. N. Krasovsky, and A. A. Fel’dbaum.”
+3. CIA Quantification of the 100× Soviet Compute Handicap (SWM 86-20051, Sept. 1986): Central
+Intelligence Agency (1986) estimated the entire Soviet scientific computing inventory at “1 to 10 Cray-1’s, or
+about 1% of the total US scientific computing power,” noting that acquiring a single Western supercomputer
+would boost total Soviet scientific compute by 10%–100%. This 100× hardware deficit explains why Soviet
+AI was forced into deep mathematical theory rather than empirical scale.
+4. Early Pioneer Tracking & Future Turing Laureates at RAND: NASA (Ivakhnenko, 1957) and CIA
+(Central Intelligence Agency, 1959) tracked Alexey Ivakhnenko 5–7 years before OSI-SR/64-37; CIA tracked
+Yakov Tsypkin by December 1950 (6-month lag); USAF FTD (U.S. Air Force Foreign Technology Division,
+1967) machine-translated Soviet cybernetics using its IBM AN/GSQ-16(XW-2) optical-disc computer; and two
+future Turing Award winners authored RAND intelligence studies on Soviet AI and cybernetics—Feigenbaum
+(1961) and Wirth (1967).
+3 Methodology: Verbatim Citation Auditing and 6-Axis Stratified Archival Cover-
+age
+Replacing anecdotal historical complaints with falsifiable evidence requires two methodological components: (i)
+a deterministic, namesake-cleaned verbatim citation audit protocol over modern AI corpora, and (ii) a formally
+certified archival stopping rule proving that the underlying Soviet historical archive did not cherry-pick favorable
+anecdotes while ignoring whole republics, decades, or technical subfields.
+===== PAGE 9 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 9
+3.1 Six-Stage Deterministic Forensic Citation Audit Protocol
+Every verbatim citation audit reported in Section 4 adhered to six deterministic stages:
+1. Artifact Freezing: Acquire authoritative arXiv/publisher PDFs (extracted deterministically via pdftotext
+/ pypdf) or OpenAlex REST author-work snapshots (deterministic pagination page=1,2,...; Turing-laureate
+snapshot frozen 14 December 2026, SFI snapshot 11 December 2026), recording exact page counts,
+character counts, and bibliographic reference totals.
+2. Verbatim Full-Text Extraction & De-Hyphenation: Extract body prose, footnotes, appendices, and
+bibliography entries in full; strip lowercase word-wrap line-break hyphens (preserving genuine compound
+hyphens such as Weisfeiler-Leman), and apply Unicode NFKD diacritic normalization.
+3. Transliteration-Aware Dual-Roster Screening: Match standard transliteration variants (such as
+Vaserstein or Wasserstein, Shlesinger or Schlesinger, Krasovskii or Krasovsky, and Weisfeiler or
+Weisfeiler-Lehman) simultaneously across the Soviet pioneer rosterRS and non-Soviet comparator roster
+RW (frozen JSON rosters deposited in the Zenodo replication bundle).
+4. Mandatory Manual Context & Namesake Verification: Inspect every raw match inside a ±120-
+character window. Apply a two-tier coding rubric separating substantive body-prose credit (explicit method-
+ological attribution in running text) from bibliography-only or bracket-only citations, and purge all non-Soviet
+homonyms (specifically purging Mor Schlesinger 2019, Tuviah E. Schlesinger 2025, and Levin U. L. Brinkmann
+2024 from the OpenAlex Turing-laureate corpus).
+5. Nonparametric Diagnostics & Descriptive Contrasts: Evaluate exact hypergeometric Fisher tests
+(Proposition 4.1, with comparator-sensitivity checks), descriptive Stigler citation ratios (Section 5), Sci-
+entific Foundational Index (SFI) cross-regime Spearman rank stability (ρ), and frame-conditional Good–
+Turing/Chao1 archival diagnostics (Theorems 3.1–3.2).
+6. Fair-Credit Boundary Disclosure: Report explicit counts for all honestly credited Soviet pioneers
+alongside omissions, distinguish surname occurrences from citing documents and resolved reference links, and
+state non-Soviet engineering contributions verbatim.
+3.2 6-Axis Stratified Archival Coverage Framework (Rounds 1–4)
+To ensure that the Soviet ML Brain knowledge graph (brain.db) meets transparent, stratified minimum-floor
+curation targets rather than sampling only prolific Moscow journals, we executed four enrichment rounds
+governed by a 6-Axis Stratified Coverage Framework and an automated 8-gate database-integrity suite
+(verifier_gate.py). Critically, we separate database engineering health (verified by verifier_gate.py’s eight
+invariants: INV-01 living-status source-URL provenance; INV-02 zero Cyrillic digit-homoglyph OCR splits;
+INV-03 zero SQLite foreign-key violations; INV-04 100% PhD genealogy provenance URLs; INV-05 zero FTS5
+index drift; INV-06 median FTS5 query latency ≤ 25ms [observed 0.38ms]; INV-07 cold-storage checksum
+safety; and INV-08 hardware-graph provenance and FTS5 sync) from historical coverage, where Axes 1–4 verify
+stratified minimum-presence floors rather than literal exhaustion of every republic or subfield:
+1. Axis 1 — Temporal Floor (1930–1999 Archival Window; Core Soviet Era 1930–1995): Fourteen
+consecutive 5-year buckets spanning 1930–1999 (the final bucket includes 131 post-Soviet transition works
+from 1996–1999 linking late-Soviet cohorts to post-1991 continuity). Target: ≥ 15 classics in the sparse
+1930–1934 bucket and ≥ 50 works in 13/14 buckets. Round 1 began with 1 work in 1930–1934; Round 4
+reached 16 classics plus 13/14 dense buckets.
+2. Axis 2 — Geopolitical Floor (All 15 Soviet Republics): Every one of the 15 Union Republics must
+carry ≥ 1 indexed institute and verified pioneer trail within the 57-institute and 23-hardware-system
+registers. Round 1 stood at 10/15; Round 4 reached 15/15 (100.0%).
+3. Axis 3 — Technical Subdomain Floor (16 ML/AI Subdomains): Every one of 16 core subdomains
+must reach≥ 20 indexed primary works. Round 1 cleared 12/16; Round 4 achieved 16/16 (100.0%).
+4. Axis 4 — Seed Pioneer Roster Floor: Across 197 canonical seed pioneers, zero-work stubs were
+driven from 43 in Round 1 strictly to 0/197 (≥ 1 indexed work each) in Round 4.
+===== PAGE 10 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 10
+5. Axis 5 — Corpus Scale, Entity Resolution & Good–Turing / Chao1 Diagnostics: Expanded from
+16,341 works (ˆCGT = 70.8%) in Round 1 to 16,825+ indexed works (16,910 local snapshot / 16,989 live
+Hetzner), 14,499+ distinct researchers (11,853 linked to works via 27,390 author–work links; remaining
+entries biography/genealogy nodes), f1 = 7,895 singletons, f2 = 1,812 doubletons, ˆCGT = 71.18% (target
+≥ 70%), and bias-corrected Chao1 lower bound ˆSChao1,bc = 29,041. Author entity resolution normalizes
+Cyrillic/Latin transliterations and strips OCR homoglyphs (INV-02), though residual name-split errors
+remain an acknowledged source of uncertainty on f1.
+6. Axis 6 — Pre-Targeting External Recall vs. Post-Targeting Recovery (CIA 1964 Checklist):
+Evaluating the archive against the pre-existing roster of 48 Soviet AI pioneers in CIA OSI-SR/64-37
+(Central Intelligence Agency, Office of Scientific Intelligence, 1964) yields anuncontaminated pre-targeting
+external recall of 32/48 (66.7%) in Round 1. Because Axis 6 guided Round 2–4 gap-filling, the resulting
+Round 4 score of 48/48 (100.0%) represents post-targeting roster recovery (binary author presence ≥ 1 work),
+not independent out-of-sample validation—and because OSI-SR/64-37’s cut-off is 1 May 1964, it cannot
+validate post-1964 recall.
+Table 3 summarizes the Round 1 to Round 4 progression, and Figure 2 depicts the combined 6-axis floor and
+8-gate database-integrity architecture.
+Table 3: 6-Axis Stratified Archival Coverage Diagnostics for Soviet ML Brain (Rounds 1–4; 8/8 verifier_gate.py
+Database-Integrity Gates PASS, 0.38ms Median Latency, 0 FK Violations, 0 FTS5 Drift).
+Diagnostic Axis Explicit Curation Floor / Metric Round 1
+Baseline
+Round 4 Snapshot Floor
+1. Temporal
+Floor
+1930–1999 window (≥ 15 in 1930–34; 13/14≥ 50) 13/14 (1930 =
+1)
+13/14 (1930 = 16
+classics)
+PASS
+2. Geopolitical
+Floor
+Every SSR (15/15) has≥ 1 institute & pioneer trail 10/15 (66.7%) 15/15 (100.0%) PASS
+3. Subdomain
+Floor
+Every ML/AI subdomain (16/16) has≥ 20 works 12/16 (75.0%) 16/16 (100.0%) PASS
+4. Seed Pioneer
+Floor
+All 197 canonical seed pioneers have≥ 1 work 43 at 0 works 0/197 at 0 works
+(100.0%)
+PASS
+5. Scale & Diag-
+nostics
+≥ 16,500 works; ˆCGT ≥ 70%; report f1,f2,ˆSChao1 16,341 / 70.8% 16,825+ works ·
+f1 = 7,895,f2 = 1,812
+· ˆCGT = 71.2% ·
+ˆSChao1,bc = 29,041
+PASS
+6. CIA 1964
+Roster
+Pre-targeting external recall (R1) vs. post-targeting recovery
+(R4)
+32/48 (66.7%)
+[untargeted]
+48/48 (100.0%) [post-
+targeting]
+PASS
+6-Axis Stratified Archival Floors & Diagnostics (Rounds 1–4)
+Axis 1: Temporal Floor
+1930–1999 window
+13/14 ≥ 50 + 16 classics
+Axis 2: Geopolitical Floor
+15 / 15 SSRs (≥ 1 each)
+57 institutes, 23 systems
+Axis 3: Subdomain Floor
+16 / 16 ML/AI domains
+all ≥ 20 primary works
+Axis 4: Seed Roster
+0 / 197 zero-work gaps
+≥ 1 work per founder
+Axis 5: Scale
+& GT/Chao1
+f1 = 7,895,f2 = 1,812
+ˆCGT = 71.2%; ˆSChao1 = 29,041
+Axis 6: CIA-1964 Roster
+R1 untargeted: 32/48 (66.7%)
+R4 post-targeting: 48/48
+Hetzner verifier_gate.py
+8 / 8 DB Integrity Gates PASS
+(INV-01–INV-08: provenance,
+0 FK errors, 0 FTS5 drift, 0.38ms)
+8/8 INTEGRITY
+& FLOOR PASS
+6 / 6 Floors
+VERIFIED
+Figure 2: The 6-Axis Stratified Archival Coverage and 8-Gate Database-Integrity architecture (INV-01–INV-08), explicitly
+separating stratified minimum-floor curation targets and frame-conditional richness diagnostics from software/schema
+integrity.
+3.3 Good–Turing Coverage and Chao1 Archival Richness Theorems
+Model the historical corpus as a discrete distribution p = (p1,...,pS) over S distinct Soviet AI/cybernetics
+researchers, where pr is the probability that a randomly sampled author–work link belongs to researcher r.
+===== PAGE 11 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 11
+Observing N links (27,298+) across Sobs distinct researchers (14,499), let fk denote the number of researchers
+appearing in exactly k works (f1 singletons, f2 doubletons, with ∑ k≥1 fk = Sobs and ∑ k≥1 kfk = N). The
+statistical behavior of our archival stopping rule follows from Good (1953) and Chao (1984):
+Theorem 3.1 (Good–Turing Archival Coverage Estimator). Let M0 = ∑ r:Xr=0 pr be the random missing probability mass of researchers unobserved in an i.i.d. sample of N author–work links, and let C = 1 −M0. Then
+ˆM0 = f1 N, ˆCGT = 1− f1 N (3)
+satisfies exact (N− 1)-unbiasedness and O(1/N) finite-sample bias:
+EN
+[f1
+N
+]
+= EN−1[M0],
+⏐⏐⏐ EN[ ˆCGT]− EN[C] ⏐⏐⏐ ≤ 1 N. (4)
+Proof. Each researcher r appears exactly once in N independent draws with probability
+(N
+1
+)
+pr(1 −pr)N−1 =
+Npr(1 − pr)N−1. Summing over r = 1,...,S gives EN[f1] = N∑S r=1 pr(1 − pr)N−1, hence EN[f1/N] =∑S
+r=1 pr(1−pr)N−1 = EN−1[M0]. The one-step gap between N− 1 and N satisfies
+0 ≤ EN−1[M0]− EN[M0] =
+S∑
+r=1
+p2 r(1−pr)N−1 ≤ max p∈[0,1] p(1−p)N−1
+S∑
+r=1
+pr ≤ 1 e(N− 1) < 1 N
+for all N≥ 2, establishing (4).
+Theorem 3.2 (Chao1 Nonparametric Lower Bound on Unseen Historical Researcher Mass). Suppose each re-
+searcher r∈{1,...,S} generates indexed works independently via a Poisson encounter process with heterogeneous
+rate λr > 0, so E[fk] = ∑S r=1 e−λrλk r/k! for all k≥ 0. Then
+E[f0] ≥
+(
+E[f1]
+)2
+2 E[f2] , (5)
+yielding the Chao1 and bias-corrected Chao1 lower-bound richness estimators
+ˆSChao1 = Sobs + f 2 1 2f2 , ˆSChao1,bc = Sobs + f1(f1 − 1) 2(f2 + 1) , (6)
+with equality in (5) if and only if λ1 =··· =λS.
+Proof. Define ur = e−λr/2 and vr = λre−λr/2. By Cauchy–Schwarz, (∑ rurvr)2 ≤ (∑ ru2 r)(∑ rv2 r). Substituting∑
+ru2 r = E[f0], ∑ rurvr = E[f1], and ∑ rv2 r = 2 E[f2] yields (E[f1])2 ≤ 2 E[f0] E[f2], i.e., (5), with equality iff v
+is proportional to u (λr≡c).
+Remark 3.3 (Interpreting ˆCGT = 71.2% and ˆSChao1,bc = 29,041 as Frame-Conditional Diagnostics). In our
+frozen brain.db snapshot (N = 27,390 author–work links across Sobs = 11,853 linked researchers, f1 = 7,895
+singletons, f2 = 1,812 doubletons), Theorem 3.1 yields ˆCGT = 1 − 7,895/27,390 = 71.18% and Theorem 3.2
+yields ˆSChao1 = 29,052.5 (ˆSChao1,bc = 29,040.8). Strictly, these quantities are model-dependent, frame-conditional
+diagnostics rather than literal lower confidence bounds on historical completeness (Rajaraman et al., 2017):
+(i) targeted enrichment, multi-author co-occurrence clustering, and digitization survivorship violate i.i.d. sampling;
+(ii) over a finite historical corpus, true lifetime single-paper authors remain permanently in f1 even at complete
+capture; (iii) ˆCGT estimates represented link-weighted probability mass rather than the fraction of distinct
+researchers, whereas ˆSChao1 is a lower bound on total richness—implying an upper bound Sobs/ˆSChao1 ≈ 40.8%
+on distinct-researcher capture under the idealized Poisson model; and (iv) Round 1’s jump from 32/48 (66.7%)
+to Round 4’s 48/48 on the CIA checklist reflects targeted gap-filling rather than passive random encounters.
+4 Results: All Seven Verbatim Citation Audits
+Table 4 synthesizes all seven verbatim full-text citation audits across modern AI’s foundational domains before
+Subsections 4.1–4.7 report the complete per-paper ledgers and mathematical boundaries.
+===== PAGE 12 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 12
+Table 4: Master Forensic Synthesis of All Seven Verbatim Western AI Citation Audits.
+Audit Do-
+main
+Western Corpus
+Audited Verbatim
+Volume
+Scanned
+Headline
+Citation
+Count
+Key Omitted Soviet Pillars & Fair-Credit Boundary
+1. Trans-
+formers /
+Attention
+14 landmark atten-
+tion papers (2013–
+2021: Graves through
+Choromanski)
+938,165
+chars
+0 / 14
+Nadaraya;
+0 / 14 Aizer-
+man
+Nadaraya (1964) ≡ constant-norm softmax weighting operator to
+8.33 × 10−17 (Watson 1964 also 0/14); 9-yr silence broke June 2022
+(FourierFormer, Nguyen et al. 2022).
+2. Rein-
+forcement
+Learning
+Sutton and Barto
+(2018) (2nd ed.,
+2020 PDF), Bell-
+man (1957), Watkins
+(1989), Watkins and
+Dayan (1992)
+803pp. (+
+Bellman)
+0 / 9 S&B;
+1 / 63
+Watkins
+’89; 0 / 14
+W&D ’92
+Omitted in S&B: Anokhin, Pontryagin, Stratonovich, Varshavsky–
+Vorontsova, Tsypkin, Yakubovich, Krasovsky, Sragovich, Dynkin–
+Yushkevich; momentum miscredited p. 306. Fair credit: Pavlov
+(29×), Tsetlin (6×), Feldbaum (2×).
+3. Deep
+Learning
+Canon
+Schmidhuber (2015,
+2022) + Hinton, Le-
+Cun, Bengio Ope-
+nAlex careers (14 Dec
+2026)
+569,000
+chars +
+2,104 works
+(33,495 refs)
+37 / 50
+(74%)
+uncited in
+both Sch.;
+35 / 48
+(72.9%)
+uncited in
+Trio
+Galushkin (0/2,104 in Trio; 0 in 2015, 0.5 sent. in 2022); Polyak,
+Nesterov, Glushkov, Zhuravlev, Brusentsov (0/0 in Schmidhuber).
+Fair credit: Ivakhnenko (14/18 in Schmidhuber); Fisher p =
+0.008791 (see Sec. 4.3 caveats).
+4. k-Means
+& Cluster-
+ing
+MacQueen (1967)
+(5th Berkeley Symp.)
+17pp.
+(49,124
+chars, 16
+refs)
+0 / 16 So-
+viet / East-
+ern Bloc refs
+Omitted: Steinhaus (1956), Ivakhnenko–Lapa (1963/65; JPRS
+37,803, 1966), Schlesinger (1965/68 EM), Braverman–Dorofeyuk
+(1966), Tsypkin–Kelmans (1967). Fair boundary: MacQueen
+worked independently 1962–65.
+5. Optimal
+Filtering
+Kalman (1960)
+(March 1960, J. Basic
+Eng.)
+Full paper
+(Wiener [1]
+cited)
+0 Kol-
+mogorov
+(1941); 0
+Stratonovich
+(1959)
+Stratonovich (1959) nonlinear filter matches Kalman to 4.44×10−16
+in linear limit and cuts nonlinear cubic RMSE by 42.9% (and
+bimodal SSM RMSE by 79.3% vs. EKF); Yakubovich proved KYP
+(1962) before Kalman (1963).
+6. Diffusion
+& Flow
+Matching
+Sohl-Dickstein et al.
+(2015), Ho et al.
+(2020), Song et al.
+(2021), Lipman et al.
+(2023)
+107pp. (152
+SDE, 12
+OT men-
+tions)
+0 / 4 Gir-
+sanov, Kan-
+torovich,
+Skorokhod,
+Stratonovich,
+Pinsker
+0 occurrences of “Soviet”/“USSR”/“Russia” in 107pp.; Kol-
+mogorov (5× total), Vaserstein (1× as “Wasserstein”). Fair credit:
+modern neural generative SDE/FM algorithms.
+7. GNNs &
+Geometric
+DL
+Bruna et al. (2014),
+Cohen and Welling
+(2016); Cohen et al.
+(2018), Kipf and
+Welling (2017), Bron-
+stein et al. (2021)
+215pp.
+(160pp.
+book + 4
+papers)
+0 / 5 Pon-
+tryagin,
+Gelfand,
+Vilenkin,
+Alexandrov,
+Kovalevsky,
+Fain, Vladut,
+Nadaraya
+0 occurrences of “Soviet”/“USSR”/“Russia” in 215pp. Fair credit:
+Kipf–Welling credit WL (10×) & Chebyshev (6×); Bronstein
+credits WL (11/13×) & Gromov (5×).
+===== PAGE 13 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 13
+4.1 Audit I: Transformers and Softmax Attention — Nadaraya (Tbilisi, 1964) vs. Fourteen
+Foundational Papers (2013–2021)
+Scaled Dot-Product Softmax Attention (Vaswani et al., 2017) computes
+Attention(q,K,V ) =
+n∑
+i=1
+exp
+(
+q⊤ki/√dk ) ∑n
+j=1 exp
+(
+q⊤kj/√dk )vi. (7)
+On constant-norm keys (∥ki∥2 = c across i, as enforced under explicit L2 QK-normalization; note that standard
+pre-projection LayerNorm/RMSNorm with learned WQ,WK does not by itself equalize post-projection key norms,
+whereas any fixed query factor exp(−∥q∥2 2/(2h2)) cancels identically between numerator and denominator),
+substituting ∥q−ki∥2 2 = ∥q∥2 2 + c2 − 2q⊤ki with bandwidth h2 = √dk yields an exact algebraic correspondence
+between the softmax weighting operator (7) and the isotropic Gaussian kernel regression estimator published
+in Tbilisi, Georgian SSR by 28-year-old Nadaraya (1964) (SIAM English translation 1964, Vol. 9(1):141–142,
+DOI 10.1137/1109020, 4,222 OpenAlex citations; independently published in December 1964 by Watson 1964):
+ˆvNadaraya(q) =
+∑n
+i=1 exp
+(
+−∥q−ki∥2 2/(2h2) ) vi ∑n
+j=1 exp
+(
+−∥q−kj∥2 2/(2h2) ) = e−(∥q∥2 2+c2)/(2h2) ∑n i=1 exp ( q⊤ki/√dk ) vi e−(∥q∥2 2+c2)/(2h2) ∑n j=1 exp ( q⊤kj/√dk ) . (8)
+This establishes a precise mathematical correspondence between weighting operators (not an equivalence with
+the full multi-layer Transformer architecture); numerical checks on L2-normalized keys verify the identity to
+8.33 × 10−17 (and 3.33 × 10−16 across batched tensors in Listing E.1) as an implementation check rather than
+proof of historical transmission.
+Table 5 reports our verbatim scan across all 14 landmark attention papers (2013–2021; 938,165
+characters): 0 of 14 cited Nadaraya (1964), Watson (1964), Parzen (1962), or Aizerman et al. (1964).
+Importantly, the simultaneous absence of Western statisticians Watson (1964) and Parzen (1962) alongside
+Nadaraya (1964) indicates that modern neural-attention venues also suffer general disciplinary decay regarding
+classical statistical antecedents—not exclusively anti-Soviet omission. Remarkably, Bahdanau et al. (2015)
+contains 12/29 (41.4%) Bengio self-citations (oldest reference 1991) while referencing a “mixture of Gaussian
+kernels” in Section 6.1, and Tsai et al. (2019) explicitly reformulated Transformer attention as a kernel smoother
+and outperformed dot-product attention with Nadaraya’s RBF Gaussian kernel (34.26 vs. 33.98 BLEU on
+IWSLT’14 De–En) while citing CMU colleague Larry Wasserman’s 2006 textbook four times without once
+naming Nadaraya or Watson. The nine-year silence ended only in June 2022 with FourierFormer (Nguyen et al.,
+2022).
+4.2 Audit II: Reinforcement Learning — Pavlov (1927), Yakubovich (1968), Bellman (1957), and
+the 548-Page Sutton–Barto Audit
+The very name reinforcement learning traces its key term to a Russian-to-English translation: Pavlov (1927)
+coined the Russian term podkreplenie, which G. V. Anrep translated literally as “reinforcement” in the landmark
+1927 Oxford University Press English edition (Conditioned Reflexes: An Investigation of the Physiological
+Activity of the Cerebral Cortex). Sutton and Barto (2018) (2nd ed., 2020 official PDF, 548 pp.) fairly credit
+Pavlov (29×), acknowledging second-order conditioning (p. 355; later linked to dopamine prediction errors by
+Schultz et al. 1997) and stimulus traces as precursors to TD(λ) (p. 362), while also noting Tsetlin (1961) (6×)
+and Feldbaum (1965) (2×).
+Yet our verbatim 548-page scan (Table 6) exposes a complete post-1927 citation cliff: nine foundational
+Soviet RL pillars published between 1935 and 1981 receive literally zero mentions, and on p. 306
+gradient momentum is misattributed to Derthick (1984) rather than Polyak (1964) (a 20-year misattribution).
+Companion Verbatim Audit of Q-Learning: Watkins (1989) and Watkins and Dayan (1992).
+Auditing the foundational Q-learning documents confirms the same pattern. Across the complete 241-page
+Cambridge Ph.D. dissertation Watkins (1989) (338,155 OCR characters; 63 visually verified references), only
+1 of 63 references is a direct Soviet work—Dynkin and Yushkevich (1979)—and the bibliography (p. 230)
+omits Moscow co-author A. A. Yushkevich entirely despite citing “Dynkin and Yushkevich (1976)” once
+on p. 37. Pavlovian appears once in prose (p. 3, citing Dickinson 1980; 0 bibliography entries for Pavlov
+despite 33 occurrences of “reinforcement” and 53 of “conditioning”), while all 11 core Soviet RL/control
+===== PAGE 14 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 14
+Table 5: Audit I: Complete 14-Paper Verbatim Full-Text Citation Audit of Neural Attention, Kernel Attention, and
+Transformers (2013–2021; 938,165 Characters Scanned).
+Yr Paper (Lab, arXiv ID) Chars Rebranded Name / Forensic Finding Nad. Wat./Aiz.
+2013 Graves (Toronto) — Generat-
+ing Sequences (1308.0850)
+78,621 Gaussian window alignment (Gaussian: 5) 0 0
+2014 Bahdanau et al. (2015)
+(MILA) — NMT Align
+(1409.0473)
+50,646 Soft alignment; 12/29 (41.4%) Bengio self-cites; “mixture of
+Gaussian kernels” (Sec. 6.1)
+0 0
+2015 Sukhbaatar, Weston & Fergus
+(FAIR/NYU) — MemN2N
+(1503.08895)
+47,454 End-to-end memory lookup (pi = softmax(u⊤mi)) 0 0
+2015 Luong, Pham & Manning
+(Stanford) — Effective Atten-
+tion (1508.04025)
+40,533 Dot-product global attention 0 0
+2016 Vinyals et al. (DeepMind)
+— Matching Networks
+(1606.04080)
+51,059 Non-parametric “Attention Kernel” over support pairs (xi,yi) 0 0
+2017 Snell, Swersky & Zemel
+(Toronto) — Prototypical
+Nets (1703.05175)
+41,379 Squared-Euclidean Gaussian softmax classifier 0 0
+2017 Vaswani et al. (2017) (Google
+Brain) — Attention Is All
+You Need (1706.03762)
+39,919 Scaled Dot-Product Attention (38 refs, 0 kernel citations) 0 0
+2018 Veličković & Bengio
+(MILA/Camb.) — GAT
+(1710.10903)
+43,707 Graph neighborhood softmax smoothing 0 0
+2018 Wang, Girshick, Gupta & He
+(FAIR/CMU) — Non-local
+NNs (1711.07971)
+48,844 “Embedded Gaussian” non-local block (Gaussian: 15, kernel:
+14)
+0 0
+2019 Kim, Vinyals & Teh (Deep-
+Mind) — Attentive Neural
+Processes (1901.05761)
+53,443 1D nonparametric curve regression (kernel: 30, Gaussian: 10) 0 0
+2019 Tsai et al. (2019) (CMU,
+EMNLP) — Transformer
+Dissection (1908.11775)
+42,541 Kernel smoother + RBF Gaussian (34.26 vs. 33.98 BLEU); cited
+Wasserman (2006) 4× instead
+0 0
+2020 Katharopoulos et al.
+(Idiap/EPFL) — Linear
+Transformers (2006.16236)
+53,277 Feature-map kernel linear attention (kernel: 18) 0 0
+2021 Ramsauer & Hochreiter (JKU
+Linz) — Hopfield Is All You
+Need (2008.02217)
+238,180 Continuous Hopfield update (softmax(βX⊤Q)X) 0 0
+2021 Choromanski et al. (Google
+Brain) — Performers
+(2009.14794)
+108,562 FAVOR+ random-feature Gaussian kernel (kernel: 68, Gaussian:
+14)
+0 0
+ALL 14 Foundational Papers
+(2013–2021)
+938,165 14 names for 1 equation; silence broke June 2022 (Fourier-
+Former)
+0/14 0/14
+===== PAGE 15 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 15
+pioneers (Feldbaum, Tsetlin, Varshavsky–Vorontsova, Tsypkin, Yakubovich, Sragovich, Pontryagin, Stratonovich,
+Krasovsky, Kantorovich, Anokhin) score 0/0, and “learning automata” is discussed six times in Chapter 7 solely
+via secondary Western syntheses (Narendra and Thathachar 1974; Lakshmivarahan 1981). In the landmark journal
+paper Watkins and Dayan (1992) (14 pp., 37,190 chars, 14 refs), even Dynkin, Pavlov, Mandl (1974, Prague), and
+Rubinstein (1981) are dropped, yielding 0/14 Soviet citations. Honest attribution credits Watkins for inventing
+tabular, model-free, off-policy Q(x,a) action-value updates and the Action-Replay convergence proof (with Dayan),
+while documenting that its Soviet theoretical precursors—Pavlov’s 1927 Oxford reinforcement, Feldbaum’s dual
+control, Tsetlin/Varshavsky learning automata, Tsypkin’s stochastic approximation, Yakubovich’s adaptive robot
+RL, Dynkin–Yushkevich controlled Markov processes, and Sragovich’s adaptive control of unknown finite Markov
+chains—disappeared from the Q-learning reference graph.
+In our companion audit of Bellman (1957), Bellman earns full credit for coining “dynamic programming” at
+RAND (1953) and systematizing multistage functional equations. Enforcing a strict pre-publication chronological
+cutoff, Bellman (1957) naturally could not cite post-1957 translations or developments (such as RAND Translation
+T-86 of Kantorovich in April 1958, Howard’s 1960 Policy Iteration, or Pontryagin et al. 1962); the historically prior
+multistage and linear-programming antecedents available before 1957 were Carathéodory (1935), Kantorovich
+(1960) (Russian original, 1939; functional analysis 1948 Kantorovich 1948), Massé (1946), and Kantorovich–
+Zalgaller (1951), none of which appear in Bellman’s 1957 bibliography. Numerically, Tsetlin (1961)’s L8,5
+automaton (100.0%) and Varshavsky and Vorontsova (1963)’s variable-structure policy update (99.0%) exceed
+an ε-greedy Q-bandit (91.7%), while Yakubovich (1968, 1969)’s Kuznechik Grasshopper converges in 19 failed
+jumps and re-adapts to an abrupt physics shock in 8 jumps (and converges in 5 pain events in Listing E.5).
+Table 6: Audit II: Verbatim 548-Page Citation Audit of Sutton and Barto (2018) (RLbook2020.pdf), Contrasting
+Credited Pioneers Against Nine Zero-Citation Soviet RL Pillars.
+Pioneer (Year, Origin) Core Reinforcement Learning / Control Contribution S&B (548 pp.)
+R. Bellman (1953–57, USA) Dynamic Programming & Markov Decision Processes (Bellman, 1957) 146
+A. A. Markov (1906, Russia) Markov chains (pre-Soviet foundational probability) 109
+I. P. Pavlov (1927, USSR) Coined reinforcement (podkreplenie), second-order conditioning, traces (Pavlov,
+1927)
+29
+K. S. Narendra &
+M. Thathachar (1974)
+Stochastic learning automata survey (11 yrs after Varshavsky–Vorontsova) 14
+M. L. Tsetlin (1961, USSR) Learning automata in random media & MARL games (1973 trans. only) (Tsetlin,
+1961)
+6
+B. T. Polyak (1964, 1990,
+USSR)
+Iterate averaging (1990); momentum miscredited to Derthick (1984) on p. 306
+(Polyak, 1964)
+5
+A. A. Feldbaum (1960–61,
+USSR)
+Dual control (exploration–exploitation; 1965 book only) (Feldbaum, 1960, 1965) 2
+P. K. Anokhin (1935,
+USSR)
+Acceptor of Action Results (closed-loop prediction-error comparator, 13 yrs pre-
+Wiener) (Anokhin, 1935)
+0
+L. S. Pontryagin (1956,
+USSR)
+Maximum Principle (continuous-time adjoint co-states / BPTT) (Pontryagin et al.,
+1962)
+0
+R. L. Stratonovich (1959,
+USSR)
+Conditional Markov nonlinear filtering (POMDP belief-state recursion)
+(Stratonovich, 1959)
+0
+V. I. Varshavsky &
+I. P. Vorontsova (1963)
+Variable-structure stochastic automata (direct policy probability updates, 11 yrs
+pre-Narendra) (Varshavsky and Vorontsova, 1963)
+0
+Ya. Z. Tsypkin (1966–68,
+USSR)
+Unified stochastic approximation theory of RL, adaptation, and learning (Tsypkin,
+1971)
+0
+V. A. Yakubovich (1968–
+72, USSR)
+Finitely convergent robot RL (Kuznechik, Yastreb, Eye-Hand, Cyclist) (Yakubovich,
+1968, 1972)
+0
+N. N. Krasovsky (1960s–
+70s, USSR)
+Positional differential games (adversarial / minimax RL) (Krasovsky and Subbotin,
+1988)
+0
+V. G. Sragovich (1976,
+1981, USSR)
+Adaptive control of unknown Markov chains with rewards (10 yrs pre-Q-learning)
+(Sragovich, 1976, 1981)
+0
+E. B. Dynkin &
+A. A. Yushkevich
+(1975/79)
+Measure-theoretic Controlled Markov Processes (Dynkin and Yushkevich, 1979) 0
+4.3 Audit III: Deep Learning Canon — Schmidhuber (2015 & 2022) and the 2,104-Paper Turing
+Laureate Audit
+We audited deep learning’s canonical record at two complementary levels.
+Tier 1: Verbatim Scan of Schmidhuber (2015) and Schmidhuber (2022) (569,000 Characters).
+While Jürgen Schmidhuber genuinely co-invented LSTM (Hochreiter and Schmidhuber, 1997) and prominently
+===== PAGE 16 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 16
+credited Ivakhnenko and Lapa (14 and 18 hits across 2015 and 2022), screening our Top 50 Soviet AI Pioneers
+across both surveys (291,000 chars in 2015; 278,000 chars in 2022) with hand-verified context reveals: 43/50
+(86%) omitted in 2015; 39/50 (78%) omitted in 2022; and 37/50 (74%) omitted in both (0/0), including Polyak,
+Nesterov, Glushkov, Raudys, Zhuravlev, Mockus, Kussul, Krasulina, Brusentsov, Bongard, and Adelson-Velsky.
+Only 5/50 (10%) appear in both surveys (Kolmogorov 10/9, Vapnik 6/4 with zero body-prose mentions in
+2022, Ivakhnenko 14/18, Lapa 3/10, Levin 2/2). MIPT professor Alexander I. Galushkin—who printed his
+368-page multilayer backpropagation monograph in 8,000 copies in Moscow in 1974 (Galushkin, 1974) (12 years
+before Rumelhart et al. 1986), published in Springer from 1973, placed 9 English DOIs in IEEE Xplore in 1992,
+presented at IEEE IJCNN (1993, 2006, 2007), and authored Galushkin (2007)—received 0 mentions in 2015 and
+half a sentence citing only his 2007 book in 2022.
+Tier 2: Complete OpenAlex Career Audit of Hinton, LeCun, and Bengio (2,104 Works, 33,495
+Resolved References; Frozen Snapshot 14 December 2026). Harvesting the full OpenAlex bibli-
+ographies of Geoffrey E. Hinton (A5108093963: 408 works, 4,950/5,062 refs resolved = 97.8%), Yann
+LeCun (A5001226970: 519 works, 8,016/8,198 refs = 97.8%), and Yoshua Bengio (A5086198262: 1,177 works,
+20,529/20,976 refs = 97.9%)—and manually purging three non-Soviet homonyms (Mor Schlesinger 2019, Tuviah
+E. Schlesinger 2025, Levin U. L. Brinkmann 2024)—yields across our 48-pioneer Soviet AI roster1 (Table 7):
+• Hinton: 43/48 (89.6%) never cited across 408 works (only 5 ever cited: Vapnik 8× post-1995 U.S. only with
+0 Chervonenkis, Polyak 1× in 2013 with Sutskever (Sutskever et al., 2013), Nesterov 1× in 2013, Tikhonov
+1× in 2014 (Srivastava et al., 2014), Levenshtein 1× in 1997). Across Hinton’s seven career-defining papers
+(189,582 combined citations, including Rumelhart et al. 1986 and LeCun et al. 2015), Soviet AI citations
+equal zero.
+• LeCun: 40/48 (83.3%) never cited across 519 works (8 cited: Bell Labs colleague Vapnik 34×, Chervonenkis
+8×, Polyak 8×, Tikhonov 3×, Nesterov 2×, Kolmogorov 1×, Levenshtein 1×, Arnold 1×).
+• Bengio: 37/48 (77.1%) never cited across 1,177 works (11 cited: Vapnik 49×, Nesterov 8×, Polyak 6×,
+Nemirovski 4×, Vovk 3×, Kolmogorov 2×, Gammerman 2×, Levin 2×, Chervonenkis 1×, Pontryagin 1×,
+Tikhonov 1×). Across 8 of Bengio’s top 10 most-cited papers (278,948 combined citations), Soviet AI citations
+equal zero.
+• Combined Laureates: 35/48 (72.9%) core Soviet pioneers received zero citations across all 2,104 papers
+and 33,495 resolved references—whereas 4/4 (100%) non-Soviet historical comparators received 421 citing
+papers inside the exact same corpus (Schmidhuber 342, Fukushima 50, Werbos 28, Linnainmaa 1).
+Table 7: Audit III: Side-by-Side Comparison of Schmidhuber (2015, 2022) Context Mentions vs. Complete OpenAlex
+Career Citations Across Hinton, LeCun, and Bengio (2,104 Works, 33,495 Resolved References).
+Soviet Pioneer SFI Sch. ’15 Sch. ’22 Trio (/2,104) Hand-Verified Audit Context
+A. N. Kolmogorov 95.2 10 9 3 Credited in Schmidhuber; 0 Hinton, 1 LeCun (2025), 2 Bengio
+V. N. Vapnik 94.9 6 4 91 0 body-prose in Sch. ’22 (bib only); Bell Labs emigration drove
+Trio cites
+M. A. Aizerman 83.6 0 1 0 0 body-prose in Sch. ’22 ([SVM1-6] bracket); 0/2,104 in Trio
+B. T. Polyak 82.6 0 0 15 Omitted in Sch. ’15 & ’22; entered Hinton 2013 via Sutskever
+A. Ya. Chervonenkis 82.2 0 1 9 0 body-prose in Sch. ’22; 0 in Hinton vs. 8 for Vapnik
+Yu. E. Nesterov 82.1 0 0 11 Omitted in Sch. ’15 & ’22; entered Hinton 2013 via Sutskever
+A. G. Ivakhnenko 80.8 14 18 0 Full body-prose credit in Schmidhuber; literally 0/2,104 in Trio
+V. M. Glushkov 71.1 0 0 0 39× in CIA 1964 report; 0 in Sch. ’15/’22 and 0/2,104 in Trio
+Yu. I. Zhuravlev 68.4 0 0 0 Omitted across both Schmidhuber surveys and all 2,104 Trio works
+T. P. Krasulina 64.2 0 0 0 Online PCA (+13yr pre-Oja); 0 in Sch. ’15/’22 and 0/2,104 in
+Trio
+N. P. Brusentsov 63.5 0 0 0 1958 Setun ternary computer (+66yr pre-BitNet); 0 across all
+A. I. Galushkin 61.8 0 2 0 Half a sentence in Sch. ’22 (2007 Springer only); 0/2,104 in Trio
+1Complete 48-pioneer Tier-2 OpenAlex roster (frozen in LeCun_Bengio_OpenAlex_Raw_Audit_2026-12-14.json): Kolmogorov,
+Ivakhnenko, Galushkin, Vapnik, Chervonenkis, Aizerman, Braverman, Rozonoer, Tsetlin, Bongard, Glushkov, Kantorovich, Pontrya-
+gin, Polyak, Nesterov, Nemirovski, Tikhonov, Zhuravlev, Kovalevsky, Schlesinger, Vintsyuk, Stratonovich, Pinsker, Levenshtein,
+Dobrushin, Levin, Feldbaum, Tsypkin, Yakubovich, Lyapunov, Arnold, Krein, Gelfand, Vovk, Gammerman, Shiryaev, Dynkin,
+Krasovsky, Subbotin, Lupanov, Yablonsky, Kronrod, Adelson-Velsky, Landis, Brudno, Brusentsov, Kabulov, Chavchanidze (distinct
+from the 1964 CIA roster because Tier 2 includes post-1964 figures such as Vapnik, Nesterov, Galushkin, and Vovk).
+===== PAGE 17 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 17
+Proposition 4.1 (Exact Hypergeometric Citation-Barrier Asymmetry Test). Let N = 52 pioneers consist of
+nS = 48 core Soviet AI founders (kS = 13 cited across all 2,104 works of Hinton, LeCun, and Bengio; 35 uncited)
+and nW = 4 non-Soviet historical comparators (kW = 4 cited: Schmidhuber, Fukushima, Werbos, Linnainmaa; 0
+uncited), giving K = 17 cited pioneers overall. Under the null hypothesis H0 of geographically neutral citation
+recall, the exact one-sided Fisher probability is
+pFisher =
+(17
+4
+)(35
+0
+)
+(52
+4
+) = 2,380 270,725 = 0.008791 < 0.01. (9)
+Even under a conservative counterfactual adding five additional uncited Soviet pioneers to the cited set (K =
+17→ 22),
+(22
+4
+)
+/
+(52
+4
+)
+= 7,315/270,725 = 0.02702< 0.05 continues to reject geographical neutrality.
+Proof. Conditioned on fixed marginals (K = 17,N−K = 35) and (nW = 4,nS = 48), the number X of cited non-
+Soviet comparators follows Hypergeometric(52, 17, 4). Because X≤ 4, P(X≥ 4) = P(X = 4) =
+(17
+4
+)(35
+0
+)
+/
+(52
+4
+)
+.
+Direct evaluation yields
+(17
+4
+)
+= 2,380 and
+(52
+4
+)
+= 270,725, giving 2,380/270,725 = 476/54,145≈ 0.0087912.
+Methodological Qualification on Comparator Selection. While the exact hypergeometric arithmetic
+in Proposition 4.1 is strict under its fixed-margin null, two design limitations constrain causal generalization:
+(i) the four non-Soviet comparators (Schmidhuber, Fukushima, Werbos, Linnainmaa) are directly adjacent
+to neural-network backpropagation and CNNs (and Schmidhuber is an active contemporary peer accounting
+for 342/421 citing papers), whereas the 48-pioneer Soviet roster spans broader cybernetics, hardware, and
+mathematical-control domains with lower baseline overlap with connectionist papers; and (ii) with nW = 4, the
+test is sensitive to comparator composition (if one of the four comparators were uncited, p = 0.0812; adding two
+uncited non-Soviet cybernetics comparators gives nW = 6,kW = 4 =⇒ p = 0.0707). Proposition 4.1 should
+therefore be read as an exact directional check on this specific roster rather than a population-wide test across
+all fields.
+Crucially, this evidence demonstrates structural network proximity, not personal bias: Hinton collaborated
+closely with Soviet-born scientists (Ilya Sutskever, Ruslan Salakhutdinov, Alex Krizhevsky, Andriy Mnih),
+and Polyak, Nesterov, and Tikhonov entered Hinton’s citations precisely in 2013–2014 via those collaborators
+(Sutskever et al., 2013; Srivastava et al., 2014). Likewise, LeCun cited Vapnik 34× after Vapnik joined Bell Labs.
+Without a physical human bridge, even English-translated Soviet literature stayed invisible.
+4.4 Audit IV: k-Means, Competitive Learning, and Unsupervised EM Clustering
+Scanning all 17 pages (49,124 characters; 16 references) of MacQueen (1967) verbatim reveals 0 of 16 references
+to any Soviet or Eastern Bloc paper (Table 8): zero mentions of Steinhaus (1956) (Poland, 1956), Ivakhnenko
+(1963); Ivakhnenko and Lapa (1965) (translated in Ivakhnenko and Lapa 1966, pp. 173–176, Sept. 1966, $6.00),
+Schlesinger (1968) (Kiev, 1965/1968 unsupervised Gaussian-mixture ML EM algorithm, 9–12 years before
+Dempster et al. 1977), Braverman (1966), or Tsypkin and Kelmans (1970). Historical fairness is mandatory:
+MacQueen’s own References [9]–[10] confirm independent work from 1962–1965 (prior to JPRS 37,803), ruling
+out plagiarism and establishing independent parallel discovery followed by a 100% citation blackout of the
+Eastern Bloc clustering school.
+4.5 Audit V: Optimal State Estimation and Filtering — Stratonovich (1959) vs. Kalman (1960)
+Beneath Rudolf E. Kálmán’s celebrated March 1960 linear-Gaussian filter (Kalman, 1960) stand five Russian and
+Soviet mathematical layers: (1) A. M. Lyapunov (1892) covariance stability; (2) A. A. Markov (1906) state-space
+chains; (3) Kolmogorov (1941) MMSE stationary prediction prior to Wiener’s wartime report; (4) Stratonovich
+(1959, 1960) exact recursive conditional Markov equations for general nonlinear optimal filtering, published a full
+year before Kálmán’s linear-Gaussian special case (Kálmán met Stratonovich personally at the 1st IFAC World
+Congress in Moscow in June 1960); and (5) Yakubovich (1962), who proved the Kalman–Yakubovich–Popov
+(KYP) Lemma one year before Kálmán (1963).
+A verbatim scan of Kalman (1960) finds explicit credit to Norbert Wiener as Reference [1] paired with zero
+citations to Kolmogorov (1941) (which predated Kalman by 19 years) and zero citations to Stratonovich
+(1959) (whose late-1959 Russian Radiofizika article and 1960 Issue 2 SIAM translation were contemporaneous with
+Kalman’s March 1960 publication, prior to their June 1960 Moscow IFAC meeting; honest global historiography
+also acknowledges Danish astronomer Thiele 1880 and RAND’s Swerling 1959). Numerically, Stratonovich (1959)
+===== PAGE 18 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 18
+Table 8: Audit IV: Chronological Priority Ledger for k-Means, Competitive Learning, and Unsupervised EM vs. Verbatim
+Citations in MacQueen (1967) (17 pp., 16 References).
+Year Pioneer & City Verified Clustering Contribution MacQueen
+’67
+1956 H. Steinhaus (Poland)
+(Steinhaus, 1956)
+First formal publication of minimum-dispersion k-group partitioning 0
+1957
+(pub. ’82)
+S. Lloyd (Bell Labs,
+USA)
+Batch Voronoi/centroid 1D PCM quantization (internal memo unpublished until
+1982)
+0
+1963 /
+1965
+A. G. Ivakhnenko &
+V. G. Lapa (Kiev)
+(Ivakhnenko, 1963;
+Ivakhnenko and Lapa,
+1965)
+Alpha online running-average centroid (sequential k-means) + exponential com-
+petitive learning (+17yr pre-Kohonen); U.S. JPRS 37,803 (Sept. 1966, $6.00)
+(Ivakhnenko and Lapa, 1966)
+0
+1965 E. Forgy (USA) Half-page Biometrics abstract on batch centroid reassignment 4× (Ref. [7])
+1965 /
+1968
+M. I. Schlesinger (Kiev)
+(Schlesinger, 1968)
+Unsupervised Gaussian-mixture ML clustering (EM algorithm, +9–12yr pre-
+Dempster et al. 1977)
+0 [con-
+temp./post]
+1966
+(Oct.)
+E. M. Braverman
+& A. A. Dorofeyuk
+(Moscow IPU) (Braver-
+man, 1966)
+Unsupervised “learning without a teacher” via potential functions 0 [post-1965]
+1967 /
+1970
+Ya. Z. Tsypkin &
+G. K. Kelmans
+(Moscow IPU) (Tsypkin
+and Kelmans, 1970)
+Stochastic-approximation convergence proofs for recursive prototype clustering 0 [post-1965]
+1967 J. B. MacQueen
+(UCLA, USA) (Mac-
+Queen, 1967)
+Coined “k-means” & proved sequential sample-mean convergence (independent
+from 1962–65; 16/16 Western refs)
+—
+coincides with Kalman (1960) to 4.44 × 10−16 in the linear-Gaussian limit, cuts RMSE by 42.9% on a cubic
+sensor (0.3076 vs. 0.5390), and wins 30/30 Monte Carlo trials on the canonical bimodal nonlinear benchmark in
+Listing E.7 (Section 6).
+4.6 Audit VI: Diffusion Models, Reverse-Time SDEs, and Flow Matching (107-Page Verbatim
+Audit)
+Modern generative diffusion and flow-matching architectures were engineered by Sohl-Dickstein et al. (2015), Ho
+et al. (2020), Song et al. (2021), and Lipman et al. (2023), building on Anderson (1982)’s reverse-time SDE.
+Yet their mathematical infrastructure depends on seven Soviet pillars: Kolmogorov (1931), Kantorovich (1942),
+Skorokhod (1956), Girsanov (1960), Pinsker (1964), Stratonovich (1966), and Vaserstein (1969) (universally
+respelled “Wasserstein”). Across all 107 combined pages (Table 9), despite 152 SDE mentions in Song et al.
+(2021) and 12 OT mentions in Lipman et al. (2023), Girsanov, Kantorovich, Skorokhod, Stratonovich, and
+Pinsker each score 0/4 papers, and the words “Soviet,” “USSR,” and “Russia” appear zero times. Because
+page-limited ML conference papers also omit original pre-1960 primary papers for classical Western theorems
+via “obliteration by incorporation” (e.g., citing intermediate texts like Anderson 1982 rather than primary Itô,
+Doob, or Monge papers), Audits VI and VII reflect the joint effect of conference citation compression and Cold
+War disconnection. Numerically, Girsanov reverse-drift score guidance reduces Vaserstein W1 distance by 63.6%
+(1.2257→ 0.4457) in 40 steps.
+Table 9: Audit VI: Verbatim 107-Page Citation Scorecard Across the Four Founding Diffusion and Flow-Matching
+Papers (2015–2023).
+Foundational Diffusion Paper (arXiv ID, Pages) Kolm./F–P Vaserstein Kant.
+(OT)
+Girs. / Skor. / Strat.
+/ Pinsk.
+Sohl-Dickstein et al. (2015) (ICML 2015, 1503.03585, 18 pp.) 1 / 3 0 0 0 / 0 / 0 / 0
+Ho et al. (2020) — DDPM (NeurIPS 2020, 2006.11239, 25 pp.) 0 / 0 0 0 0 / 0 / 0 / 0
+Song et al. (2021) — Score-SDE (ICLR 2021, 2011.13456, 36 pp.;
+152 SDE mentions)
+4 / 2 0 0 0 / 0 / 0 / 0
+Lipman et al. (2023) — Flow Matching (ICLR 2023, 2210.02747,
+28 pp.; 12 OT mentions)
+0 / 5 1
+(“Wasserstein”)
+0 0 / 0 / 0 / 0
+TOTAL (4 Papers, 107 pp.; 0 “Soviet/USSR/Russia”) 5 / 10 1 0 / 4 0 / 0 / 0 / 0
+===== PAGE 19 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 19
+4.7 Audit VII: Graph Neural Networks and Geometric Deep Learning (215-Page Verbatim Audit)
+Geometric Deep Learning (GDL) illustrates why honest audits must record both fair credit and deep erasure
+simultaneously (Table 10). As a modern neural unification of Klein’s Erlangen Program and Noether’s symmetry
+theorem, GDL was synthesized in the West (Bruna et al., 2014; Cohen and Welling, 2016; Kipf and Welling,
+2017; Cohen et al., 2018; Bronstein et al., 2021). Scanning all 215 combined pages verbatim confirms
+explicit, honorable credit in two places: Kipf and Welling (2017) credit Weisfeiler and Leman (1968) 10× and
+Chebyshev 6×, while Bronstein et al. (2021) (160 pp.) credit Weisfeiler–Leman 11–13× and Leningrad geometer
+Mikhail Gromov 5×. Simultaneously, however, eight foundational Soviet pillars receive literally zero
+citations across all 215 pages: Pontryagin (1934 duality), Gelfand (spherical functions), Vilenkin (1965 SO(3)
+representations—despite 126 group/equivariance mentions in Cohen and Welling 2016 and 48 harmonic mentions
+on SO(3)/S2 in Cohen et al. 2018), Alexandrov (intrinsic non-smooth mesh geometry), Kovalevsky (1980)
+(abstract cell complexes), Fain (1970) (continuous-group vision), Vladut (1963 chemical graph indexing), and
+Nadaraya—plus four additional pillars (Kantorovich, Vaserstein, Kolmogorov, and Vapnik) with zero citations
+in Bronstein et al. (2021), and 0 mentions of “Soviet,” “USSR,” or “Russia” across all 215 pages.
+Table 10: Audit VII: Five-Work Verbatim Forensic Audit of Graph Neural Networks and Geometric Deep Learning
+(2014–2021, 215 Pages Scanned).
+Canonical GNN / GDL
+Text (Pages)
+WL
+(1968)
+Cheb. /
+Gromov
+Pontryagin / Gelfand / Vilenkin / Alexandrov / Ko-
+valevsky / Fain / Vladut / Nadaraya
+USSR /
+Rus.
+Bruna et al. (2014) (ICLR
+2014, 1312.6203, 14 pp.)
+0 0 / 0 0 (despite 16 harmonic/Fourier mentions) 0
+Cohen and Welling (2016)
+— G-CNNs (ICML 2016,
+1602.07576, 12 pp.)
+0 0 / 0 0 (despite 126 group/equivariance mentions) 0
+Kipf and Welling (2017)
+— GCN (ICLR 2017,
+1609.02907, 14 pp.)
+10×
+(App.)
+6× / 0 0 (honest WL & Chebyshev credit) 0
+Cohen et al. (2018) —
+Spherical CNNs (ICLR
+2018, 1801.10130, 15 pp.)
+0 0 / 0 0 (despite 48 harmonic/Fourier mentions on SO(3)/S2) 0
+Bronstein et al. (2021) —
+GDL (2021, 2104.13478, 160
+pp.)
+11×/13× 0 / 5× 0 for all 8 + 0 Kolmogorov, Kantorovich, Vaserstein, Vapnik 0
+5 Stigler’s Law of Eponymy and Post-1991 Emigration Contrasts
+Stigler (1980) observed that no scientific discovery is named after its original discoverer. Across the Cold War
+divide, geopolitical partition, asymmetric conference access, and post-1991 institutional relocation generated
+striking one-to-two-order-of-magnitude visibility gaps in modern citation indices.
+5.1 Conceptual Multiplicative Visibility Decomposition
+As a conceptual benchmark for interpreting bibliometric visibility in databases such as OpenAlex, consider
+an idealized multiplicative exposure model in which researcher i with intrinsic mathematical impact Ii > 0
+accumulates observed citations Ci according to
+Ci = Ii· exp
+(
+−αlang Li−αIC Bi +βemig Ei
+)
+εi, (10)
+where Li∈{0, 1} indicates non-Anglophone primary publication, Bi∈{0, 1} indicates peak career confinement
+behind the Iron Curtain, Ei∈{0, 1} indicates permanent relocation into a Western hub, and E[lnεi] = 0.
+Proposition 5.1 (Idealized Co-Author Ratio Decomposition). Under (10), if two co-authors A (EA = 1) and
+B (EB = 0) had strictly identical career output and impact (IA = IB), primary publication language (LA = LB),
+and Soviet origin (BA = BB = 1), then intrinsic quality, language friction, and origin would cancel identically in
+the log citation ratio:
+ln
+(CA
+CB
+)
+= βemig + ln
+(εA
+εB
+)
+, ˆMemig = CA CB . (11)
+===== PAGE 20 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 20
+Proof. Taking logarithms of (10) for A and B and subtracting cancels lnI, αlangL, and αICB under IA = IB,
+LA =LB, BA =BB, EA = 1, and EB = 0, leaving ln(CA/CB) =βemig + ln(εA/εB).
+Identification Boundary (Descriptive vs. Causal Interpretation). In real career-level OpenAlex data,
+the strict IA = IB premise of Proposition 5.1 does not hold: citations to jointly authored Soviet papers accrue
+identically to both co-authors (barring disambiguation splits), so large career-total gaps between an emigrant
+and a stay-behind co-author reflect a compound of (i) post-emigration solo and new-coauthor Western output
+(such as Vapnik’s post-1990 Bell Labs SVM publications), (ii) positive selection into emigration and institutional
+resource access (Borjas and Doran, 2012; Ganguli, 2015), and (iii) OpenAlex false-negative indexing deficits for
+pre-1990 Cyrillic, non-DOI venues (Culbert et al., 2025). Accordingly, we report the empirical OpenAlex ratios
+in Table 11 strictly as descriptive visibility contrasts rather than causally identified single-pair treatment effects.
+5.2 Empirical Multipliers, Emigrant vs. Stay-Behind Cohorts, and SFI Stability
+Applying these descriptive comparisons to our frozen OpenAlex snapshot (11 December 2026) produces sharp
+visibility separation (Table 11):
+1. Support Vector Machines as a Two-Lab Moscow IPU Synthesis (1963–1964 → Bell Labs
+1992–1995): A striking case of Stigler’s Law and institutional synthesis is the Support Vector Machine
+(SVM), widely misremembered as a 1990s Bell Labs invention. In fact, both foundational pillars of the SVM
+were created in Moscow nearly three decades earlier inside the exact same Soviet research institute—the
+Institute of Control Sciences (IAT / IPU AN SSSR)—by two rival laboratories: (i) the maximum-margin
+linear separating hyperplane (Generalized Portrait / Obobshchennyi Portret) was invented by Vapnik and
+Lerner (1963) and Vapnik and Chervonenkis (1964) in Lerner’s laboratory, and (ii) the implicit Hilbert-space
+kernel trick (Method of Potential Functions, K(x, x′) = ⟨Φ(x), Φ(x′)⟩) was invented in the exact same year by
+Aizerman et al. (1964) in Aizerman’s competing laboratory down the hall at IPU. What Boser et al. (1992)
+and Cortes and Vapnik (1995) accomplished at AT&T Bell Labs nearly thirty years later was to synthesize
+Vapnik’s own 1963–1964 Soviet linear max-margin classifier with his former competitor IPU laboratory’s
+1964 kernel trick (together with soft-margin slack variables ξi for non-separable data)—turning a two-lab
+Moscow synthesis into one of the most cited algorithms in Western machine learning only after Vapnik’s
+1990 emigration to Bell Labs.
+2. Vapnik vs. Chervonenkis Career-Level Descriptive Contrast (37.8×): Vapnik and Chervonenkis
+(1964, 1968, 1971, 1974) co-created VC theory at Moscow IPU. Vapnik emigrated permanently to AT&T
+Bell Labs in late 1990 (Boser et al., 1992; Cortes and Vapnik, 1995; Vapnik, 1995), while Chervonenkis
+remained anchored at Moscow IPU. OpenAlex career-total citations stand at 233,675 vs. 6,176—a 37.8×
+descriptive career contrast driven principally by Vapnik’s post-1990 Western institutional output (SVMs and
+English SLT monographs) and OpenAlex’s incomplete coverage of pre-1990 Cyrillic editions, illustrating how
+institutional relocation transforms downstream citation visibility.
+3. Non-Soviet Descriptive Contrast (9.8×): In allied Japan, Fukushima (1980)’s English-language Biological
+Cybernetics Neocognitron paper (W613766092: 7,707 OpenAlex cites; followed by Fukushima 1986) trails
+LeCun et al. (1998) (W2112796928: 75,558 cites; LeCun et al. 1989: 15,587 cites) by 9.8×. Because Fukushima
+(1980) was published in English and differs algorithmically and chronologically (+18yr, unsupervised vs.
+supervised CNN/MNIST) from LeNet-5, this ratio serves as a descriptive non-Soviet benchmark rather than
+a pure linguistic control.
+4. Paper-to-Paper Stay-Behind Ratios (21.5× to 461.2×): Across paired landmark papers in OpenAlex,
+stay-behind Soviet pioneers show substantially steeper ratios: Ivakhnenko (1971) (W2150913357: 1,951
+cites) trails Rumelhart et al. (1986) (W1498436455: 41,966 cites) by 21.5× (+15yr lead); Krasulina (1969)
+(W2063588877: 50 cites) trails Oja (1982) (W2432567885: 2,929 cites) by 58.6× (+13yr lead); and Galushkin
+(2007) (W4248640898: 91 cites, translating his 1974 monograph) trails Rumelhart et al. (1986) (41,966 cites)
+by 461.2×.
+Cohort trajectories show a consistent descriptive pattern: westbound emigrants (Vapnik, Nesterov, Ne-
+mirovski, Gromov, Vovk, Gammerman, Levin) entered Western canonical citations, whereas stay-behind peers
+(Chervonenkis, Galushkin, Ivakhnenko, Tsetlin, Yakubovich, Nadaraya, Kovalevsky, Shabanov-Kushnarenko)
+experienced severe Western bibliographic omission. Even Polyak (1964) (who stayed at Moscow IPU) was omitted
+===== PAGE 21 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 21
+0/0 in both Schmidhuber surveys and entered Hinton’s citations only in 2013 via Ilya Sutskever (Sutskever et al.,
+2013).
+To rank foundational contributions transparently without relying solely on raw citations, we define the
+four-component Scientific Foundational Index (SFI) on a 0–100 scale (frozen snapshot 11 December 2026;
+code in build_scientific_godfathers.py):
+SFI(p) = 100
+4∑
+j=1
+wjSj(p),
+4∑
+j=1
+wj = 1, (12)
+with explicit normalized components Sj(p)∈ [0, 1]:
+Spriority(p) = min
+(
+1, ln(1 + max(0, ∆tp)) ln(31) ) , Sbreadth(p) = min ( 1, Dp 6 ) ,
+Scitation(p) = log10(1 +Ctop3 p ) maxq log10(1 +Ctop3 q ) , Slineage(p) = min ( 1, log10(1 +W db p + 5Gdb p + 0.15W OA p ) 2.65 ) ,
+where ∆tp is verified chronological priority lead in years (capped at 30), Dp is the count of distinct AI/ML
+foundational domains impacted (capped at 6), Ctop3 p is the OpenAlex citation sum of pioneer p’s top-three
+verified landmark works, W db p and Gdb p are indexed primary works and verified PhD students in brain.db, and
+W OA p is verified OpenAlex works. Across three sharply distinct weighting regimes—Balanced (35/35/15/15),
+Priority-Heavy (45/35/5/15), and Citation-Heavy (20/25/40/15)—rank ordering remains highly stable (Spearman
+ρ = 0.922 and 0.859 across n = 25 pioneers in godfathers_scientific_audit.json, with #1 Kolmogorov
+SFI = 95.2 and #2 Vapnik SFI = 94.9 invariant; ρ = 0.890 and 0.912 for the Top 50 Soviet pioneers; and
+ρ = 0.953 and 0.897 for the Optimization Godfathers audit, where 16/20 = 80% of Soviet optimization founders
+are absent from Google Scholar’s Optimization Top 30).
+Table 11: Descriptive Stigler’s Law Paired Citation Ratios (OpenAlex Snapshot 11 December 2026) and Post-1991
+Emigrant vs. Stay-Behind Trajectories, Reporting Exact Raw Counts and Comparison Units.
+Primary Pair or Pioneer
+Cohort
+Origin → Tra-
+jectory
+Raw Cites /
+Ratio
+Unit & Verified Bibliometric Signature
+Panel A: Descriptive OpenAlex Paired Citation Ratios (Exact Raw Counts)
+A. I. Galushkin (1974
+/ 2007) vs. Rumelhart–
+Hinton–Williams (1986)
+Moscow MIPT
+(stayed) vs.
+UCSD / Toronto
+91 vs. 41,966;
+461.2×
+Paper-to-paper (W4248640898 vs. W1498436455); 0/2,104 in Trio; full
+English book 2007
+T. P. Krasulina (1969) vs.
+E. Oja (1982)
+Leningrad
+(stayed) vs. Fin-
+land / IEEE
+50 vs. 2,929;
+58.6×
+Paper-to-paper (W2063588877 vs. W2432567885); 0/0 in Sch. ’15/’22;
+0/2,104 in Trio
+A. Ya. Chervonenkis vs.
+V. N. Vapnik (career to-
+tals)
+Moscow IPU
+(stayed) vs. Bell
+Labs (1990)
+6,176 vs. 233,675;
+37.8×
+Career-total descriptive contrast (driven by post-1990 Western
+output + OpenAlex Cyrillic gaps)
+A. G. Ivakhnenko (1971)
+vs. Rumelhart–Hinton–
+Williams (1986)
+Kiev IC (stayed)
+vs. UCSD /
+Toronto
+1,951 vs. 41,966;
+21.5×
+Paper-to-paper (W2150913357 vs. W1498436455); 14/18× in Sch., yet
+0/2,104 in Trio
+K. Fukushima (1980) vs.
+LeCun et al. (1998) [Non-
+Soviet Contrast]
+Tokyo NHK
+(Japan) vs. Bell
+Labs
+7,707 vs. 75,558;
+9.8×
+Paper-to-paper (W613766092 vs. W2112796928); English-pub. descrip-
+tive contrast
+Panel B: Descriptive Emigrant vs. Stay-Behind Cohort Trajectories
+Emigrants: Vapnik, Nes-
+terov, Nemirovski, Gromov,
+Vovk, Levin
+Moscow /
+Leningrad → Bell
+Labs, UCLou-
+vain, GT, IHES,
+RHUL, MIT/BU
+Post-1978–1991
+relocation
+Present in Western canon: Nesterov & Nemirovski in Scholar Opt.
+Top 30; Gromov 5× in Bronstein GDL; Vapnik 91× in Trio; Levin
+in both Schmidhuber
+Stay-Behind Peers:
+Chervonenkis, Galushkin,
+Ivakhnenko, Tsetlin,
+Yakubovich, Nadaraya,
+Kovalevsky, Shabanov-
+Kushnarenko
+Moscow, Kiev,
+Leningrad, Tbilisi,
+Kharkov
+Remained in
+USSR / CIS
+Severe Western omission: 0/14 Attention (Nadaraya), 0/548pp.
+S&B (Yakubovich), 0/215pp. GDL (Kovalevsky), 0/2,104 Trio
+(Galushkin, Ivakhnenko, Tsetlin)
+6 Reproducible Mathematical and Computational Verification
+Historical claims about algorithmic equivalence must be verified numerically rather than asserted rhetorically.
+The companion script verify_appendix_e.py implements twelve zero-dependency, pure-NumPy proofs of
+===== PAGE 22 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 22
+foundational Soviet AI algorithms (1958–2005) with fixed deterministic seeds. Every metric in Tables 12–14 was
+executed live under Python 3 / NumPy 2.5.5 with zero assertion failures (RC=0).
+Table 12: Live-Verified Execution Summary of All Twelve Pure-NumPy Reference Proofs in verify_appendix_e.py
+(Deterministic Seeds, RC=0).
+ID Soviet Algorithm
+(Year)
+Modern Bench-
+mark
+Live-Verified Numerical Outcome (verify_appendix_e.py)
+E.1 Nadaraya (1964) Gaus-
+sian Kernel Regression
+Vaswani et al.
+(2017) Softmax
+Attention
+Max abs. error across 4 tensor shapes up to (128, 128, 256, 128): 3.331 × 10−16
+(spherical RBF) and 9.992× 10−16 (exp kernel; 0.000 at d = 256).
+E.2 Brusentsov (1962) Se-
+tun Ternary (1958)
+Ma et al. (2024)
+BitNet b1.58
+0 errors on [−10,000, +10,000] bijection/negation and 5,000 ripple additions;
+log2 3 = 1.584963 bits/trit; add/sub matmul matches dequantized FP64 to
+1.78–2.66× 10−15 (cos = 0.885–0.892,≈ 31% zeros).
+E.3 Ivakhnenko and Lapa
+(1965) Deep Polynomial
+GMDH
+Linear OLS on
+6-feature noisy
+nonlinear target
+Test RMSE drops 69.4%: OLS 1.1874 → Layer 1 (deg 2) 0.5893 → Layer 2
+(deg 4) 0.3747→ Layer 3 (deg 8) 0.3633 while pruning 3 irrelevant distractors.
+E.4 Polyak (1964) Heavy-
+Ball & Nesterov (1983)
+NAG
+Optimal-step
+Gradient Descent
+(d = 50,κ = 1000)
+To tol 10−8: GD 8,848 iters (1.00×), Polyak HB 385 iters (22.98×), Nesterov
+SC 443 iters (19.97×), Nesterov O(1/k2) µ-free 6,376 iters (1.39×).
+E.5 Tsetlin (1961) L2n,2
+& Yakubovich (1968)
+Grasshopper
+Exact Markov
+balance & online
+safe-jump RL
+Tsetlin L2n,2 (p1 = 0.25,p2 = 0.65) empirical Popt rises 0.87071 (n = 2)
+→ 0.98262 (n = 4) → 0.99951 (n = 8) → 1.00000 (n = 12). Grasshopper
+(d = 6,T = 5000): 9 ROI updates, 5 pain events, last pain at step 22, post-
+conv. reward 1.00000 (cos = 0.98435).
+E.6 Weisfeiler and Leman
+(1968) 1-WL Color
+Refinement
+Xu et al. (2019)
+MPNN expressiv-
+ity ceiling
+Assigns identical 1-class hash 1d0964e4 to C6 and K3 ⊔K3; separates same-
+degree-sequence (1, 2, 2, 2, 2, 3) pair GA (2 iters) vs. GB (3 iters); exact permu-
+tation invariance GA ≡GA,perm; separates P6 vs. K1,5.
+E.7 Stratonovich (1959)
+Nonlinear Grid Filter
+Kalman (1960)
+Linear KF & EKF
+(bimodal SSM)
+Across 30 trials ×T = 100: Stratonovich RMSE 4.5920 ± 0.6358 vs. Linear
+KF 12.9072 ± 1.5133 vs. EKF 22.1423 ± 9.8132; wins 30/30 against both EKF
+(−79.3% RMSE) and Linear KF (−64.4%).
+E.8 Vovk et al. (2005) Split
+Conformal Prediction
+Normal-theory
+MAD intervals on
+Student-t2.2
+Across 500 trials (ncal = 150): CP meets exact finite-sample guarantee [1 −
+α, 1 −α + 1/151) at α ∈ {0.20, 0.10, 0.05} (0.8007, 0.9005, 0.9540), while
+Gauss-MAD undercovers sharply (0.7395, 0.8185, 0.8634).
+E.9 Beda et al. (1959)
+BESM Graph Autod-
+iff (JPRS 2696)
+Exact analyti-
+cal derivatives
+(pre-Wengert &
+Linnainmaa)
+Exact BESM p. 1–2 three-address graph a + b + sin √x (n = 200): max abs. err
+1.110× 10−16; 6-op nested graph max err 1.421× 10−14.
+E.10 Galushkin (1974) Arc-
+tan Surrogate Grad
+(p. 185)
+SpikingJelly ATan
+SNN kernel (2020)
+Across 20,001 grid points (α = 2.0,B = π): bitwise float64 diff 0.000 × 100;
+hard-Heaviside XOR converges 20/20 seeds (100.0%).
+E.11 Aizerman et al. (1964)
+Potential-Function
+Kernel Trick
+Linear perceptron
+on concentric
+circles
+Primal vs. dual quadratic kernel identity max err 1.421 × 10−14; concentric-
+circle test accuracy jumps 49.0%→ 99.0%.
+E.12 Krasulina (1969, 1970)
+Online PCA
+Oja (1982) &
+exact SVD eigen-
+vector
+d = 12,T = 8,000: Krasulina (1969/70) achieves | cos| = 0.99977, matching
+Oja (1982, 0.99977) 13 years earlier.
+6.1 Detailed Numerical Tables for Selected Benchmarks (Listings E.1–E.8)
+To facilitate independent auditing by referees and replication studies, Tables 13 and 14 record the granular
+per-configuration outputs of verify_appendix_e.py (deposited alongside the frozen 92-dossier JSON, 48-pioneer
+OpenAlex audit JSON, SFI audit JSON, and audits.json at https://hiddensovietai.com/audits.json
+and in the Zenodo replication archive). In addition to the eight granularly tabulated benchmarks (E.1–E.8),
+companion verification in audits.json confirms Tseitin (1968)’s Leningrad CNF transformation compresses
+an n = 20 XOR chain from 524,288 clauses to 77 clauses (6,808.9× compression), and confirms Aizerman et al.
+(1964)’s single-pair primal-versus-dual quadratic kernel evaluation holds to 4.44 × 10−16 (whereas batched matrix
+evaluation over n = 200 points in Listing E.11 yields max error 1.421 × 10−14 due to accumulated floating-point
+summation).
+===== PAGE 23 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 23
+Table 13: Granular Live-Verified Outputs for Listings E.1 (Nadaraya vs. Attention), E.2 (Setun/BitNet b1.58), E.3
+(Deep GMDH), and E.4 (Polyak vs. Nesterov vs. GD).
+Panel A: Listing E.1 — Nadaraya (1964) vs. Softmax Attention Across Tensor Shapes (15 Trials Each, Seed 1964)
+Shape (n,m,d,dv) Sph. RBF Err Exp. Err Gate Algebraic Interpretation
+(16, 16, 32, 32) 3.331× 10−16 8.882× 10−16 < 10−15 Exact IEEE-754 double-precision equiva-
+lence
+(32, 64, 64, 64) 2.776× 10−16 9.992× 10−16 < 10−15 Exact across asymmetric query/key lengths
+(64, 128, 128, 64) 2.776× 10−16 4.441× 10−16 < 10−15 Exact at Transformer head width d = 128
+(128, 128, 256, 128) 3.331× 10−16 0.000× 100 < 10−15 Bitwise zero diff on unnormalized exp kernel
+Panel B: Listing E.2 — Brusentsov (1958) Setun Ternary Add-Sub MatMul vs. FP32 / Dequantized BitNet b1.58
+MatMul Shape Absmean γ Zeros Add-Sub Err Rel. Frob. Cosine Sim. vs. FP32
+(32× 64)@(64× 64) 0.10002 31.25% 1.78× 10−15 0.5219 0.88485
+(64× 128)@(128× 128) 0.07007 31.07% 1.78× 10−15 0.5048 0.89155
+(64× 256)@(256× 256) 0.05011 30.87% 2.66× 10−15 0.5127 0.88824
+Panel C: Listing E.3 — Ivakhnenko (1965–68) 3-Layer Deep Polynomial GMDH (ntr = 400,nval = 200,nte = 300)
+Model / Depth Degree Pairs Train RMSE Val RMSE Test RMSE
+Linear OLS Baseline 1 6 1.0536 1.1234 1.1874
+GMDH Layer 1 2 15 0.6096 0.6074 0.5893
+GMDH Layer 2 4 15 0.3745 0.3876 0.3747
+GMDH Layer 3 8 15 0.3641 0.3683 0.3633
+Panel D: Listing E.4 — Quadratic Optimization (d = 50,κ = 1000, tol = 10−8, Seed 1964)
+Optimizer Iters Speedup Rel. Grad. Step α Momentum β
+Gradient Descent 8,848 1.00× 9.980× 10−9 0.00200 0.00000
+Polyak (1964) Heavy-
+Ball
+385 22.98× 9.541× 10−9 0.00376 0.88114
+Nesterov (1983)
+Strongly Convex
+443 19.97× 9.725× 10−9 0.00100 0.93869
+Nesterov (1983) O(1/k2)
+µ-free
+6,376 1.39× 9.881× 10−9 0.00100 Adaptive tk schedule
+Table 14: Granular Live-Verified Outputs for Listings E.5 (Tsetlin L2n,2), E.6 (1-WL Color Refinement), E.7 (Stratonovich
+vs. Kalman/EKF), and E.8 (Vovk–Gammerman–Shafer Split Conformal Prediction).
+Panel A: Listing E.5 — Tsetlin (1961) L2n,2 Linear-Tactic Automaton (p1 = 0.25,p2 = 0.65, 100,000 Steps)
+Automaton Depth Exact Popt Emp. Popt Reward Asymptotic Optimality Verification
+L4,2 (n = 2) 0.87113 0.87071 0.69773 Matches exact detailed balance within 4.2 ×
+10−4
+L8,2 (n = 4) 0.98128 0.98262 0.74233 Approaches theoretical ceiling 1−p1 = 0.7500
+L16,2 (n = 8) 0.99975 0.99951 0.74940 99.95% optimal arm selection without gradi-
+ents
+L24,2 (n = 12) 1.00000 1.00000 0.74961 Full empirical convergence to optimal arm
+Panel B: Listing E.6 — Weisfeiler & Leman (1968) 1-WL Color Refinement Across Canonical Graph Pairs
+Graph (|V| = 6) Degree Seq. Iters Classes 1-WL Expressivity Outcome
+C6 vs. K3 ⊔K3 (2, 2, 2, 2, 2, 2) 1 / 1 1 / 1 Identical hash 1d0964e4 (exact MPNN ceil-
+ing)
+GA (C4 + P2) vs.
+GA,perm
+(1, 2, 2, 2, 2, 3) 2 / 2 5 / 5 Exact isomorphism invariance across permu-
+tations
+GA vs. GB (K3 +P3) (1, 2, 2, 2, 2, 3) 2 / 3 5 / 5 Separates non-isomorphic graphs with equal
+degrees
+P6 vs. K1,5 (1, 1, 2, 2, 2, 2) vs. (15, 5) 2 / 1 3 / 2 Separates path from star in 1 refinement
+round
+Panel C: Listing E.7 — Bimodal Nonlinear SSM Tracking (30 Trials×T = 100, q = 10,r = 1)
+Filter Mean RMSE Std. Dev. Wins RMSE Reduction by Stratonovich
+(1959)
+Stratonovich (1959)
+Grid
+4.5920 0.6358 — Preserves exact bimodal posterior density
+Linear Kalman (1960) 12.9072 1.5133 30 / 30 −64.4% RMSE vs. Linear KF
+Extended Kalman
+(EKF)
+22.1423 9.8132 30 / 30 −79.3% RMSE vs. EKF (unimodal collapse)
+Panel D: Listing E.8 — Vovk–Gammerman–Shafer Split Conformal vs. Gaussian-MAD (500 Trials, Student-t2.2)
+Miscoverage α Target Band CP Cov. (± SE) CP Width Gauss-MAD Cov. Gauss-MAD Width
+α = 0.20 [0.8000, 0.8066) 0.8007± 0.0019 2.768 0.7395 (fail) 2.272
+α = 0.10 [0.9000, 0.9066) 0.9005± 0.0014 4.211 0.8185 (fail) 2.917
+α = 0.05 [0.9500, 0.9566) 0.9540± 0.0010 6.375 0.8634 (fail) 3.475
+===== PAGE 24 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 24
+6.2 Reproducible Forensic Bibliometrics Code Harness
+Listing 1 provides a self-contained Python snippet reproducing the exact Fisher hypergeometric test (Proposi-
+tion 4.1), descriptive Stigler citation ratio, Good–Turing/Chao1 archival diagnostics (Theorems 3.1–3.2), and
+Unicode-normalized, de-hyphenated, homonym-filtered verbatim PDF screening aligned strictly with Stages 2–4
+of Section 3.1.
+Listing 1: Deterministic Pure-Python Verification of Exact Fisher Asymmetry, Descriptive Stigler Ratio, Good–Turing /
+Chao1 Diagnostics, and Unicode-Normalized Verbatim PDF Screening (±120-Character Window).
+from math import comb
+import re
+import unicodedata
+import numpy as np
+# 1. Exact Fisher hypergeometric test (Proposition 4.1)
+n_soviet, cited_soviet = 48, 13 # 35 / 48 (72.9%) never cited in 2,104 Trio works
+n_comp, cited_comp = 4, 4 # 4 / 4 non-Soviet comparators (421 citing papers)
+N_tot, K_tot = n_soviet + n_comp, cited_soviet + cited_comp
+p_exact = comb(K_tot, cited_comp) * comb(N_tot - K_tot, 0) / comb(N_tot, n_comp)
+p_plus5 = comb(K_tot + 5, cited_comp) / comb(N_tot, n_comp)
+assert abs(p_exact - 2380 / 270725) < 1e-15 # 0.008791
+# 2. Descriptive career-total OpenAlex citation ratio (Section 5.2)
+vapnik_cites, cherv_cites = 233_675, 6_176
+career_ratio = vapnik_cites / cherv_cites # 37.836x (descriptive career ratio)
+# 3. Good-Turing link-mass diagnostic & bias-corrected Chao1 richness lower bound
+def good_turing_and_chao1(link_counts_per_author):
+counts = np.asarray(link_counts_per_author, dtype=int)
+counts = counts[counts > 0]
+N, S_obs = int(counts.sum()), int(len(counts))
+if N == 0:
+return {"N": 0, "S_obs": 0, "f1": 0, "f2": 0, "GT_cov": 0.0, "Chao1_bc": 0.0}
+f1, f2 = int(np.sum(counts == 1)), int(np.sum(counts == 2))
+return {"N": N, "S_obs": S_obs, "f1": f1, "f2": f2,
+"GT_cov": 1.0 - f1 / N,
+"Chao1_bc": S_obs + f1 * (f1 - 1) / (2.0 * (f2 + 1))}
+# 4. Unicode-normalized, lowercase-dehyphenated, homonym-filtered verbatim PDF audit
+def verbatim_audit_text(raw_pdf_text, pioneer_patterns, homonym_blocklist):
+norm = unicodedata.normalize("NFKD", raw_pdf_text).encode("ascii", "ignore").decode("ascii")
+clean = re.sub(r"([a-z])-\s*\n\s*([a-z])", r"\1\2", norm) # preserves Weisfeiler-Leman
+clean = re.sub(r"\s+", " ", clean)
+out = {}
+for name, pat in pioneer_patterns.items():
+hits = []
+for m in re.finditer(pat, clean, flags=re.IGNORECASE):
+ctx = clean[max(0, m.start() - 120):min(len(clean), m.end() + 120)]
+if not any(re.search(h, ctx, flags=re.IGNORECASE) for h in homonym_blocklist):
+hits.append(ctx)
+out[name] = len(hits)
+return out
+7 Limitations, Balanced Attribution, and Open Research Agenda
+Forensic bibliometrics loses scientific credibility the moment it crosses from empirical auditing into advocacy.
+We explicitly flag six methodological boundaries and traps that constrain interpretation of our results:
+1. Institutional Disconnection vs. Personal Malice: Zero citations do not prove copying or personal
+prejudice. As Audit IV establishes, MacQueen (1967)’s 1962–1965 UCLA working papers demonstrate
+independent parallel discovery of sequential k-means prior to JPRS 37,803. Similarly, Audit III shows that
+HintoncitedSovietpioneersassoonasSoviet-trainedcollaborators(Sutskever, Salakhutdinov)bridgedhislocal
+co-authorship graph in 2013–2014. Our data identify structural network and disciplinary compartmentalization,
+not individual bad faith.
+2. Avoiding Reverse Chauvinism: Restoring Soviet mathematical priority never diminishes genuine non-
+Soviet breakthroughs. Soviet science did not build Fukushima (1980)’s Neocognitron, Hochreiter and
+Schmidhuber (1997)’s LSTM, Scarselli et al. (2009) through Bronstein et al. (2021)’s Erlangen-Program GDL
+synthesis, or modern GPU-scale generative neural networks. Both the Soviet mathematical foundations and
+the Western/Japanese architectural innovations deserve accurate, non-overlapping credit.
+===== PAGE 25 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 25
+3. Translation-Lag Conditioning and Multi-Decade Countercases: Our 7.0-month public (and 8.0-month
+overall) median lag measures translation speed conditional on being translated inside our 92-dossier sample,
+not an unconditional translation rate across all Soviet research. Some major Soviet monographs experienced
+multi-decade book-translation delays (e.g., Galushkin’s 1974 Russian monograph appeared in complete
+English book form in 2007, a 33-year lag; Sragovich’s 1976/1981 RL books remain untranslated), and public
+availability does not by itself prove university library readership.
+4. Career-Level Confounding and OpenAlex Coverage Bias: Career-total OpenAlex contrasts such as
+Vapnik vs. Chervonenkis (37.8×) conflate institutional visibility of shared Soviet theorems with post-1990
+Western output and positive emigration selection (Borjas and Doran, 2012; Ganguli, 2015). Moreover, while
+manual screening eliminates OpenAlex false positives (homonyms such as Mor Schlesinger 2019, Tuviah
+E. Schlesinger 2025, Levin U. L. Brinkmann 2024), OpenAlex also exhibits false negatives for pre-1990
+Cyrillic, non-DOI Soviet venues (Culbert et al., 2025), which likely inflate stay-behind citation gaps relative
+to mathematics-specific indices (zbMATH Open, MathSciNet, RSCI).
+5. Obliteration by Incorporation and Comparator Breadth: In Audits I, VI, and VII, the simultaneous
+absence of Western classical antecedents (such as Watson 1964 and Parzen 1962 in attention papers)
+demonstrates that conference-length ML venues compress historical citations generally, compounding Cold
+War disconnection. Similarly, Proposition 4.1’s exact Fisher test relies on four DL-adjacent non-Soviet
+comparators against a broader 48-pioneer Soviet roster and is sensitive to comparator selection.
+6. Frame-Conditional Archival Diagnostics: Because Soviet ML Brain underwent targeted stratified gap-
+filling across Rounds 1–4 (driving CIA-1964 roster recovery from 32/48 untargeted to 48/48 post-targeting),
+ˆCGT = 71.18% and ˆSChao1,bc = 29,041 are frame-conditional diagnostics rather than literal i.i.d. completeness
+guarantees (Rajaraman et al., 2017), and remain subject to digitization survivorship and entity-resolution
+split errors.
+Open Research Agenda. Four concrete extensions follow directly from this framework: (a) extending the
+verbatim audit protocol with matched Western classical-mathematics comparator baselines (Itô, Doob, Monge,
+Weyl, Klein, Noether) and to State-Space Models (S4 / Mamba); (b) conducting matched-pair difference-in-
+differences analyses over pre-1991 Soviet publications cross-validated against zbMATH Open, MathSciNet, and
+eLIBRARY.RU/RSCI; (c) evaluating archival coverage against a strictly held-out post-1964 external Soviet
+cybernetics roster while deepening OCR digitization of provincial republican bulletins; and (d) minting persistent
+Crossref/DOI crosswalks linking original Cyrillic articles (Math-Net.Ru) to their cover-to-cover English SIAM,
+ISA/Plenum, AMS, and JPRS translations.
+8 Conclusion
+Combining 92 primary-source-verified Cold War archival records, seven verbatim full-text citation audits (plus
+Watkins 1989/1992 Q-learning), exact nonparametric diagnostics, descriptive post-1991 emigration contrasts, a
+6-Axis Stratified Archival Coverage Framework, and twelve deterministic pure-NumPy numerical verification
+checks yields three clear conclusions.
+First, the blanket “untranslated Russian language barrier” cannot explain the systematic omission of flagship
+Soviet mathematical foundations from Western AI bibliographies: while classified intelligence monitored Soviet
+AI in real time (OSI-SR/64-37), publicly accessible federal clearinghouses (JPRS 2696, JPRS 37,803, NASA TT)
+and cover-to-cover Western mathematical societies (SIAM, ISA/Plenum, AMS, Pergamon, RAND) distributed
+primary Soviet AI works in English typically within 3 to 18 months (median7.0 months and 91.9% ≤ 18 months
+across 37 dated public translations; median 8.0 months and 78.8% ≤ 18 months across all 52 dated originals),
+even though untranslated or late-translated monographs persisted as genuine countercases. Second, canonical
+Western AI citation graphs exhibited sharp structural disconnection from that translated literature—recording
+0/14 citations to Nadaraya in founding attention papers, 0/9 Soviet RL pillars in 548 pages of Sutton and Barto
+(1/63 in Watkins 1989; 0/14 in Watkins and Dayan 1992), 0/4 citations to Girsanov and Kantorovich in 107 pages
+of founding diffusion papers, and 35/48 (72.9%) uncited Soviet pioneers across 2,104 career papers of Hinton,
+LeCun, and Bengio—accompanied by descriptive career- and paper-level OpenAlex ratios of 37.8× (Vapnik vs.
+Chervonenkis) to 461.2× (Galushkin vs. Rumelhart–Hinton–Williams). Third, computational historiography can
+===== PAGE 26 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 26
+now combine transparent, auditable archival curation floors and frame-conditional coverage diagnostics with
+deterministic, executable numerical verification of historical algorithmic correspondences.
+References
+Georgy M. Adelson-Velsky and Evgeny M. Landis. An algorithm for the organization of information. Soviet
+Mathematics Doklady (Doklady Akademii Nauk SSSR), 3:1259–1263, 1962. Russian original: Doklady AN
+SSSR 146(2): 263–266, 1962.
+M. A. Aizerman, E. M. Braverman, and L. I. Rozonoer. Theoretical foundations of the potential function method
+in pattern recognition learning. Avtomatika i Telemekhanika, 25(6):917–936, 1964. Math-Net.ru: at11677.
+Followed by Nos. 9 (pp. 1307–1323, at11723) and 12 (pp. 1705–1714).
+Nikolay M. Amosov. Modeling of Thinking and the Mind. Spartan Books (Russian original: Naukova Dumka,
+Kiev, 1965), New York, 1967.
+Brian D. O. Anderson. Reverse-time diffusion equation models. Stochastic Processes and their Applications, 12
+(3):313–326, 1982. doi: 10.1016/0304-4149(82)90051-5.
+Pyotr Kuzmich Anokhin. Problema tsentra i periferii v fiziologii nervnoi deyatel’nosti. Gosizdat, Gorky, 1935.
+Foundational formulation of Functional Systems Theory and anticipatory prediction-error feedback.
+Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly learning to
+align and translate. arXiv preprint arXiv:1409.0473, 2015. ICLR 2015.
+O. A. Bashkirov, E. M. Braverman, and I. B. Muchnik. Potential function algorithms for pattern recognition
+learning machines. Avtomatika i Telemekhanika, 25(5):692–695, 1964. Math-Net.ru: at11657. Automation and
+Remote Control, 25(5), 629–631.
+L. M. Beda, L. N. Korolev, N. V. Sukhikh, and T. S. Frolova. A program of automatic differentiation for the
+BESM computer. Technical Report JPRS 2696 / DTIC AD-A356813, Institute of Precision Mechanics and
+Computer Engineering (ITMVT AN SSSR), Moscow; English translation by U.S. Joint Publications Research
+Service, 1959. Original Moscow booklet 1959; U.S. Dept. of Commerce English translation published 16 June
+1960, 16 pp.
+Richard Bellman. Dynamic Programming. Princeton University Press, Princeton, NJ, 1957.
+M. M. Bongard. Problema uznavaniya [Pattern Recognition]. Nauka (Fizmatlit), Moscow, 1967. English edition:
+Pattern Recognition, Spartan Books, New York, 1970.
+George J. Borjas and Kirk B. Doran. The collapse of the Soviet Union and the productivity of American
+mathematicians. Quarterly Journal of Economics, 127(3):1143–1203, 2012. doi: 10.1093/qje/qjs015.
+Bernhard E. Boser, Isabelle M. Guyon, and Vladimir N. Vapnik. A training algorithm for optimal margin
+classifiers. In Proceedings of the Fifth Annual Workshop on Computational Learning Theory (COLT), pages
+144–152, 1992. doi: 10.1145/130385.130401.
+Emmanuil Markovich Braverman. Metod potentsial’nykh funktsiy v zadache obucheniya mashiny raspoznavaniyu
+obrazov bez uchitelya. Avtomatika i telemekhanika, (10):100–121, 1966. URL https://www.mathnet.ru/rus/
+at11201. Soviet ML Brain ID: mn:at11201; Math-Net.Ru: at11201.
+Michael M. Bronstein, Joan Bruna, Taco Cohen, and Petar Veličković. Geometric deep learning: Grids, groups,
+graphs, geodesics, and gauges. arXiv preprint arXiv:2104.13478, 2021.
+Joan Bruna, Wojciech Zaremba, Arthur Szlam, and Yann LeCun. Spectral networks and locally connected
+networks on graphs. In International Conference on Learning Representations (ICLR), 2014. arXiv:1312.6203.
+N. P. Brusentsov. Opyt razrabotki troichnoi vychislitel’noi mashiny s malym oborudovaniem [experience in
+developing a ternary computer with compact hardware]. Vestnik Moskovskogo Universiteta, 1962. Setun
+balanced-ternary architecture developed at Moscow State University, 1958.
+===== PAGE 27 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 27
+Constantin Carathéodory. Variationsrechnung und partielle Differentialgleichungen erster Ordnung. B. G.
+Teubner, Leipzig, 1935.
+Central Intelligence Agency. Information report on A. G. Ivakhnenko and kiev cybernetic systems. Technical
+Report CIA-RDP80T00246A008000280002-1, Central Intelligence Agency, October 1959. Declassified CREST
+release; 6-month lag from original Soviet source.
+Central Intelligence Agency. Major developments in the SovBloc cybernetics programs in 1965. Technical Report
+OSI-STIR/66-29 (CIA Reading Room Doc. 00355733), Office of Scientific Intelligence, Central Intelligence
+Agency, October 1966. Dated3 October 1966; declassified 31January2018. Explicitlyprofiles R.L. Stratonovich,
+N. N. Krasovsky, and A. A. Feldbaum.
+Central Intelligence Agency. Total Soviet computing power. Technical Report SWM 86-20051 (CIA Reading
+Room Doc. 0000499605), Directorate of Intelligence, Central Intelligence Agency, September 1986. Declassified
+1999. Quantifies total Soviet scientific computing inventory at 1–10 Cray-1 equivalents (≈ 1% of U.S. scientific
+computing power).
+Central Intelligence Agency, Office of Scientific Intelligence. Artificial-intelligence research in the USSR. Technical
+Report OSI-SR/64-37 (Document C06731721, AD-F630 175), Central Intelligence Agency, September 1964.
+Information cut-off 1 May 1964; approved for release 28 March 2018 via FOIA F-2017-00295.
+Anne Chao. Nonparametric estimation of the number of classes in a population. Scandinavian Journal of
+Statistics, 11(4):265–270, 1984.
+Taco S. Cohen and Max Welling. Group equivariant convolutional networks. In Proceedings of the 33rd
+International Conference on Machine Learning (ICML), 2016. arXiv:1602.07576.
+Taco S. Cohen, Mario Geiger, Jonas Köhler, and Max Welling. Spherical cnns. In International Conference on
+Learning Representations (ICLR), 2018. arXiv:1801.10130.
+Corinna Cortes and Vladimir N. Vapnik. Support-vector networks. Machine Learning, 20(3):273–297, 1995. doi:
+10.1007/BF00994018.
+Jack H. Culbert, Anne Hobert, Najko Jahn, Nick Haupka, Marion Schmidt, Paul Donner, and Philipp Mayr.
+Reference coverage analysis of OpenAlex compared to Web of Science and Scopus. Scientometrics, 2025. doi:
+10.1007/s11192-025-05293-3.
+Arthur P. Dempster, Nan M. Laird, and Donald B. Rubin. Maximum likelihood from incomplete data via the
+EM algorithm. Journal of the Royal Statistical Society: Series B, 39(1):1–38, 1977. doi: 10.1111/j.2517-6161.
+1977.tb01600.x.
+Roland L. Dobrushin. The description of a random field by means of conditional probabilities and conditions
+of its regularity. Theory of Probability and Its Applications (Teoriya Veroyatnostei i ee Primeneniya), 13(2):
+197–224, 1968. doi: 10.1137/1113026.
+Roland L. Dobrushin. Prescribing a system of random variables by conditional distributions. Theory of Probability
+and Its Applications (Teoriya Veroyatnostei i ee Primeneniya), 15(3):458–486, 1970. doi: 10.1137/1115049.
+Eugene B. Dynkin and Aleksandr A. Yushkevich. Controlled Markov Processes. Springer-Verlag, Berlin, 1979.
+English translation of 1975 Nauka monograph.
+V. A. Epanechnikov. Non-parametric estimation of a multivariate probability density. Theory of Probability and
+Its Applications, 14(1):153–158, 1969. doi: 10.1137/1114019.
+Vitaly Samuilovich Fain. Image Recognition: Continuous-Group Theory and Applications [Opoznanie izo-
+brazheniy: Osnovy nepreryvno-gruppovoy teorii i eyo prilozheniya]. M.: Nauka, 1970. Soviet ML Brain ID:
+book:fain_1970.
+Edward A. Feigenbaum. Soviet cybernetics and computer sciences, 1960. Technical Report RM-2799-PR, RAND
+Corporation, October 1961. Also published in Communications of the ACM, December 1961.
+===== PAGE 28 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 28
+Alexander A. Feldbaum. Dual control theory. I–IV. Automation and Remote Control (Avtomatika i Tele-
+mekhanika), 21–22:874–880, 1033–1039 (1960); 1–12, 109–121 (1961), 1960. Russian originals: Avtomatika i
+Telemekhanika 21(9, 11), 1960 and 22(1, 2), 1961.
+Alexander A. Feldbaum. Optimal Control Systems. Academic Press, New York, 1965. Russian original: Osnovy
+teorii optimalnykh avtomaticheskikh sistem, Fizmatgiz, Moscow, 1963.
+Kunihiko Fukushima. Neocognitron: A self-organizing neural network model for a mechanism of pattern
+recognition unaffected by shift in position. Biological Cybernetics, 36(4):193–202, 1980. doi: 10.1007/
+BF00344251.
+Kunihiko Fukushima. A neural network model for selective attention in visual pattern recognition. Biological
+Cybernetics, 55(1):5–15, 1986. doi: 10.1007/BF00363973.
+A. I. Galushkin. On the comparison of tests for optimization of adaptive pattern recognition systems. Cybernetics
+(Cybernetics and Systems Analysis), 1973. doi: 10.1007/bf01070697. English translation of Kiev Kibernetika
+adaptive pattern-recognition optimization paper.
+A. I. Galushkin. Sintez mnogosloynykh sistem raspoznavaniya obrazov [Synthesis of Multilayer Pattern Recognition
+Systems]. Energiya, Moscow, 1974. Colophon p. 368: submitted to typeset 28 February 1974, signed to press
+19 August 1974 (8,000 copies). Complete English monograph edition: Neural Networks Theory, Springer, 2007,
+doi:10.1007/978-3-540-48125-6.
+A. I. Galushkin. Neurocomputers and neuromathematics. In Proceedings of the RNNS/IEEE Symposium on
+Neuroinformatics and Neurocomputers, 1992. doi: 10.1109/rnns.1992.268514. Lead paper among 9 English
+IEEE Xplore DOIs by Galushkin in the 1992 RNNS/IEEE proceedings.
+Alexander I. Galushkin. Neural Networks Theory. Springer, Berlin Heidelberg, 2007. doi: 10.1007/
+978-3-540-48125-6.
+Ina Ganguli. Immigration and ideas: What did Russian scientists “bring” to the United States? Journal of
+Labor Economics, 33(S1):S257–S288, 2015. doi: 10.1086/678986.
+Slava Gerovitch. From Newspeak to Cyberspeak: A History of Soviet Cybernetics. MIT Press, Cambridge, MA,
+2002.
+Igor V. Girsanov. On transforming a certain class of stochastic processes by absolutely continuous substitution
+of measures. Teoriya Veroyatnostei i ee Primeneniya, 5(3):314–324, 1960.
+Viktor M. Glushkov, V. G. Bondarchuk, T. A. Grinchenko, A. A. Dorodnitsyna, V. P. Klimenko, A. A. Letichevskii,
+S. B. Pogrebinskii, A. A. Stognii, and Yu. S. Fishman. Analitik: Algorithmic language for description of
+computation processes using analytical transformations. Kibernetika (Cybernetics), 7(3):102–134, 1971.
+I. J. Good. The population frequencies of species and the estimation of population parameters. Biometrika, 40
+(3–4):237–264, 1953. doi: 10.1093/biomet/40.3-4.237.
+Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In Advances in Neural
+Information Processing Systems (NeurIPS), volume 33, 2020. arXiv:2006.11239.
+Sepp Hochreiter and Jürgen Schmidhuber. Long short-term memory. Neural Computation, 9(8):1735–1780, 1997.
+doi: 10.1162/neco.1997.9.8.1735.
+A. G. Ivakhnenko. Basic problems of the general theory of cybernetic systems of automatic control (NASA
+TM-89790). Technical Report TM-89790, National Aeronautics and Space Administration, 1957. Early NASA
+technical translation of Ivakhnenko’s Kiev cybernetics program.
+A. G. Ivakhnenko. Invariance principles and self-learning recognition systems (USAF FTD-TT-62-75). Technical
+Report FTD-TT-62-75, U.S. Air Force Systems Command, Foreign Technology Division, March 1962. English
+translation of Avtomatyka (Kiev), 1961, No. 5, pp. 3–12.
+A. G. Ivakhnenko. Samoobuchayushchiesya sistemy s polozhitel’nymi obratnymi svyazyami [Self-Learning Systems
+with Positive Feedback]. Izdatel’stvo AN USSR, Kiev, 1963.
+===== PAGE 29 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 29
+A. G. Ivakhnenko. Polynomial theory of complex systems. IEEE Transactions on Systems, Man, and Cybernetics,
+SMC-1(4):364–378, 1971. doi: 10.1109/TSMC.1971.4308320.
+A. G. Ivakhnenko and V. G. Lapa. Kiberneticheskie predskazyvayushchie ustroistva [Cybernetic Predicting
+Devices]. Naukova Dumka, Kiev, 1965. English edition: Cybernetics and Forecasting Techniques, Elsevier,
+New York, 1967.
+Alexey G. Ivakhnenko and Valentin G. Lapa. Cybernetic Predicting Devices (U.S. JPRS 37,803, TT 66-34231).
+U.S. Department of Commerce, Joint Publications Research Service, Washington, DC, September 1966.
+Cover-to-cover English translation of Kiberneticheskiye predskazyvayushchiye ustroystva (Kiev: Naukova
+Dumka, 1965); 264 total PDF pages (front matter plus numbered body pp. 1–214); Alpha prototype equations
+on pp. 173–176.
+Rudolf E. Kalman. A new approach to linear filtering and prediction problems. Journal of Basic Engineering, 82
+(1):35–45, 1960. doi: 10.1115/1.3662552.
+Leonid V. Kantorovich. On the translocation of masses. Doklady Akademii Nauk SSSR, 37(7–8):227–229, 1942.
+English reprint: Journal of Mathematical Sciences 133(4): 1381–1382, 2006.
+Leonid V. Kantorovich. Functional analysis and applied mathematics. Uspekhi Matematicheskikh Nauk, 3(6):
+89–185, 1948.
+Leonid V. Kantorovich. Mathematical methods of organizing and planning production. Management Science, 6
+(4):366–422, 1960. doi: 10.1287/mnsc.6.4.366. English translation of Russian monograph: Matematicheskie
+metody organizatsii i planirovaniya proizvodstva, Leningrad State University, 1939.
+Leonid G. Khachiyan. A polynomial algorithm in linear programming. Doklady Akademii Nauk SSSR, 244(5):
+1093–1096, 1979.
+Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In
+International Conference on Learning Representations (ICLR), 2017. arXiv:1609.02907.
+Olessia Kirtchik. The soviet scientific programme on AI: If a machine cannot ‘think’, can it ‘control’? BJHS
+Themes, 8:111–125, 2023. doi: 10.1017/bjt.2023.7.
+Teuvo Kohonen. Self-organized formation of topologically correct feature maps. Biological Cybernetics, 43(1):
+59–69, 1982. doi: 10.1007/BF00337288.
+A. N. Kolmogorov. Über die analytischen methoden in der wahrscheinlichkeitsrechnung [on analytical methods
+in probability theory]. Mathematische Annalen, 104:415–458, 1931. doi: 10.1007/BF01457949.
+A. N. Kolmogorov. Interpolyatsiya i ekstrapolyatsiya statsionarnykh sluchaynykh posledovatel’nostey [in-
+terpolation and extrapolation of stationary random sequences]. Izvestiya Akademii Nauk SSSR, Seriya
+Matematicheskaya, 5(1):3–14, 1941.
+Vladimir A. Kovalevsky. Image Pattern Recognition. Springer-Verlag, New York, 1980. doi: 10.1007/
+978-1-4612-6033-2. Translated from Russian original: Metody optimalnykh reshenii v raspoznavanii izo-
+brazhenii, Nauka, Moscow, 1976.
+Nikolay N. Krasovsky and Andrey I. Subbotin. Game-Theoretical Control Problems. Springer-Verlag, New York,
+1988. doi: 10.1007/978-1-4612-3716-7. Translated from Russian original: Pozitsionnye differentsialnye igry,
+Nauka, Moscow, 1974.
+T. P. Krasulina. The method of stochastic approximation for the determination of the least eigenvalue of a
+symmetrical matrix. USSR Computational Mathematics and Mathematical Physics, 9(6):189–195, 1969. doi:
+10.1016/0041-5553(69)90135-9.
+T. P. Krasulina. Method of stochastic approximation in the determination of the largest eigenvalue of the
+mathematical expectation of random matrices. Automation and Remote Control, 31(2):215–221, 1970. Original
+Russian: Avtomatika i Telemekhanika, 1970(2), 50–56, Math-Net.ru: at9808.
+===== PAGE 30 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 30
+Yann LeCun, Bernhard Boser, John S. Denker, Donnie Henderson, Richard E. Howard, Wayne Hubbard, and
+Lawrence D. Jackel. Backpropagation applied to handwritten zip code recognition. Neural Computation, 1(4):
+541–551, 1989. doi: 10.1162/neco.1989.1.4.541.
+Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick Haffner. Gradient-based learning applied to document
+recognition. Proceedings of the IEEE, 86(11):2278–2324, 1998. doi: 10.1109/5.726791.
+Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. Nature, 521(7553):436–444, 2015. doi:
+10.1038/nature14539.
+Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. Flow matching for generative
+modeling. In International Conference on Learning Representations (ICLR), 2023. arXiv:2210.02747.
+Shuming Ma, Hongyu Wang, Lingxiao Ma, Lei Wang, Wenhui Wang, Shaohan Huang, Li Dong, Ruiping Wang,
+Jilong Xue, and Furu Wei. The era of 1-bit llms: All large language models are in 1.58 bits. arXiv preprint
+arXiv:2402.17764, 2024.
+James B. MacQueen. Some methods for classification and analysis of multivariate observations. In Proceedings of
+the Fifth Berkeley Symposium on Mathematical Statistics and Probability, volume 1, pages 281–297. University
+of California Press, 1967.
+Pierre Massé. Les réserves et la régulation de l’avenir dans la vie économique. Hermann, Paris, 1946.
+E. A. Nadaraya. On estimating regression. Theory of Probability and Its Applications, 9(1):141–142, 1964. doi:
+10.1137/1109020.
+Yurii Nesterov. A method for solving the convex programming problem with convergence rate o(1/k2). Doklady
+Akademii Nauk SSSR, 269(3):543–547, 1983.
+Tan M. Nguyen, Minh Pham, Tam Nguyen, Khai Nguyen, Stanley J. Osher, and Nhat Ho. Fourierformer:
+Transformer meets generalized fourier integral theorem. In Advances in Neural Information Processing Systems
+(NeurIPS), volume 35, 2022.
+Erkki Oja. Simplified neuron model as a principal component analyzer. Journal of Mathematical Biology, 15(3):
+267–273, 1982. doi: 10.1007/BF00275687.
+Emanuel Parzen. On estimation of a probability density function and mode. Annals of Mathematical Statistics,
+33(3):1065–1076, 1962. doi: 10.1214/aoms/1177704472.
+Ivan Petrovich Pavlov. Conditioned Reflexes: An Investigation of the Physiological Activity of the Cerebral
+Cortex. Oxford University Press, London, 1927. English translation of Russian lectures introducing podkreplenie
+(“reinforcement”).
+Benjamin Peters. How Not to Network a Nation: The Uneasy History of the Soviet Internet. MIT Press,
+Cambridge, MA, 2016.
+Mark S. Pinsker. Information and Information Stability of Random Variables and Processes. Holden-Day,
+San Francisco, 1964. Russian original: Informatsiya i informatsionnaya ustoichivost’ sluchainykh velichin i
+protsessov, Izd. AN SSSR, Moscow, 1960.
+B. T. Polyak. Some methods of speeding up the convergence of iteration methods. USSR Computational
+Mathematics and Mathematical Physics, 4(5):1–17, 1964. doi: 10.1016/0041-5553(64)90137-5. Original Russian:
+Zhurnal Vychislitel’noi Matematiki i Matematicheskoi Fiziki, 4(5), 791–803.
+Lev S. Pontryagin, Vladimir G. Boltyanskii, Revaz V. Gamkrelidze, and Evgenii F. Mishchenko. The Mathematical
+Theory of Optimal Processes. Interscience Publishers (Wiley); Russian original: Fizmatgiz, Moscow, 1961,
+New York, 1962.
+Nived Rajaraman, Andrew Thangaraj, and Ananda Theertha Suresh. Minimax risk for missing mass estimation.
+In Proceedings of the IEEE International Symposium on Information Theory (ISIT), pages 3025–3029, 2017.
+doi: 10.1109/ISIT.2017.8007085.
+===== PAGE 31 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 31
+Frank Rosenblatt. The perceptron: A probabilistic model for information storage and organization in the brain.
+Psychological Review, 65(6):386–408, 1958. doi: 10.1037/h0042519.
+David E. Rumelhart, Geoffrey E. Hinton, and Ronald J. Williams. Learning representations by back-propagating
+errors. Nature, 323:533–536, 1986. doi: 10.1038/323533a0.
+Mikhail I. Schlesinger. Relation between learning and self-learning in pattern recognition. Cybernetics (Kibernetika,
+Kiev), 4(2):66–71, 1968. doi: 10.1007/BF01073742. Russian original: Kibernetika, 1968, No. 2, pp. 81–88.
+Jürgen Schmidhuber. Deep learning in neural networks: An overview. Neural Networks, 61:85–117, 2015. doi:
+10.1016/j.neunet.2014.09.003.
+Jürgen Schmidhuber. Annotated history of modern ai and deep learning. arXiv preprint arXiv:2212.11279, 2022.
+Wolfram Schultz, Peter Dayan, and P. Read Montague. A neural substrate of prediction and reward. Science,
+275(5306):1593–1599, 1997.
+Albert N. Shiryaev. On optimum methods in quickest detection problems. Theory of Probability and Its
+Applications (Teoriya Veroyatnostei i ee Primeneniya), 8(1):22–46, 1963. doi: 10.1137/1108002.
+Naum Z. Shor. Utilization of the operation of space dilatation in the minimization of convex functions. Cybernetics
+(Kibernetika, Kiev), 6(1):7–15, 1970. doi: 10.1007/BF02341816.
+Anatoliy V. Skorokhod. Limit theorems for stochastic processes. Teoriya Veroyatnostei i ee Primeneniya, 1(3):
+289–319, 1956.
+Jascha Sohl-Dickstein, Eric A. Weiss, Niru Maheswaranathan, and Surya Ganguli. Deep unsupervised learning
+using nonequilibrium thermodynamics. In Proceedings of the 32nd International Conference on Machine
+Learning (ICML), 2015. arXiv:1503.03585.
+Yang Song, Jascha Sohl-Dickstein, Diederik P. Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole.
+Score-based generative modeling through stochastic differential equations. In International Conference on
+Learning Representations (ICLR), 2021. arXiv:2011.13456.
+Vladimir Grigor’evich Sragovich. Teoriya adaptivnykh sistem. Nauka, Moscow, 1976.
+Vladimir Grigor’evich Sragovich. Adaptivnoe upravlenie. Nauka, Moscow, 1981.
+Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdinov. Dropout: A
+simple way to prevent neural networks from overfitting. Journal of Machine Learning Research, 15(56):
+1929–1958, 2014.
+Hugo Steinhaus. Sur la division des corps matériels en parties. Bulletin de l’Académie Polonaise des Sciences,
+Classe III, 4(12):801–804, 1956.
+Stephen M. Stigler. Stigler’s law of eponymy. Transactions of the New York Academy of Sciences, 39(1):147–157,
+1980. doi: 10.1111/j.2164-0947.1980.tb02775.x.
+Ruslan L. Stratonovich. Optimum nonlinear systems which bring about a separation of a signal with constant
+parameters from noise. Radiofizika, 2(6):892–901, 1959.
+Ruslan L. Stratonovich. Conditional Markov processes. Theory of Probability and Its Applications (Teoriya
+Veroyatnostei i ee Primeneniya), 5(2):156–178, 1960. doi: 10.1137/1105015. Russian original: TVP, 1960, Vol.
+5, No. 2, pp. 172–195.
+Ruslan L. Stratonovich. A new representation for stochastic integrals and equations. SIAM Journal on Control,
+4(2):362–371, 1966. doi: 10.1137/0304028.
+Ilya Sutskever, James Martens, George Dahl, and Geoffrey Hinton. On the importance of initialization and
+momentum in deep learning. In Proceedings of the 30th International Conference on Machine Learning (ICML),
+pages 1139–1147, 2013.
+===== PAGE 32 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 32
+Richard S. Sutton and Andrew G. Barto. Reinforcement Learning: An Introduction. MIT Press, Cambridge,
+MA, 2 edition, 2018.
+Peter Swerling. First-order error propagation in a stagewise smoothing procedure for satellite observations.
+Journal of the Astronautical Sciences, 6(3):46–52, 1959. Originally RAND Corporation Paper P-1275, 1958.
+Thorvald N. Thiele. Om anvendelse af mindste kvadraters methode i nogle tilfælde, hvor en komplikation af
+visse slags uensartede tilfældige fejlkilder giver fejlene en “systematisk” karakter. Videnskabernes Selskabs
+Skrifter, 12:381–408, 1880.
+A. N. Tikhonov. Solution of incorrectly formulated problems and the regularization method. Doklady Akademii
+Nauk SSSR, 151(3):501–504, 1963.
+Yao-Hung Hubert Tsai, Shaojie Bai, Makoto Yamada, Louis-Philippe Morency, and Ruslan Salakhutdinov.
+Transformer dissection: An unified understanding for transformer’s attention via the lens of kernel. In
+Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP), 2019.
+arXiv:1908.11775.
+Grigori S. Tseitin. On the complexity of derivation in propositional calculus. In Studies in Constructive
+Mathematics and Mathematical Logic, Part II, Zapiski Nauchnykh Seminarov LOMI, pages 234–259. Leningrad,
+1968.
+Mikhail L. Tsetlin. On the behavior of finite automata in random media. Avtomatika i Telemekhanika (Automation
+and Remote Control), 22(10):1345–1354, 1961.
+Yakov Z. Tsypkin. Adaptation and Learning in Automatic Systems. Academic Press, New York, 1971. Russian
+original: Adaptatsiya i obuchenie v avtomaticheskikh sistemakh, Nauka, Moscow, 1968.
+Yakov Zalmanovich Tsypkin and G. K. Kelmans. Adaptivnyy bayesov podkhod. Problemy peredachi informatsii,
+6(1):52–59, 1970. URL https://www.mathnet.ru/rus/ppi1725. Soviet ML Brain ID: mn:ppi1725; Math-
+Net.Ru: ppi1725.
+Enn H. Tyugu. Solving problems on computational models. USSR Computational Mathematics and Mathematical
+Physics (ZhVMiMF), 10(3):716–733, 1970. doi: 10.1016/0041-5553(70)90124-2.
+U.S. Air Force Foreign Technology Division. Machine translation of soviet cybernetics literature via IBM
+AN/GSQ-16(XW-2) (DTIC AD-0655365). Technical Report AD-0655365, U.S. Air Force Systems Command,
+Foreign Technology Division, 1967.
+U.S. Joint Publications Research Service. Soviet cybernetics and philosophy of logic (JPRS 4589). Technical
+Report JPRS 4589, U.S. Department of Commerce, Office of Technical Services, 1961. English translation of
+Kopnin (1961) with 3-month translation lag.
+U.S. Joint Publications Research Service. Translations on USSR cybernetics and coding theory (JPRS 18,127).
+Technical Report JPRS 18,127, U.S. Department of Commerce, Office of Technical Services, 1963. English
+translation of V. I. Levenshtein (1962) with 3-month translation lag.
+V. N. Vapnik and A. Ya. Chervonenkis. On a class of perceptrons. Avtomatika i Telemekhanika, 25(1):112–120,
+1964.
+V. N. Vapnik and A. Ya. Chervonenkis. Uniform convergence of frequencies of occurrence of events to their
+probabilities. Doklady Akademii Nauk SSSR, 181(4):781–783, 1968.
+V. N. Vapnik and A. Ya. Chervonenkis. On the uniform convergence of relative frequencies of events to their
+probabilities. Theory of Probability and Its Applications, 16(2):264–280, 1971. doi: 10.1137/1116025. Original
+Russian: Teoriya Veroyatnostei i ee Primeneniya, 16(2), 264–279.
+V. N. Vapnik and A. Ya. Chervonenkis. Teoriya raspoznavaniya obrazov [Theory of Pattern Recognition]. Nauka,
+Moscow, 1974.
+V. N. Vapnik and A. Ya. Lerner. Pattern recognition using generalized portraits. Avtomatika i Telemekhanika,
+24(6):774–780, 1963.
+===== PAGE 33 =====
+Manokhin (2026) — The Hidden History of Soviet Artificial Intelligence 33
+Vladimir N. Vapnik. The Nature of Statistical Learning Theory. Springer-Verlag, New York, 1995. doi:
+10.1007/978-1-4757-2440-0.
+Viktor I. Varshavsky and I. P. Vorontsova. On the behavior of stochastic automata with a variable structure.
+Avtomatika i Telemekhanika, 24(3):353–360, 1963.
+Leonid N. Vaserstein. Markov processes over denumerable products of spaces, describing large systems of
+automata. Problemy Peredachi Informatsii, 5(3):64–72, 1969.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, and
+Illia Polosukhin. Attention is all you need. In Advances in Neural Information Processing Systems (NeurIPS),
+volume 30, pages 5998–6008, 2017.
+Taras K. Vintsyuk. Speech discrimination by dynamic programming. Cybernetics (Kibernetika, Kiev), 4(1):
+52–57, 1968. doi: 10.1007/BF01074755. Russian original: Kibernetika, 1968, No. 1, pp. 81–88.
+Vladimir Vovk, Alex Gammerman, and Glenn Shafer. Algorithmic Learning in a Random World. Springer, New
+York, 2005. doi: 10.1007/b106715.
+Christopher J. C. H. Watkins. Learning from Delayed Rewards. PhD thesis, King’s College, University of
+Cambridge, May 1989. 241 PDF pages, 63 references.
+Christopher J. C. H. Watkins and Peter Dayan. Q-learning. Machine Learning, 8(3–4):279–292, 1992. doi:
+10.1007/BF00992698.
+Geoffrey S. Watson. Smooth regression analysis. Sankhy¯a: The Indian Journal of Statistics, Series A, 26(4):
+359–372, 1964.
+Boris Weisfeiler and Andrei A. Leman. The reduction of a graph to canonical form and the algebra which
+appears therein. Nauchno-Tekhnicheskaya Informatsiya, Ser. 2(9):12–16, 1968.
+Niklaus Wirth. Soviet cybernetics technology: IX. ALGEC — summary and critique. Technical Report
+RM-5157-PR, RAND Corporation, 1967.
+Keyulu Xu, Weihua Hu, Jure Leskovec, and Stefanie Jegelka. How powerful are graph neural networks? In
+International Conference on Learning Representations (ICLR), 2019.
+Vladimir A. Yakubovich. The solution of certain matrix inequalities in automatic control theory. Doklady
+Akademii Nauk SSSR, 143(6):1304–1307, 1962.
+Vladimir Andreyevich Yakubovich. Theory of adaptive systems. Doklady Akademii Nauk SSSR, 182(3):518–521,
+1968.
+Vladimir Andreyevich Yakubovich. Finitely convergent algorithms for solving countable systems of inequalities
+and their application in problems of the synthesis of adaptive systems. Doklady Akademii Nauk SSSR, 189(3):
+495–498, 1969.
+Vladimir Andreyevich Yakubovich. On a method of adaptive control under conditions of great uncertainty. In
+Proceedings of the 5th IFAC World Congress, Paris, 1972.
+Yu. I. Zhuravlev. Correct algebras over sets of incorrect (heuristic) algorithms. Cybernetics (Kibernetika), 13(4):
+489–497, 1977. doi: 10.1007/BF01069539.
