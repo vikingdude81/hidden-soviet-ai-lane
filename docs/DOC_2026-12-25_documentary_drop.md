@@ -1,0 +1,46 @@
+# HSA documentary + agent-endpoint drop (2026-12-25)
+
+X post 2136477143731212532 (Dec 25, 7:00 AM): Manokhin released a **13-min investigative
+documentary**. Verified via BrowserOS neo + offline checks (visible-only rule):
+
+## Verified artifacts
+- **YouTube** youtu.be/LBd7F3oMd4w — title "The Hidden History of Soviet AI — Investigative
+  Documentary (CIA 1964 & 7 Citation Audits)", **length 824s = 13:44** (matches claim),
+  channel `valeman`, **21 caption languages** (he advertises 8 audio — subtitles exceed it),
+  ~29 views at check time.
+- **Agent endpoints (new, agent-first)**: `hiddensovietai.com/llms.txt`, `/book.md`
+  (662 KB, 11 chapters), `/audits.json` (schema 1.0, **24 forensic audits**), `/citation.bib`.
+  Downloaded to `data/doc/`.
+- **CIA primary source**: document id **C06731721** resolves HTTP 200 in the CIA reading
+  room (https://www.cia.gov/readingroom/document/c06731721) — his "declassified 1964 CIA
+  report (OSI-SR/64-37, cut-off 1 May 1964, declassified 2018)" anchor is a real record.
+- **NEW claim audited offline — PASS**: "Yakubovich 1968 Grasshopper: 0 cites in Sutton &
+  Barto". Full 548-page RLbook2020.pdf (MIT Press 2nd-ed complete draft,
+  incompleteideas.net/book/RLbook2020.pdf) text-mined with pypdf:
+  Yakubovich 0, Grusha/Grasshopper 0, Ivakhnenko 0, Nadaraya 0, Stratonovich 0.
+  Positive controls confirm extraction: Werbos 12, Klopf 22, Tesauro 22, Michie 9, Kushner 2.
+  PDF kept at `data/sb/RLbook2020.pdf` (73 MB, out of git).
+- Nadaraya audit now claims "matches to 8.33e-17 (machine epsilon)" — our probe1 universal
+  identity (softmax(log K)=K/ΣK) makes that constant kernel-agnostic; issue #1 (E1
+  kernel-control) is pointed exactly at this phrasing. Unchanged verdict.
+
+## Expanded claim set (from audits.json, 24 audits — vs 10 in the repo JSON)
+New arms not in the Zenodo preprint battery: Sakana/FUGU-GEPA, ENF/DNA (Pisarenko),
+direct density-ratio Stefanyuk 1986, Gaussian-processes/Kolmogorov-Cambridge, Langevin
+Khasminskii 1965, MDL Fitingof/Krichevsky, Neimark–Strongin entropy search, Waserstein/
+Kantorovich optimal transport, Setun-1958 vs BitNet, k-means-Steinhaus. Each has
+primary_source + western_papers_audited + citations_to_soviet_pioneer fields → B-A5-style
+spot audits are cheap offline (their own JSON states everything needed for internal-
+consistency checks; external confirmation still needs citation DBs = throttled).
+
+## License posture (important)
+llms.txt carries an explicit license: free to read online **for personal/non-commercial
+research only; no redistribution, no derivatives**. We keep artifacts local as audit
+evidence; do NOT republish book/chapter text anywhere. Citing ids + our own derived
+counts is fine.
+
+## Verdict
+The documentary drop is consistent with everything already audited: real artifacts, real
+primary-source anchors, arithmetic/claim pattern unchanged. The genuinely valuable part
+for us is the structured `audits.json` — 24 machine-readable claim records, ideal for
+our B-A5 internal-consistency battery later (fast, offline, no API).
