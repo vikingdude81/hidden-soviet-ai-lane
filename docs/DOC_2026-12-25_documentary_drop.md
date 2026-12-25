@@ -44,3 +44,13 @@ The documentary drop is consistent with everything already audited: real artifac
 primary-source anchors, arithmetic/claim pattern unchanged. The genuinely valuable part
 for us is the structured `audits.json` — 24 machine-readable claim records, ideal for
 our B-A5 internal-consistency battery later (fast, offline, no API).
+
+## His own scanner vs Sutton & Barto (soviet_dna_scanner.py, RLbook2020 full text)
+- Yakubovich 0 → documentary claim PASS (independent + his-tool confirmation).
+- BUT S&B 2nd ed DOES credit: Pavlov 13x, Tsetlin 6x (automata approach, cites Tsetlin 1973),
+  Polyak 5x (Polyak-Ruppert averaging), Aizerman/Braverman/Rozonoer 2x (1964 potential
+  functions credited for kernel regression), Feldbaum 2x (dual control), Vapnik 2x,
+  Markov 108x [homonym-filtered]. DNA pillars detected 10/17.
+- Nuance finding: the canon is partially Soviet-credited in 2018; "zero mentions" holds for
+  Yakubovich/Grusha specifically, not for the school as a whole. Good neutral data point
+  for a future issue #2 comment (DRAFT GATE — not posted).
