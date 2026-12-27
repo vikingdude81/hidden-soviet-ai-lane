@@ -1,0 +1,72 @@
+{
+ "1308.0850": {
+  "name": "Graves 2013 Generating Sequences with RNNs",
+  "chars": 91691,
+  "hits": {}
+ },
+ "1409.0473": {
+  "name": "Bahdanau-Bengio 2014 Neural MT alignment",
+  "chars": 50036,
+  "hits": {}
+ },
+ "1411.4555": {
+  "name": "Vinyals 2015 Show and Tell",
+  "chars": 40921,
+  "hits": {}
+ },
+ "1503.08895": {
+  "name": "Sukhbaatar 2015 End-to-end Memory Networks",
+  "chars": 47250,
+  "hits": {}
+ },
+ "1508.04025": {
+  "name": "Luong 2015 Effective Attention NMT",
+  "chars": 40471,
+  "hits": {}
+ },
+ "1703.05175": {
+  "name": "Snell 2017 Prototypical Networks",
+  "chars": 40798,
+  "hits": {}
+ },
+ "1706.03762": {
+  "name": "Vaswani 2017 Attention Is All You Need",
+  "chars": 39602,
+  "hits": {}
+ },
+ "1711.07971": {
+  "name": "Wang-Gupta 2017 Non-local Neural Networks",
+  "chars": 48733,
+  "hits": {}
+ },
+ "1710.10903": {
+  "name": "Velickovic 2017 GAT (Graph Attention Networks)",
+  "chars": 43495,
+  "hits": {}
+ },
+ "1810.00825": {
+  "name": "Ramsauer 2018 Set Transformer",
+  "chars": 57735,
+  "hits": {}
+ },
+ "1901.05761": {
+  "name": "Kim 2019 Attentive Neural Processes",
+  "chars": 52968,
+  "hits": {}
+ },
+ "tsai-emnlp": {
+  "name": "Tsai 2019 Transformer Dissection (EMNLP; ACL D19-1352)",
+  "chars": 43597,
+  "hits": {}
+ },
+ "2006.16236": {
+  "name": "Katharopoulos 2020 Linear Transformers",
+  "chars": 52921,
+  "hits": {}
+ },
+ "2009.14794": {
+  "name": "Choromanski 2020 Performers",
+  "chars": 106426,
+  "hits": {}
+ }
+}

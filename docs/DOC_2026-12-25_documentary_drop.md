@@ -64,7 +64,8 @@ results data/ba5/ba5_results.json):
 - Positive controls PASS: reference sections present (Vaswani→Bahdanau/Cho/Wu,
   Performers→Vaswani 10x, Linear-Transformers→Vaswani 5x...).
 - Roster forensics: his cited id 1904.02633 (Tsai CMU) was WITHDRAWN and re-numbered on
-  arXiv; the same paper now lives as ACL D19-1352 — scanned it there (still 0 hits).
+  arXiv; the same paper now lives as ACL D19-1443 — scanned it there (still 0 hits;
+  controls in that PDF: Vaswani 47x, 'kernel smoother' 3x, Nadaraya 0, Aizerman 0).
   GAT = 1710.10903 (the 1712.01803 id is an unrelated math paper; our mapping error only).
 - Caveat stands: "0 cites" is a claim about this curated 14-list; Tsai 2019 IS the
   kernel-attention bridge paper but never names Nadaraya/Aizerman — consistent.

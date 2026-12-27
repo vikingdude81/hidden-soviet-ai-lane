@@ -17,7 +17,7 @@ ROSTER = {
     "1710.10903": "Velickovic 2017 GAT (Graph Attention Networks)",
     "1810.00825": "Ramsauer 2018 Set Transformer",
     "1901.05761": "Kim 2019 Attentive Neural Processes",
-    "tsai-emnlp": "Tsai 2019 Transformer Dissection (EMNLP; ACL D19-1352)",
+    "tsai-emnlp": "Tsai 2019 Transformer Dissection (EMNLP; ACL D19-1443)",
     "2006.16236": "Katharopoulos 2020 Linear Transformers",
     "2009.14794": "Choromanski 2020 Performers",
 }
