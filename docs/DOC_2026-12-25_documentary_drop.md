@@ -54,3 +54,17 @@ our B-A5 internal-consistency battery later (fast, offline, no API).
 - Nuance finding: the canon is partially Soviet-credited in 2018; "zero mentions" holds for
   Yakubovich/Grusha specifically, not for the school as a whole. Good neutral data point
   for a future issue #2 comment (DRAFT GATE — not posted).
+
+## B-A5: his 0/14 Nadaraya claim, reproduced with his own scanner (2026-12-27)
+Froze his exact 14-paper roster from audits.json, downloaded from arXiv/ACL, scanned
+full text with his frozen PIONEERS regexes + HOMONYM_RE (probes/hsa_b/b_a5/scan14.py,
+results data/ba5/ba5_results.json):
+- Nadaraya: **0/14**, Aizerman: **0/14** → claim REPRODUCED (also 0 hits for Braverman,
+  Rozonoer, Kolmogorov, Vovk, Vapnik, Chervonenkis across all 14).
+- Positive controls PASS: reference sections present (Vaswani→Bahdanau/Cho/Wu,
+  Performers→Vaswani 10x, Linear-Transformers→Vaswani 5x...).
+- Roster forensics: his cited id 1904.02633 (Tsai CMU) was WITHDRAWN and re-numbered on
+  arXiv; the same paper now lives as ACL D19-1352 — scanned it there (still 0 hits).
+  GAT = 1710.10903 (the 1712.01803 id is an unrelated math paper; our mapping error only).
+- Caveat stands: "0 cites" is a claim about this curated 14-list; Tsai 2019 IS the
+  kernel-attention bridge paper but never names Nadaraya/Aizerman — consistent.
