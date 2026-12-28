@@ -69,3 +69,14 @@ results data/ba5/ba5_results.json):
   GAT = 1710.10903 (the 1712.01803 id is an unrelated math paper; our mapping error only).
 - Caveat stands: "0 cites" is a claim about this curated 14-list; Tsai 2019 IS the
   kernel-attention bridge paper but never names Nadaraya/Aizerman — consistent.
+
+## Watch hit: new Zenodo deposit 25668088 (2026-12-28)
+"When Does Conformal Recalibration Improve Proper Scores? Exact MCB-DSC
+Decomposition, Break-Even Thresholds" (CC-BY, PDF in data/zenodo_25668088.pdf).
+Scanner pass on it: Vovk 25x, Gneiting 10x, Brier 12x — but Nadaraya 0, Aizerman 0,
+Kolmogorov 0, Vapnik 0. Reading: he cites Soviet lineages where the literature has
+normalized them (conformal->Vovk) and not where it hasn't (kernel smoothing->Nadaraya)
+— consistent with the universal-identity frame: lineage credit tracks sociological
+canon, not mathematical descent.
+Also: fixed precedence bug in hsa-watch.sh state-update line (seen|h['id'] genexp)
+that had blocked state persistence; second run confirms idempotent.
