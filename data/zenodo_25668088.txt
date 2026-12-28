@@ -1,0 +1,1306 @@
+When Does Conformal Recalibration Improve Proper
+Scores?
+Exact MCB–DSC Decomposition, Break-Even Thresholds, Score-Guided
+Conformalization, and Cross-Modality Regimes
+Valery Manokhin
+Independent Researcher
+https://valeriy.ai
+December 25, 2026
+Abstract
+When does post-hoc conformal recalibration improve proper scoring rules, and when does
+finite-sample estimation error or discrimination loss degrade them? We establish a unified
+theory bridging conformal prediction and proper scoring rules across densities, intervals, dis-
+tributions, and class probabilities. First, we formalize the exact miscalibration–discrimination
+(MCB–DSC) criterion: conformal recalibration strictly improves expected proper score S if and
+only if ∆MCB > ∆DSC. For fixed location–scale predictors (ˆµ, ˆσ), locally normalized scores
+replace the homoscedastic single-shape floor I(R; X) by I(Z; X) and remove parametric mis-
+specification KL(¯pZ ∥ hparam). Second, global PIT recalibration yields nonnegative log-score gain
+KL(PU ∥ Unif[0, 1]) yet can strictly worsen raw-scale CRPS and every non-median quantile loss
+(+1/945 smooth; +30.5% two-regime). Third, for split CQR, we derive the exact break-even law
+GIS = ((b − τ)2 − Dn)/α: expected Interval Score improves precisely when initial coverage error
+exceeds √Dn (e.g., n = 9 CQR yields E[IS0.2] = 103/110 < 1 from [0, 1] but worsens [0.09, 0.91]),
+and n ≥ 33, 222, 899 (39, 229, 899 for integer ranks) for 5, 2, 1 pp errors at τ = 0.90. Fourth,
+we prove a finite-sample Venn–Abers oracle inequality (≤ 2
+√
+2/N log loss, ≤
+√
+2/N Brier)
+and O(n−2) ROC AUC bounds, and introduce ScoreGuidedConformal, preserving exact split
+validity while preventing ∆DSC collapse on bimodal laws. Controlled ablations, bimodal CORP
+audits, 240 tabular cells, TabArena-v0.1, 407 non-stationary time-series datasets evaluated under
+adaptive online wrappers with multi-level fold AMCE, and 53 Lean 4.35 arithmetic identities
+accompany the theory.
+1 Introduction
+Conformal prediction (Papadopoulos et al., 2002; Vovk et al., 2005; Shafer and Vovk, 2008) provides
+finite-sample, distribution-free validity guarantees under exchangeability. Over the past two decades,
+conformal regression and classification have moved well beyond unnormalized split residuals to locally
+normalized nonconformity scores (Papadopoulos et al., 2008, 2011; Lei et al., 2018), Venn–Abers
+multiprobability predictors (Vovk and Petej, 2014), Conformalized Quantile Regression (CQR)
+(Romano et al., 2019), Conformal Predictive Systems (CPS) outputting full predictive distributions
+(Vovk et al., 2019, 2020a; Vovk, 2022), and adaptive online wrappers for non-exchangeable time
+series (Gibbs and Cand`es, 2021; Barber et al., 2023; Angelopoulos et al., 2023; Xu and Xie, 2023).
+Yet, as Landsgesell et al. (2026) recently observed, relatively little formal bridge has connected the
+conformal prediction literature with the forecasting literature on proper scoring rules (Gneiting and
+Raftery, 2007; Br¨ocker, 2009; Gneiting and Ranjan, 2013).
+1
+This separation leaves a foundational question unanswered for both theory and deployment:
+whenever post-hoc conformal recalibration modifies the predictive object submitted for evaluation
+(densities, predictive CDFs, quantile intervals, or class probabilities), when does miscalibration
+reduction outweigh finite-sample estimation cost and discrimination loss, and when does it harm
+proper scoring rules?
+This paper provides a unified answer bridging the conformal prediction lineage (Vovk et al.,
+2005) and the proper scoring rule decomposition lineage (Murphy, 1973; Gneiting and Raftery,
+2007; Br¨ocker, 2009; Dimitriadis et al., 2021; Arnold and Ziegel, 2025) across six contributions,
+distinguishing clearly where classical decompositions are specialized versus where finite-sample
+results and methods are proved:
+1. Single-shape projection optimality and normalized location–scale collapse (Sec-
+tions 2–3). We separate three predictive objects frequently conflated in finite samples
+(population projection density ˜πx, finite-sample stepwise CPS CDF Πn, and tail-regularized
+smoothed density ˆπn), and prove in Theorem 1 that for frozen (ˆµ, ˆσ), locally normalized scores
+Z = (Y − ˆµ(X))/ˆσ(X) replace I(R; X) by I(Z; X) while removing parametric innovation
+misspecification KL(¯pZ ∥ hparam).
+2. Exact MCB–DSC proper-score criterion and scale-weighted CRPS divergence
+(Section 4.1). Formalizing the proper-score decomposition E[S(FX, Y )] = UNC(Y ) +
+MCB(FX) − DSC(FX) (Murphy, 1973; Br¨ocker, 2009; Dimitriadis et al., 2021), Theorem 2
+establishes that conformal recalibration strictly improves expected proper score S if and only if
+∆MCB > ∆DSC, alongside its exact finite-sample isotonic CORP counterpart. Proposition 1
+gives the exact unconditional log-score gain KL(PU ∥ Unif[0, 1]) of global PIT recalibration,
+whereas Proposition 2 explains why raw-scale CRPS and quantile losses weight cases by
+forecast scale, producing a smooth counterexample raising expected CRPS by +1/945 and
+worsening every non-median quantile and central-grid WIS (alongside a +30.5% two-regime
+example). Proposition 3 yields an exact n ≥ 4 threshold for randomized rank calibrators.
+3. General finite-sample split CQR break-even law and optimal shrinkage (Sec-
+tion 4.2). Theorem 3 derives the finite-sample expected Interval Score change of signed
+CQR, yielding the exact uniform break-even identity GIS = ((b − τ)2 − Dn)/α with Dn =
+p(1−p)
+n+2 + (p − τ)2 and density-ratio bounds [Dn/(αM), Dn/(αm)]. Corollary 2 interprets √Dn
+as one standard deviation of realized split-conformal coverage (requiring n ≥ 33, 222, 899 in
+general, or n ≥ 39, 229, 899 among integer-rank sizes (n + 1)τ ∈ Z, for 5, 2, 1 percentage-point
+errors at τ = 0.90) and proves that optimally shrunken adjustment λ∗ = e2/(e2 + v) strictly
+beats both raw and full CQR in expected score at the price of coverage validity.
+4. Classification oracle inequalities and ROC AUC bounds (Section 4.3). For Venn–
+Abers multiprobability calibration (Vovk and Petej, 2014), Theorem 4 establishes a finite-
+sample oracle inequality (≤ 2
+√
+2/N log loss, ≤
+√
+2/N Brier) matching a sharp O(N −1/2)
+lower bound. For normalized label-conditional conformal ranks (Vovk, 2012), Proposition 4
+proves the exact extreme-label identity E[∆AUC] = E[Ymin − Ymax]/(2(m1 + 1)(m0 + 1))
+(O(n−2) mean when m1, m0 ≍ n) alongside an O(max(m1, m0)−1) expected absolute deviation
+bound over calibration draws.
+5. Score-guided conformalization (ScoreGuidedConformal, Section 4.4). To prevent
+∆DSC collapse on covariate-dependent multimodal laws where residual CPS fails (Landsgesell
+et al., 2026), we introduce ScoreGuidedConformal, selecting conformity-score families strictly
+2
+via out-of-fold proper-score minimization inside the training split before untouched split
+calibration. Proposition 5 proves exact preservation of conditional and marginal finite-sample
+validity ≥ 1 − α.
+6. Cross-modality empirical verification and machine-checked identities (Section 5).
+Controlled matched-(ˆµ, ˆσ) ablations, a 20-seed bimodal R ̸⊥ X CORP MCB–DSC study, a
+240-cell real tabular regression Pareto study, TabArena-v0.1 tabular classification FM results
+(Manokhin and Grønhaug, 2026), and a 407-dataset time-series FM re-analysis (Manokhin,
+2026) using multi-level fold-wise Absolute Marginal Coverage Error (AMCE) test every regime
+without binary threshold artifacts. Fifty-three finite arithmetic and combinatorial identities
+are machine-checked in Lean 4.35 with zero sorry and zero custom axioms.
+2 Single-Shape Residual Projection and Homoscedastic Regret
+Throughout Sections 2 and 3, we measure expected log-score regret relative to an oracle conditional
+density q⋆(y | x) as expected Kullback–Leibler (KL) divergence, equivalently excess negatively
+oriented log-score E[− log q(Y | X)] − E[− log q⋆(Y | X)].
+Fix a deterministic location predictor ˆµ : X → R fitted on an independent training sample,
+and define the residual R = Y − ˆµ(X) with conditional density r(·| X) and marginal density
+¯r(ρ) =
+∫
+r(ρ| x) dPX(x). Let H denote any probability measure on R with Lebesgue density h,
+generating the single-shape conditional density family qh(y | x) = h(y− ˆµ(x)). Assuming all entropies
+and KL divergences are finite, the expected log-score regret relative to q⋆(y | x) = r(y − ˆµ(x) | x) is
+R(h) = E
+[
+log r(R | X) h(R) ] = KL ( PX,R ∥ PX ⊗ H ) = I(R; X) + KL(¯r ∥ h). (1)
+Equation (1) is the standard information-theoretic chain rule expressing mutual information as the
+minimal KL divergence from a joint law PX,R to any product measure PX ⊗ H (Cover and Thomas,
+2006). Three consequences follow immediately:
+• A property of single-shape residual pooling, not of conformalization. Conformal
+prediction does not enter (1); the identity holds for any single-shape location family qh(y | x) =
+h(y − ˆµ(x)) regardless of whether the true residuals are homoscedastic or heteroscedastic (and
+constant conditional variance alone does not imply a shared residual shape). Any single-shape
+location model (OLS with Gaussian errors, constant-variance ARIMA, constant-scale Laplace
+or Student-t filters, residual bootstrap, or homoscedastic Bayesian regression) obeys (1) with
+the identical I(R; X) floor.
+• Uniqueness of the optimal density, not of a single estimator. Because KL(¯r ∥ h) ≥ 0
+with equality if and only if h = ¯r almost everywhere, ¯r is the unique optimal density in the
+single-shape class. Any KL-consistent nonparametric density estimator of ¯r on i.i.d. held-out
+residuals attains KL(¯r ∥ ˆrn) → 0 asymptotically (noting that L1 or pointwise convergence
+alone does not imply KL convergence, and exchangeability without i.i.d. ergodicity can allow
+shared random draws whose empirical law does not recover ¯r).
+• Dominance over misspecified parametric families. For any fixed parametric single-shape
+density hθ with ¯r ̸= hθ on a set of positive Lebesgue measure, ¯r strictly reduces expected
+log-score regret by KL(¯r ∥ hθ) > 0 nats per observation. When a parametric family is correctly
+specified (¯r = hθ⋆ almost everywhere), both attain the identical population limit I(R; X).
+3
+3 Normalized Conformal Scores, Predictive Objects, and Scope
+Before extending (1) to locally normalized scores, we separate three distinct mathematical objects
+that are frequently conflated when evaluating conformal methods under log-score:
+1. Population projection density ˜πx(y) = ˆσ(x)−1¯pZ((y − ˆµ(x))/ˆσ(x)), a Lebesgue density
+used for population KL analysis;
+2. Finite-sample Conformal Predictive Distribution (CPD) Πn(y | x), produced by signed
+CPS (Vovk et al., 2019, 2020a). For a continuous response, Πn(·| x) is a randomized or
+piecewise-constant CDF whose exact finite-sample validity holds under exchangeability and
+which is directly evaluated by proper CRPS and quantile-based WIS without density estimation;
+3. Smoothed conformal predictive density ˆπn(y | x), obtained by applying a density estimator
+(such as tail-regularized kernel density estimation or spline differentiation; Tudor et al., 2026)
+to standardized calibration scores Z1, . . . , Zn. Evaluating log-score in finite samples requires
+specifying ˆπn and its tail support, and incurs nonnegative finite-sample estimation regret
+E[KL(¯pZ ∥ ˆpZ,n)] ≥ 0 (strictly positive whenever ˆpZ,n differs from ¯pZ on a set of positive
+measure).
+Following Papadopoulos et al. (2008), Papadopoulos et al. (2011), and Lei et al. (2018), fix
+deterministic predictors (ˆµ, ˆσ) with ˆσ(x) > 0 (fitted on an independent training fold in exchangeable
+split conformal, or updated causally online in time series), and define the locally normalized
+conformity score
+Z = Y − ˆµ(X) ˆσ(X) . (2)
+Let pZ | X(·| x) and ¯pZ denote the conditional and marginal Lebesgue densities of Z, respectively,
+and define the population normalized projection density as
+˜πx(y) = 1 ˆσ(x) ¯pZ
+(y − ˆµ(x)
+ˆσ(x)
+)
+. (3)
+Theorem 1 (Population Regret Decomposition Under Fixed Location–Scale Normalization). Fix
+frozen, measurable predictors ˆµ : X → R and ˆσ : X → (0,∞) (independent of the evaluation pair
+(X, Y )), assume Y | X admits conditional Lebesgue density q⋆(·| X), let Z = (Y − ˆµ(X))/ˆσ(X)
+admit conditional density pZ | X and marginal density ¯pZ, and assume all relevant entropies and KL
+divergences are finite. Then:
+1. The expected log-score regret of the population normalized projection density ˜πx in (3) relative
+to the true conditional density q⋆(y | x) equals
+E
+[
+log q⋆(Y | X) ˜πX(Y ) ] = I(Z; X). (4)
+2. For any fixed parametric innovation density hparam inducing qparam(y | x) = ˆσ(x)−1hparam((y −
+ˆµ(x))/ˆσ(x)) with the identical (ˆµ, ˆσ) (such as Gaussian, Laplace, or fixed-df Student-t),
+E
+[
+log q⋆(Y | X) qparam(Y | X) ] = I(Z; X) + KL(¯pZ ∥ hparam) ≥ I(Z; X), (5)
+with strict inequality whenever ¯pZ ̸= hparam on a set of positive Lebesgue measure.
+4
+Proof. Under the smooth bijection y = ˆµ(x)+ˆσ(x)z, the change-of-variables formula gives q⋆(y | x) =
+ˆσ(x)−1pZ | X(z | x). The Jacobian factors ˆσ(x)−1 cancel in the density ratio:
+E
+[
+log q⋆(Y | X) ˜πX(Y ) ] = E [ log ˆσ(X)−1pZ | X(Z | X) ˆσ(X)−1¯pZ(Z) ] = EX [ KL(pZ | X(·| X)∥ ¯pZ) ] = I(Z; X).
+Replacing ¯pZ by hparam (with measure Hparam) and applying the chain rule of KL divergence gives
+E
+[
+log q⋆(Y | X) qparam(Y | X) ] = KL(PX,Z ∥ PX ⊗ Hparam) = I(Z; X) + KL(¯pZ ∥ hparam) ≥ I(Z; X),
+with strict inequality whenever ¯pZ and hparam differ on a set of positive measure.
+Corollary 1 (Oracle Location–Scale Collapse). Suppose Y = µ(X) + σ(X)ε where ε ⊥ X has a
+nondegenerate Lebesgue density and σ(X) > 0 is non-constant on a set of positive PX-probability.
+Under oracle predictors (ˆµ, ˆσ) = (µ, σ), we have Z = ε ⊥ X and therefore I(Z; X) = 0, whereas
+unnormalized residual pooling incurs strictly positive regret I(R; X) > 0.
+Remark 1 (Role Attribution, Estimated Predictors, Shape Shifts, and Exchangeability). Four
+boundaries keep Theorem 1 and Corollary 1 precise:
+1. Separation of mechanisms: In Theorem 1, conditional scale modeling ˆσ(x) reduces I(Z; X)
+when ˆσ tracks the conditional scale accurately (a spurious covariate-dependent scale can
+instead increase I(Z; X) from zero), nonparametric standardized innovation estimation removes
+KL(¯pZ ∥ hparam) in the population limit, and conformal rank calibration supplies finite-sample
+coverage validity.
+2. Oracle recovery versus estimated predictors: Pointwise or L2 consistency of estimated predic-
+tors (ˆµm, ˆσm) → (µ, σ) does not automatically imply I(Zm; X) → 0 because mutual information
+is not upper semicontinuous under weak convergence; vanishing excess regret requires additional
+score-regularity and uniform-integrability conditions. Section 5.1 evaluates both oracle and
+estimated (ˆµ, ˆσ) directly.
+3. Covariate-dependent shape shifts: Location–scale normalization removes heteroscedasticity
+but does not eliminate covariate-dependent skewness, multimodality, or tail index, leaving
+I(Z; X) > 0. Landsgesell et al. (2026) illustrate this same single-shape ceiling on bimodal
+conditional laws where residual split CPS variants cannot recover covariate-dependent mul-
+timodality. Addressing conditional shape shifts requires localized or Mondrian conditioning
+(Bostr¨om et al., 2021; Freitas et al., 2026), and in i.i.d. settings, refining-partition universal
+predictive systems (Vovk, 2022) converge to q⋆(·| X) in weak/CDF convergence (relevant to
+CRPS), which does not imply expected conditional KL convergence without density-regularity
+conditions.
+4. Exchangeability versus online time-series validity: Exact finite-sample distribution-free coverage
+of split CPS requires exchangeability of calibration and test pairs. Causal rolling wrappers
+on non-stationary time series (Section 5.4) instead rely on adaptive online long-run coverage
+dynamics (Gibbs and Cand`es, 2021; Barber et al., 2023).
+5
+4 Exact Conditions for Proper-Score Improvement and Degrada-
+tion
+Holding an unconformalized predictive density fσ fixed while reporting an auxiliary conformal
+interval [−ˆq, ˆq] trivially leaves E[log fσ(Y )] unchanged, because the scored predictive object is never
+modified. Whenever post-hoc calibration updates the emitted predictive CDF, quantile grid, or
+class probability vector, proper scores can improve, remain unchanged, or worsen depending on
+the balance between initial miscalibration, structural heterogeneity, and finite-sample estimation
+variance.
+4.1 Exact MCB–DSC Decomposition, Auto-Calibration, and Scale-Weighted
+Divergence
+Following Murphy (1973), Gneiting and Raftery (2007), Br¨ocker (2009), Gneiting and Ranjan (2013),
+Dimitriadis et al. (2021), and Arnold and Ziegel (2025), let S(F, y) be any negatively oriented proper
+scoring rule (lower is better, including negative log-score, CRPS, Brier score, and fixed-grid WIS
+for its targeted quantile grid) with induced divergence dS(P, Q) = EY ∼P [S(Q, Y ) − S(P, Y )] ≥ 0.
+Denote the unconditional marginal law of Y by ¯F = L(Y ) and the conditional auto-calibrated
+law given forecast FX by F ⋆ X = L(Y | FX). Under finite score expectations, the expected score
+decomposes exactly into Uncertainty (UNC), Miscalibration (MCB, equivalently reliability REL),
+and Discrimination (DSC, equivalently resolution RES):
+E[S(FX, Y )] = UNC(Y ) + MCB(FX) − DSC(FX), (6)
+where UNC(Y ) = E[S( ¯F , Y )] depends solely on the target law, MCB(FX) = E[S(FX, Y )] −
+E[S(F ⋆ X, Y )] = E[dS(F ⋆ X, FX)] ≥ 0 measures lack of auto-calibration, and DSC(FX) = E[S( ¯F , Y )] −
+E[S(F ⋆ X, Y )] = E[dS(F ⋆ X, ¯F )] ≥ 0 measures predictive information content. For strictly proper
+distribution scoring rules (negative log-score and CRPS), MCB(FX) = 0 if and only if FX is
+auto-calibrated (FX = L(Y | FX) almost surely). For fixed-grid WIS, which is proper but not strictly
+proper, MCBWIS(FX) = 0 characterizes optimality of the targeted grid quantiles conditional on FX.
+Marginal PIT uniformity, U = FX(Y ) ∼ Unif[0, 1], is strictly weaker than auto-calibration.
+Theorem 2 (Exact MCB–DSC Criterion for Conformal Proper-Score Improvement). Let FX be
+any base probabilistic forecast and ˜FX any post-hoc conformalized forecast evaluated on (X, Y ) under
+a negatively oriented proper scoring rule S with finite expectations. Define miscalibration reduction
+∆MCB := MCB(FX) − MCB( ˜FX) and discrimination loss ∆DSC := DSC(FX) − DSC( ˜FX). Then:
+1. Population necessary-and-sufficient condition: Because UNC(Y ) is invariant to the
+forecasting procedure,
+E[S(FX, Y )] − E[S( ˜FX, Y )] = ∆MCB − ∆DSC. (7)
+Consequently, conformal recalibration strictly improves expected proper score S if and only if
+∆MCB > ∆DSC, leaves expected score unchanged if ∆MCB = ∆DSC, and strictly worsens
+expected score if and only if ∆MCB < ∆DSC.
+2. Exact finite-sample CORP isotonic identity: On any finite test sample {(Fi, yi)}m i=1
+evaluated under threshold-integrated CRPS (or Brier score) with empirical climatology ¯Fm
+and threshold-wise pool-adjacent-violators (PAV) isotonic recalibration ˆFPAV (Dimitriadis
+et al., 2021; Arnold and Ziegel, 2025), defining ˆUNC = ¯S( ¯Fm, y), ˆMCB(F ) = ¯S(F, y) −
+6
+¯S( ˆFPAV, y) ≥ 0, and ˆDSC(F ) = ¯S( ¯Fm, y) − ¯S( ˆFPAV, y) ≥ 0 yields the exact finite-sample
+identity ¯S(F, y) = ˆUNC + ˆMCB(F ) − ˆDSC(F ) and ¯S(F, y) − ¯S( ˜F , y) = ∆ˆMCB − ∆ ˆDSC.
+Proof. Part (1) subtracts (6) for ˜FX from (6) for FX, canceling UNC(Y ). For Part (2), at every
+threshold t, both the raw CDF forecast pi(t) = Fi(t) (monotone in itself) and the constant climatology
+¯z(t) = 1 m ∑ i 1{yi ≤ t} lie in the isotonic cone sorted by p(t); since PAV minimizes empirical squared
+error over that cone, ¯St(F, y) ≥ ¯St( ˆFPAV, y) and ¯St( ¯Fm, y) ≥ ¯St( ˆFPAV, y), giving ˆMCB ≥ 0, ˆDSC ≥ 0,
+and algebraic cancellation ˆUNC + ˆMCB − ˆDSC = ¯S(F, y) upon integrating across t.
+Theorem 2 unifies every mechanism in this paper under a single criterion: (i) when a strictly
+monotone map preserves σ(FX) (∆DSC = 0), score improvement reduces to ∆MCB > 0 (which
+always holds for log-score under global PIT, Proposition 1, yet can be negative under scale-
+heterogeneous CRPS/WIS, Proposition 2 and Example 1(2)); (ii) in finite samples, conformal
+estimation variance inflates MCB( ˜FX), turning ∆MCB negative whenever initial miscalibration
+falls below the one-SD threshold (Theorem 3, including ncal = 9 CQR improving [0, 1] to E[IS0.2] =
+103/110 < 1 while worsening [0.09, 0.91]); and (iii) when a single-shape residual conformalizer
+replaces a rich multimodal conditional forecast with a pooled residual law (R ̸⊥ X; Landsgesell et al.,
+2026), ∆DSC turns sharply positive and overwhelms any marginal calibration gain (Section 5.2).
+Proposition 1 (Auto-Calibration Optimum and Global PIT Recalibration). Let FX be a continuous
+predictive CDF that is strictly increasing on the support of Y with positive Lebesgue density fX,
+and let its PIT variable U = FX(Y ) have strictly increasing marginal CDF G and positive density
+g on (0, 1), defining the population global PIT recalibration ˜F pop X = G ◦ FX. Under finite score
+expectations:
+1. Auto-calibration optimum: Among all predictive distributions HX measurable with respect to
+σ(FX), the conditional law F ⋆ X = L(Y | FX) minimizes E[S(HX, Y )], achieving score reduction
+E[S(FX, Y )] − E[S(F ⋆ X, Y )] = MCB(FX) ≥ 0 (strictly positive whenever S is strictly proper
+and FX is not auto-calibrated).
+2. Exact negative log-score gain of global PIT recalibration: Under finite differential
+entropies,
+MCBlog(FX) = I(U; FX) + KL(PU ∥ Unif[0, 1]), MCBlog(G ◦ FX) = I(U; FX), (8)
+so ∆DSClog = 0 and global PIT recalibration yields exact nonnegative log-score improvement
+E[− log fX(Y )] − E[− log ˜f pop X (Y )] = ∆MCBlog = KL(PU ∥ Unif[0, 1]) ≥ 0, (9)
+which equals MCBlog(FX) if and only if U ⊥ FX (homogeneous PIT miscalibration).
+3. Homogeneous PIT distortion for general proper scores: If U = FX(Y ) is independent
+of FX, then L(Y | FX) = G◦FX almost surely. Consequently, for any proper score S (including
+fixed-grid WIS), MCB(G ◦ FX) = 0, DSC(G ◦ FX) = DSC(FX), and E[S(FX, Y )] − E[S(G ◦
+FX, Y )] = MCB(FX) ≥ 0. Strict improvement (MCB(FX) > 0) holds whenever S is strictly
+proper (e.g., negative log-score or CRPS) and G ̸= id, and for fixed-grid WIS whenever G
+alters at least one targeted grid quantile.
+Proof. Part (1) follows from properness applied conditionally on σ(FX) (Br¨ocker, 2009; Gneiting
+and Ranjan, 2013). For Part (2), because G is strictly increasing on (0, 1), the original forecast is
+recoverable via FX = G−1 ◦ (G ◦ FX), so σ(G ◦ FX) = σ(FX) and no conditioning information is lost
+7
+(∆DSClog = I(Y ; FX | G ◦ FX) = 0; when a non-strictly-monotone map G merges distinct forecasts,
+the exact identity generalizes to I(U; FX) = MCBlog(G ◦ FX) + I(Y ; FX | G ◦ FX)). Transforming
+Y ↦→ U = FX(Y ) cancels the Jacobian fX(y) in the density ratio between L(Y | FX) and FX
+(respectively G ◦ FX), yielding (8) and (9). For Part (3), FX(Y ) ⊥ FX implies P(Y ≤ y | FX) =
+P(FX(Y ) ≤ FX(y)| FX) = G(FX(y)) for all y ∈ R, so G ◦ FX = L(Y | FX) almost surely.
+Why can global PIT recalibration simultaneously improve log-score while worsening CRPS and
+every quantile loss? The next result pinpoints the exact mechanism: raw-scale CRPS and pinball
+loss weight observations by forecast scale, whereas ordinary PIT calibration weights observations
+uniformly.
+Proposition 2 (Scale-Weighted CRPS Optimum and Smooth Divergence Across Scoring Rules).
+Suppose the base quantile function takes location–scale form F −1 X (u) = mX + sXQ0(u) with sX > 0,
+0 < E[sX] < ∞, and strictly increasing differentiable Q0 on (0, 1). Let HX(u) = P(FX(Y ) ≤ u| X)
+and H(u) = E[HX(u)]. Under finite expectations and valid change of variables:
+1. For any common monotone PIT recalibration map A : [0, 1] → [0, 1] applied to FX, expected
+raw-scale CRPS excess over the oracle conditional law equals
+E[CRPS(A◦ FX, Y )]−E[CRPS(L(Y | X), Y )] =
+∫ 1
+0
+Q′ 0(u)E [ sX{A(u) − HX(u)}2] du, (10)
+minimized uniquely over common maps by the scale-weighted CDF A⋆(u) = E[sXHX(u)]/E[sX].
+Ordinary PIT calibration (A = H) coincides with A⋆ if and only if Cov(sX, HX(u)) = 0 almost
+everywhere.
+2. Smooth counterexample (+1/945 CRPS and universal non-median quantile loss):
+Let X ∈ {1, 3} with P(X = 1) = P(X = 3) = 1/2, forecast Fx = Unif[0, x], and generate
+Y = XU with d(u) = u(1 − u)(1 − 2u), H1(u) = u + d(u), and H3(u) = u − d(u)/3 (valid
+CDFs since −1/2 ≤ d′(u) ≤ 1). Then A⋆(u) = u (the raw forecast is already CRPS-optimal
+among common maps), whereas ordinary population PIT recalibration H(u) = u + d(u)/3
+makes the pooled PIT uniform, raises central 90% coverage from 87.2% to 90.0%, and strictly
+improves log-score by KL(h∥ 1) ≈ 0.0108 nats, yet strictly increases expected raw-scale CRPS
+by
+∆CRPS = 2
+∫ 1
+0
+(d(u)
+3
+)2
+du = 1 945,
+and strictly increases expected pinball loss at every interior non-median level v ∈ (0, 1) \ {1/2}
+by (H−1(v) − v)2 > 0, thereby worsening every central-grid WIS.
+3. Scale-stratified repair: When sX takes finitely many values, recalibrating within each scale
+stratum via Hs(u) = P(U ≤ u| sX = s) makes sX constant per stratum, so Hs simultaneously
+minimizes log-score, raw-scale CRPS, and every quantile loss among stratum-level maps (at
+the cost of smaller per-stratum calibration sample size). Equivalently, the divergence disappears
+under scale-free scoring rules normalized by s−1 X .
+Proof. For Part (1), substitute y = mX + sXQ0(u) (dy = sXQ′ 0(u) du) into the integrated squared
+CDF excess E
+∫
+(A(FX(y)) − HX(FX(y)))2 dy, yielding (10); completing the square pointwise in
+u gives A⋆(u) = E[sXHX(u)]/E[sX]. For Part (2), Q0(u) = u (Q′ 0 = 1), E[X] = 2, E[XHX(u)] = 1
+2(1 · (u + d) + 3 · (u − d/3)) = 2u, so A⋆(u) = u, while H(u) = u + d(u)/3. Substituting
+A = H minus A = id into (10) gives E[X]
+∫ 1
+0 (d(u)/3)2 du = 2 9 · 1 210 = 1 945. For any quantile
+8
+level v ∈ (0, 1), the recalibrated quantile XH−1(v) minus the raw quantile Xv changes expected
+pinball loss by
+∫ H−1(v)
+v E[X(HX(u) − v)] du =
+∫ H−1(v)
+v 2(u − v) du = (H−1(v) − v)2, which is strictly
+positive whenever H(v) ̸= v, i.e., for all v ∈ (0, 1) \ {1/2}. Part (3) follows immediately because
+Cov(sX, HX(u)| sX = s) = 0.
+Proposition 2(2) operates even with smooth, symmetric perturbations and zero estimation
+error. Extreme scale heterogeneity magnifies the effect further, as illustrated alongside zero-gain
+cancellation in Example 1.
+Example 1 (Zero Gain and Two-Regime +30.5% CRPS Degradation Under Global PIT).
+1. Zero gain despite miscalibration: Let two distinct continuous forecasts F0, F1 occur with equal
+probability 1/2, with conditional PIT densities pU | F0(u) = 2u and pU | F1(u) = 2(1 − u) on
+[0, 1]. Then g(u) = 1 2(2u) + 1 2(2 − 2u) = 1, so G(u) = u is the identity and global PIT
+recalibration produces zero score improvement even though neither forecast is auto-calibrated
+(I(U; FX) > 0).
+2. Large scale-mismatch degradation (+30.5%): Let X ∈ {0, 1} with P(X = 0) = P(X = 1) = 1/2.
+For X = 0, Y ∼ Unif(0, 100) with exact forecast F0(y) = y/100; for X = 1, Y ∼ Unif(0, 1) with
+severely miscalibrated forecast F1(y) = y10. Pre-recalibration expected CRPS is 50/3 ≈ 16.67
+on X = 0 and 8/21 ≈ 0.38 on X = 1, averaging 179/21 ≈ 8.52. The pooled PIT CDF
+G(u) = 1 2(u + u1/10) is strictly monotone and preserves σ(FX), reducing CRPS on X = 1 from
+8/21 to 37/168 ≈ 0.22 while distorting the large-scale calibrated forecast on X = 0 from 50/3
+to 925/42 ≈ 22.02. Overall expected CRPS strictly increases from 179/21 to 3737/336 ≈ 11.12,
+an exact increase of +291/112 ≈ +2.60 (+30.5%).
+Even when global PIT distortion is homogeneous (U ⊥ FX), finite-sample conformal rank
+calibration incurs estimation variance that can outweigh small bias reductions at tiny n.
+Proposition 3 (Finite-Sample CRPS Cost of Randomized Rank Calibration). Let Fx be a continuous
+strictly increasing base CDF on a known bounded interval [ax, bx] containing Y almost surely,
+with PIT U = FX(Y ), conditional CDF HX(u) = P(U ≤ u| X), and continuous marginal CDF
+H(u) = E[HX(u)]. Given n i.i.d. calibration pairs and an independent draw Θ ∼ Unif(0, 1), define
+the randomized conformal rank CDF on (ax, bx) (Vovk et al., 2020b) by Qn,x(y) = (∑n i=1 1{Ui ≤
+Fx(y)} + Θ)/(n + 1) with endpoint masses Θ/(n + 1) at ax and (1 − Θ)/(n + 1) at bx. Writing
+u = FX(y), T = HX(u), h = H(u), and µn = (nh + 1/2)/(n + 1), the expected CRPS improvement
+over FX is
+E[CRPS(FX, Y ) − CRPS(Qn,X, Y )] = EX
+∫ bX
+aX
+[
+(u − T )2 − (µn − T )2 − nh(1 − h) + 1/12 (n + 1)2
+]
+dy.
+(11)
+In particular, for Fx = Unif[0, 1] and true CDF H(y) = y2 on [0, 1], the base excess CRPS is 1/30
+while the randomized rank calibrator has excess (2n + 3)/(15(n + 1)2), so calibration strictly improves
+expected CRPS if and only if n ≥ 4.
+Proof. At any threshold y, the true event probability given X is T = HX(FX(y)). Both raw and
+calibrated squared CDF errors share the irreducible variance T (1 − T ). Because ∑n i=1 1{Ui ≤
+u} ∼ Bin(n, h) independently of Θ ∼ Unif(0, 1) and the test outcome, Qn,X(y) has mean µn =
+(nh + 1/2)/(n + 1) and variance (nh(1 − h) + 1/12)/(n + 1)2; taking expectations and integrating
+over y ∈ [aX, bX] gives (11) (compare the finite-ensemble CRPS correction of Ferro et al., 2008). For
+H(y) = y2 on [0, 1], ∫ 1 0 (u−u2)2 du = 1/30, ∫ 1 0 (µn−u2)2 du = 1 (n+1)2 ∫ 1 0 (1/2−u2)2 du = 7 60(n+1)2 , and ∫ 1
+0 (nu2(1−u2)+1/12) du = 2n 15 + 1 12, summing to 2n+3 15(n+1)2 < 1 30 ⇐⇒ n2−2n−5 > 0 ⇐⇒ n ≥ 4.
+9
+4.2 General Finite-Sample Split CQR Break-Even and Optimal Shrinkage
+We now turn to outcome-space Conformalized Quantile Regression (CQR; Romano et al., 2019),
+deriving the general finite-sample expected Interval Score change and exact break-even threshold.
+Theorem 3 (Finite-Sample Split CQR Expected Interval Score and Break-Even Law). Fix
+miscoverage level α ∈ (0, 1), target coverage τ = 1 − α, an ordered raw prediction interval
+[L(X), U(X)], and positive scale c = c(X) > 0 with 0 < E[c] < ∞. Define the signed con-
+formity score S = max(L − Y, Y − U)/c with CDF H(z) = P(S ≤ z), scale-weighted coverage
+B(z) = E[c 1{S ≤ z}]/E[c], and adjusted interval Ir = [L − cr, U + cr] (assuming ordered intervals
+L(X) − c(X)r ≤ U(X) + c(X)r almost surely without post-hoc clipping, which would alter the
+pointwise Interval Score identity). Given n i.i.d. calibration scores S1, . . . , Sn independent of the
+test case and rank k = ⌈(n + 1)τ⌉ ≤ n with order statistic ˆr = S(k) and p = k/(n + 1):
+1. General finite-sample identity: Under finite score expectations, the expected Interval Score
+gain GIS = E[ISα(I0, Y ) − ISα(Iˆr, Y )] equals
+GIS = 2E[c] α ∫ R ( τ − B(z) )( P{Bin(n, H(z)) < k} − 1{z < 0} ) dz. (12)
+2. Exact uniform break-even law: Let Y1, . . . , Yn+1 i.i.d.∼ Unif(−1, 1) with constant scale c = 1
+and symmetric raw interval [−b, b] (0 ≤ b ≤ 1, raw coverage b). Then the split-CQR interval
+[−W, W ] (W = |Y |(k) ∼ Beta(k, n + 1 − k)) is sample-by-sample invariant to b, achieves exact
+marginal coverage p = k/(n + 1), and yields exact expected Interval Score gain
+GIS = (b − τ)2 − Dn α , Dn = p(1 − p) n + 2 + (p − τ)2. (13)
+Equivalently, rescaled to Unif(0, 1) with symmetric raw interval [a, 1 − a] (b = 1 − 2a, m =
+n+1−k ≥ 1), E[ISα( ˆC, Yn+1)] = 1− m n+1+ m(m+1) 2α(n+1)(n+2) and split CQR strictly improves expected
+score if and only if |b − τ| > √Dn (e.g., for n = 9, α = 0.2, invariant score 103/110 ≈ 0.9364,
+improving from [0, 1] by −6.4% and for |a − 0.1| > 1/
+√
+275 ≈ 0.0603, while strictly worsening
+[0.09, 0.91] by +389/11000).
+3. Density-ratio bounds for general laws: For additive CQR (c = 1), if H is supported on a
+compact connected interval with density bounded in [m, M] (0 < m ≤ M < ∞) and feasible
+offsets, the expected excess Interval Score of split CQR above the population optimum lies in
+[Dn/(αM), Dn/(αm)]. Hence a raw excess above Dn/(αm) guarantees strict improvement,
+and a raw excess below Dn/(αM) guarantees strict degradation (unbounded decaying-tail laws
+such as Gaussian and Laplace are verified numerically in Section 5.3).
+Proof. For any fixed offset r, ISα(Ir, Y ) = U − L + 2cr + 2c α (S − r)+. Using (S − r)+ − S+ =
+−
+∫ r
+0 1{S > z} dz and taking expectations yields E[ISα(Ir, Y ) − ISα(I0, Y )] = 2E[c] α ∫ r 0 (B(z) − τ) dz.
+Because ˆr > z if and only if strictly fewer than k calibration scores fall at or below z, splitting the
+oriented integral at zero and applying Fubini’s theorem gives (12) (compare the order-statistic risk
+expansions of Besbes and Mouchtaki, 2023). For Part (2), on Unif(−1, 1) with c = 1, Si = |Yi|−b, so
+ˆr = |Y |(k) − b and Iˆr = [−W, W ] with W = |Y |(k) ∼ Beta(k, n + 1 − k), invariant to b. Conditional
+on half-width w ∈ [0, 1], E[ISα([−w, w], Y )] = 2w + (1 − w)2/α = (2 − α) + (w − τ)2/α. Taking
+expectation over W yields E[(W −τ)2] = Var(W )+(E[W ]−τ)2 = p(1−p) n+2 +(p−τ)2 = Dn, giving (13);
+dividing by 2 maps [−1, 1] to [0, 1] with b = 1 − 2a and m = n + 1 − k. For Part (3), with c = 1 we
+10
+have B = H and H(ˆr) ∼ Beta(k, n + 1 − k); changing variables u = H(z) transforms the excess
+2
+α
+∫ ˆr
+r⋆(H(z) − τ) dz into 2 α ∫ H(ˆr) τ u−τ h(H−1(u)) du, which is sandwiched between (H(ˆr)−τ)2 αM and (H(ˆr)−τ)2 αm ;
+taking expectations yields the stated bounds.
+Corollary 2 (One-SD Coverage Rule and Optimal Shrunken Correction). Under the uniform model
+of Theorem 3(2):
+1. One-SD / RMSD coverage rule: Ordinary split CQR strictly improves expected Interval
+Score if and only if |b − τ| > √Dn, where √Dn = √ Var(W ) + (E[W ] − τ)2 is the root mean
+squared deviation of realized split-conformal coverage from τ. Whenever (n + 1)τ ∈ Z, p = τ
+and Dn = τ(1−τ)/(n+2) = Var(W ), so conformalization pays precisely when the raw coverage
+error exceeds one standard deviation of realized split-conformal coverage. At τ = 0.90, √Dn
+equals 5.4, 4.2, 3.0, 2.1, and 0.95 percentage points for n = 29, 49, 99, 199, and 999; strictly
+improving initial errors of 5, 2, and 1 percentage points requires n ≥ 39, 229, and 899 among
+integer-rank sizes (n + 1)τ ∈ Z, and n ≥ 33, 222, and 899 for general n using the actual rank
+k = ⌈(n + 1)τ⌉ in Dn (with no exceptions above those thresholds).
+2. Oracle shrinkage score–coverage comparison: Assuming (n + 1)τ ∈ Z (so E[W ] = τ and
+v = Dn = Var(W ) > 0), for any feasible shrinkage factor λ ∈ [0, 1] consider the interpolated
+half-width Wλ = b + λ(W − b) ∈ [0, 1] and set e = b − τ. The expected Interval Score excess
+over the oracle equals
+E[(Wλ − τ)2]
+α = (1 − λ)2e2 + λ2v α , (14)
+which is uniquely minimized on [0, 1] at λ⋆ = e2/(e2 + v) ∈ [0, 1), achieving excess e2v α(e2+v) <
+min
+(
+e2
+α , v α
+)
+whenever e ̸= 0. Thus, as an oracle score–coverage benchmark (requiring unknown
+e), shrunken recalibration strictly outperforms both raw and full split CQR in expected Interval
+Score; shrinking toward an over-covering raw interval (b > τ) retains conservative coverage
+E[Wλ] ≥ τ, whereas shrinking toward an under-covering raw interval (b < τ) sacrifices finite-
+sample validity (for example, at n = 99, τ = 0.90, b = 0.88: raw excess is 0.0040, full CQR
+excess is 0.0089, and λ⋆ ≈ 0.31 reduces excess to 0.0028 with coverage 88.6%).
+Proof. Part (1) follows from (13). When (n + 1)τ ∈ Z at τ = 9/10 (so n ≡ 9 (mod 10)), (b − τ)2 >
+9
+100(n+2) for |b − τ| ∈ {0.05, 0.02, 0.01} reduces to n > 34, 223, 898, whose smallest solutions with
+n ≡ 9 (mod 10) are n = 39, 229, 899. For general n using p = ⌈0.9(n + 1)⌉/(n + 1), direct evaluation
+of Dn gives last failures at n = 32, 221, 898 and strict inequality for every n ≥ 33, 222, 899 (checked
+in Lean 4.35). For Part (2), writing Wλ − τ = (1 − λ)e + λ(W − τ) and noting E[W − τ] = 0
+eliminates the cross term, giving (14); differentiating with respect to λ yields λ⋆ = e2/(e2 + v) and
+minimum value e2v/(α(e2 + v)), which is strictly smaller than both e2/α and v/α whenever e ̸= 0
+and v > 0.
+Remark 2 (Dependent Time Series and Outcome-Space vs. PIT Maps). Under temporal dependence
+and distribution shift, let Ht be the causal filtration before forecasting Yt+h, with predictable endpoints
+Lt ≤ Ut, scale ct > 0, adjustment rt, and conditional score CDF Ht(z) = P(St ≤ z |Ht). The
+identical pointwise loss identity yields E[ISα(I0,t, Yt+h) − ISα(Irt,t, Yt+h) |Ht] = 2ct α ∫ rt 0 (τ − Ht(z)) dz
+with no independence assumption. Thus, whether causal rolling CQR improves WIS on real series is
+an empirical regime-dependent trade-off between conditional coverage bias and calibration variance,
+ruling out both universal impossibility and universal improvement.
+11
+4.3 Classification Probabilities and Ranking: Venn–Abers Oracle Inequality and
+ROC AUC
+Turning to binary classification, we contrast the recommended multiprobability calibrator (Venn–
+Abers; Vovk and Petej, 2014) with normalized label-conditional conformal ranks (Vovk, 2012). Let
+(S1, Y1), . . . , (SN, YN) be exchangeable binary score–label pairs with distinct fixed-model scores in
+(0, 1), sorted increasingly, and let m1 ≤ ··· ≤ mN denote the full-sample isotonic least-squares
+fit from the pool-adjacent-violators (PAV) algorithm. For each i, let ai and bi denote the PAV
+fitted values at index i when yi is replaced by 0 and 1, respectively, with width di = bi − ai ≥ 0,
+midpoint µi = (ai + bi)/2, and score-specific Venn–Abers probability merges qlog i = bi/(1 + di) and
+qBr i = bi − µidi.
+Theorem 4 (Venn–Abers Finite-Sample Oracle Inequality). Under exchangeability of the N score–
+label pairs with distinct scores, write qlog N and qBr N for the corresponding out-of-sample Venn–Abers
+merges evaluated on the held-out pair (SN, YN) using the remaining N − 1 observations. Then:
+1. Exact leave-one-out penalty identity: Letting L denote either log loss or scalar Brier loss
+(q − y)2,
+E[L(qN, YN)] = E
+[
+1
+N
+N∑
+i=1
+(
+L(mi, yi) + ei
+)
+]
+, ei =
+{
+log(1 + di) log loss,
+µi(1 − µi)di(2 − di) Brier loss.
+(15)
+2. Finite-sample oracle inequality: For every integer 1 ≤ r ≤ N, ∑N i=1 di ≤ 2(r − 1) + N/r.
+Consequently, for every nondecreasing recalibration function g : (0, 1) → [0, 1] (including the
+identity g(s) = s),
+E[L(qN, YN)] ≤ E[L(g(SN), YN)] + c
+√
+2
+N , c =
+{
+2 log loss,
+1 Brier loss. (16)
+3. Minimax sharpness of the O(N −1/2) rate: On N = K2 sorted observations partitioned
+into K blocks of length K where block j has j ones followed by K −j zeros (randomly permuted
+for exchangeability), di ≥ 1/K throughout, and the deterministic fixed monotone step function
+g⋆(s) = j/K on block j coincides identically with the full-sample PAV fit mi. Hence the
+expected excess penalty is Ω(N −1/2) in the minimax worst case—both above the full-sample
+PAV fit and relative to the fixed monotone oracle g⋆ in (16)—for log loss and Brier loss (on
+interior blocks j ∈ [K/4, 3K/4] where µi(1 − µi) remains bounded away from zero); smoother
+real-world score distributions often exhibit faster empirical convergence than this worst-case
+block construction.
+Proof. Because yi ∈ {0, 1}, the full-sample PAV fit satisfies mi = ai if yi = 0 and mi = bi
+if yi = 1. For log loss, 1 − qlog i = (1 − ai)/(1 + di) and qlog i = bi/(1 + di), so in both cases
+L(qlog i , yi) − L(mi, yi) = log(1 + di). For Brier loss, direct expansion gives (qBr i )2 − a2 i = (1 − qBr i )2 −
+(1 − bi)2 = µi(1 − µi)di(2 − di). Exchangeability identifies expected test loss with the average
+leave-one-out loss, giving (15). Extending (mi) by 0 to the left and 1 to the right, the min–max
+characterization mj = maxl≤j minu≥j ¯yl:u = minu≥j maxl≤j ¯yl:u implies ai ≥ mi−r+1 − 1/r (when
+yi = 1) and bi ≤ mi+r−1 + 1/r (when yi = 0), yielding di ≤ mi+r−1 − mi−r+1 + 1/r (compare
+Kot lowski et al., 2017). Summing over i = 1, . . . , N telescopes to ∑N i=1 di ≤ 2(r−1)+N/r; choosing
+r = ⌈
+√
+N/2⌉ and bounding log(1 + di) ≤ di and µi(1 − µi)di(2 − di) ≤ di/2 gives 1 N ∑ ei ≤ c √ 2/N.
+12
+Finally, because PAV minimizes every in-sample Bregman divergence—including both squared loss
+and binary log loss—over all nondecreasing sequences (Robertson et al., 1988), 1 N ∑N i=1 L(mi, yi) ≤
+1
+N
+∑N
+i=1 L(g(si), yi) sample by sample; taking expectations and using exchangeability proves (16).
+Part (3) follows from the min–max formula on the K-block construction, where flipping any 1 to 0
+drops the suffix average by at least 1/K and flipping any 0 to 1 raises the prefix average by at least
+1/K.
+Theorem 4 delivers an actionable guarantee: Venn–Abers calibration is never worse in expectation
+than the raw probability—or the best monotone recalibration of the score—by more than c
+√
+2/N,
+and because isotonic regression is equivalent to constructing the ROC convex hull (Fawcett and
+Niculescu-Mizil, 2007), Venn–Abers preserves monotone score ordering up to isotonic pooling. By
+contrast, normalizing label-conditional split conformal p-values p1(s) = (1 + #{S+ i ≤ s})/(m1 + 1)
+and p0(s) = (1 + #{S− i ≥ s})/(m0 + 1) into q(s) = p1(s)/(p1(s) + p0(s)) does not alter the validity
+of the original p-values, yet endows the normalized ratio q(s) with neither a posterior calibration
+guarantee nor a coverage guarantee of its own, and barely moves discrimination under continuous
+scores:
+Proposition 4 (Exact Finite-Sample ROC AUC Identity and Expected Absolute Bound for
+Conformal Ranks). Consider binary classification with independent test pair (S+, S−) and label-
+conditional calibration counts (m1, m0) drawn independently from atomless class-conditional score
+laws, with ties receiving credit 1/2 in ROC AUC. Define ∆AUC(C) = AUC(q | C) − AUC(S) for
+q = p1/(p1 + p0). Let Ymin and Ymax denote the binary labels at the smallest and largest scores in
+the pooled sample of m1 + 1 positives and m0 + 1 negatives. Then:
+E[∆AUC] = E[Ymin − Ymax] 2(m1 + 1)(m0 + 1), ⏐⏐E[∆AUC] ⏐⏐ ≤ 1 2(m1 + 1)(m0 + 1), (17)
+and whenever P(Y = 1 | S = s) is nondecreasing in s, E[∆AUC] ≤ 0. Moreover, averaging the
+absolute shift over calibration draws C (rather than bounding a single fixed calibration realization
+deterministically),
+E
+[
+|∆AUC(C)|
+]
+≤ 1 max(m1 + 1, m0 + 1), (18)
+so the mean shift decays as O(n−2) and the expected absolute deviation as O(n−1) when both class
+counts grow proportionally (m1, m0 ≍ n).
+Proof. Because q is constant between pooled calibration scores and strictly increases across every
+calibration score, a held-out opposite-label pair (S+, S−) becomes tied under q if and only if
+the two test points are adjacent in the sorted pooled sample of N = m1 + m0 + 2 observations.
+A tie adds +1/2 on an inverted pair (yi = 1, yi+1 = 0) and −1/2 on a correctly ordered pair
+(yi = 0, yi+1 = 1). Summing 1 2(yi − yi+1) across all N − 1 adjacent positions telescopes to
+(y1 − yN)/2 = (Ymin − Ymax)/2; dividing by the (m1 + 1)(m0 + 1) equally likely opposite-label
+holdout choices gives (17). If P(Y = 1 | S = s) is nondecreasing, conditioning on the ordered
+extreme scores yields E[Ymin] ≤ E[Ymax], so E[∆AUC] ≤ 0. For (18), |∆AUC(C)| ≤ T (C)/2 where
+T (C) is the conditional tie probability of (S+, S−). Averaging over holdouts gives E[T (C)] =
+E[R]/((m1 + 1)(m0 + 1)), where R counts adjacent opposite-label pairs in the sorted pooled sample;
+since every minority-class observation touches at most two neighbors, R ≤ 2 min(m1 + 1, m0 + 1),
+yielding E[|∆AUC(C)|] ≤ 1 2E[T (C)] ≤ 1/ max(m1 + 1, m0 + 1).
+At m1 = m0 = 100 calibration observations per class, Proposition 4 bounds |E[∆AUC]| < 5×10−5
+under continuous scores, demonstrating that large reported AUC shifts from rank conformaliza-
+tion stem from discrete score ties or ordering changes rather than continuous-score recalibration.
+13
+For probability calibration in practice, Venn–Abers (Theorem 4) provides a stronger theoretical
+foundation.
+4.4 Score-Guided Conformalization (ScoreGuidedConformal)
+Theorem 2 reveals a practical design failure of fixed-score conformal pipelines: choosing a single-
+shape residual score on a covariate-dependent multimodal or shape-shifting law destroys conditional
+discrimination (∆DSC ≫ 0), whereas applying noisy local scaling or unregularized quantile ad-
+justments on a near-homoscedastic process inflates estimation variance (∆MCB < 0). Selecting
+the conformity-score family using the calibration fold Dcal directly breaks exchangeability and
+invalidates finite-sample coverage.
+We resolve this tension with a two-stage procedure, ScoreGuidedConformal:
+1. Stage 1 (Inside-training K-fold OOF proper-score selection): Partition the proper
+training set Dtr into K folds. On each fold, fit the base distributional forecaster on an inner
+training sub-split, calibrate each candidate conformity family m ∈ M (for example, unnor-
+malized residual CPS, difficulty-normalized CPS, covariate-partitioned Mondrian normalized
+CPS, scale-interpolated CQR with ρ ∈ {0, 0.5, 1}, and distributional conformal prediction) on
+the inner calibration sub-split, and evaluate the target proper scoring rule S (CRPS or WIS)
+on the held-out fold. Select
+m⋆ = arg min
+m∈M
+ˆL(S) OOF(m;Dtr), (19)
+breaking ties deterministically. The calibration fold Dcal is never inspected in Stage 1.
+2. Stage 2 (Untouched split conformal calibration): Refit the base distributional forecaster
+ˆF0 on full Dtr, freeze ( ˆF0, m⋆), and compute split conformal quantiles once on the independent
+calibration set Dcal of size ncal.
+Proposition 5 (Finite-Sample Validity Preservation of ScoreGuidedConformal). Suppose the
+combined sample Dcal ∪ {(Xtest, Ytest)} is exchangeable conditional on Dtr, and every candidate
+conformity family m ∈ M maps ( ˆF0,Dcal) to a valid split conformal prediction set ˆC(m) α (Xtest) at
+level 1 − α (including Mondrian sets when bin edges are fitted on Dtr or symmetrically across Dcal).
+Then the ScoreGuidedConformal prediction set ˆC(m⋆) α (Xtest) satisfies both conditional and marginal
+finite-sample validity:
+P
+(
+Ytest ∈ ˆC(m⋆) α (Xtest) ⏐⏐Dtr ) ≥ 1 − α, P ( Ytest ∈ ˆC(m⋆) α (Xtest) ) ≥ 1 − α. (20)
+Proof. Both the fitted base predictor ˆF0 and the selected conformity family m⋆ in (19) are measurable
+functions of Dtr (and any independent fold-splitting randomness). Conditioning on Dtr fixes ( ˆF0, m⋆)
+deterministically; under conditional exchangeability of Dcal ∪{(Xtest, Ytest)}, the induced conformity
+scores under m⋆ remain exchangeable, yielding the conditional bound in (20) by the standard
+finite-sample rank inequality (Vovk et al., 2005; Lei et al., 2018). Taking expectation over Dtr gives
+the marginal bound.
+Intuitively, ScoreGuidedConformal separates proper-score optimization (Stage 1, targeting
+max(∆MCB−∆DSC) inside Dtr) from distribution-free coverage certification (Stage 2, on untouched
+Dcal). In Stage 1, the fold count K governs a standard bias–variance trade-off for ˆL(S) OOF: on small
+training sets, using moderate K (e.g., K = 5) and capping candidate Mondrian partition granularity
+so each inner stratum retains sufficient calibration mass prevents small-sample OOF noise from
+14
+selecting overly fine partitions, while Stage 2 validity in (20) holds unconditionally regardless of
+Stage-1 selection noise. Section 5.2 demonstrates empirically that it automatically rejects single-
+shape residual CPS on bimodal conditional distributions while reverting to normalized CPS on
+unimodal heteroscedastic location–scale processes.
+5 Empirical Verification
+We test every major component of the theory across four complementary studies: (1) a controlled
+matched-(ˆµ, ˆσ) ablation under oracle and estimated predictors (Theorem 1), (2) a 20-seed bimodal
+R ̸⊥ X and unimodal heavy-tail CORP MCB–DSC evaluation of ScoreGuidedConformal bridging
+Landsgesell et al. (2026) (Theorem 2 and Proposition 5), (3) a non-uniform-law and cross-modality
+tabular validation spanning 240 regression cells and TabArena-v0.1 classification foundation models
+(Theorems 3 and 4), and (4) a 407-dataset time-series foundation-model Pareto re-analysis using
+multi-level fold-wise AMCE.
+5.1 Controlled Matched-(ˆµ, ˆσ) Ablation: Oracle and Estimated Predictors
+To separate volatility normalization, nonparametric innovation estimation, conformal rank adjust-
+ment, and Mondrian conditioning with zero pipeline confounding, we hold (ˆµ, ˆσ) strictly identical
+across all seven estimators over 20 paired seeds (ncal = 1,500, ntest = 2,000, X ∼ Unif[−2, 2],
+µ(x) = 1.2 sin(1.4x) + 0.5x, σ(x) = 0.25 + 1.35/(1 + e−2.2x), a 5.95× volatility range across [−2, 2]
+and 6.4× asymptotically) across three regimes:
+• Regime A (Skewed Heavy-Tailed Location–Scale): ε ⊥ X drawn from a zero-mean, unit-
+variance asymmetric mixture (75% shifted left, 25% shifted right) of Student-t4.5 innovations.
+• Regime B (Exact Gaussian Location–Scale): ε ∼ N (0, 1) independent of X (best case
+for parametric Gaussian).
+• Regime C (Covariate-Dependent Shape Shift): ε takes the right-skewed law of Regime A
+for X < 0 and its reflection −ε for X ≥ 0, violating global location–scale invariance (I(Z; X) >
+0).
+We evaluate two predictor settings: (i) Oracle (µ, σ), illustrating Theorem 1 and Corollary 1, and
+(ii) Estimated (ˆµ, ˆσ), where ˆµ is a cubic B-spline Ridge regressor (10 knots) and log ˆσ is a cubic B-
+spline Ridge regressor (8 knots) fitted strictly on an independent training fold (ntrain = 1,500) using
+5-fold out-of-fold log-absolute residuals. To compute held-out negative log-score for nonparametric
+standardized scores, we form ˆpZ,n via Scott’s-rule Gaussian KDE mixed with a 0.5% Student-t3
+tail floor (strictly positive on R), while computing CRPS via a shared 400-point quantile grid and
+11-interval WIS directly from the finite-sample empirical CDF (Normalized Empirical Pool) versus
+the exact 1/(n + 1) order-statistic conformal CDF (Normalized CPS) and 4-bin covariate-partitioned
+Mondrian Normalized CPS. By construction, Normalized Empirical Pool and Normalized CPS share
+the identical KDE NLL and 400-point grid CRPS estimators, isolating the finite-sample 1/(n + 1)
+conformal rank adjustment specifically in WIS and Cov95. Parametric baselines (fitted Gaussian,
+Laplace, and MLE Student-t with degrees of freedom clipped to [2.1, 200]) share the identical (ˆµ, ˆσ).
+Figure 1 and Table 1 isolate each mechanism cleanly under both oracle and estimated (ˆµ, ˆσ):
+1. Scale normalization and nonparametric innovation recovery drive proper-score
+gains: In Regime A with estimated (ˆµ, ˆσ), Normalized CPS lowers NLL by −0.253 nats over
+Raw Residual Pooling and beats matched Gaussian (−0.195 nats), Laplace (−0.099 nats), and
+15
+Raw
+Pool
+Gauss. Lapl. Stud.
+t
+Norm.
+CPS
+Mond.
+CPS
+0.8
+1.0
+1.2
+1.4Held-Out Neg. Log-Score (nats)
+1.23
+1.15
+1.06 1.07
+0.96 0.98
+−0.27 nats
+(a) Skewed Heavy-Tailed
+Location-Scale
+Raw
+Pool
+Gauss. Lapl. Stud.
+t
+Norm.
+CPS
+Mond.
+CPS
+1.0
+1.2
+1.4
+1.6
+1.39
+1.15
+1.20
+1.15 1.16 1.16
+≈ oracle (+0.004)
+(b) Exact Gaussian
+Location-Scale
+Raw
+Pool
+Gauss. Lapl. Stud.
+t
+Norm.
+CPS
+Mond.
+CPS
+0.8
+1.0
+1.2
+1.4
+1.6
+1.26
+1.16
+1.12 1.11 1.11
+0.99
+−0.12 nats
+(c) Covariate-Dependent
+Shape Shift
+Figure 1: Controlled matched-(ˆµ, ˆσ) oracle ablation across 20 paired seeds (ncal = 1,500, ntest = 2,000; error
+bars show ±1.96 SE). Holding (ˆµ, ˆσ) identical: (a) on skewed heavy-tailed location–scale innovations, normalized
+nonparametric pooling removes the +0.27 nat raw-pooling gap and beats matched Gaussian (−0.19 nats), Laplace
+(−0.10 nats), and Student-t (−0.11 nats); (b) on exact Gaussian innovations, it matches fitted Gaussian within
+0.0035 nats (0.0043 nats above the true N (0, 1) oracle at 1.1512 nats) while Laplace pays +0.049 nats; (c) on covariate-
+dependent shape shifts (I(Z; X) > 0), global normalization leaves residual regret that 4-bin Mondrian Normalized
+CPS closes (1.11 → 0.99 nats). Table 1 confirms the identical pattern under independently estimated (ˆµ, ˆσ).
+Student-t (−0.103 nats), with parallel reductions in CRPS (0.4807 vs. 0.4951–0.5137) and
+WIS (0.4312 vs. 0.4464–0.4635). The conformal 1/(n + 1) rank shift alters WIS negligibly on
+these smooth regimes (+1.1 × 10−5 ± 1.4 × 10−5 in estimated Regime A, though without a
+universal O(1/n) rate guarantee when target quantiles straddle gaps of zero density, where
+spacing shifts can decay at O(n−1/2)).
+2. Negligible efficiency tax under correct parametric specification: In Regime B
+(exact Gaussian innovations) with estimated (ˆµ, ˆσ), Normalized CPS stays within 0.0025 nats
+of matched Gaussian (1.1577 vs. 1.1552; CRPS 0.5247 vs. 0.5246), whereas misspecified
+Parametric Laplace pays +0.047 nats and overcovers at 98.3%.
+3. Mondrian conditioning resolves covariate-dependent shape shifts: In Regime C,
+global location–scale normalization leaves I(Z; X) > 0 (NLL 1.1111 estimated), and 4-bin
+Mondrian Normalized CPS closes the remaining shape gap cleanly (NLL 0.9914, CRPS 0.4816,
+WIS 0.4320, Cov95 95.2%).
+5.2 Bimodal R ̸⊥ X CORP MCB–DSC Audit and ScoreGuidedConformal
+To test Theorem 2 and Proposition 5 directly on the failure mode highlighted in Figure 8 of
+Landsgesell et al. (2026), we evaluate 20 paired seeds (ntr = 1,000, ncal = 500, ntest = 1,500,
+X ∼ Unif[−2, 2]) on two contrasting regimes:
+• Bimodal Pitchfork (R ̸⊥ X): Unimodal N (0.4X, 0.352) for X < 0, bifurcating smoothly
+for X ≥ 0 into a symmetric two-mode mixture 1 2N (−m(X), 0.282) + 1 2N (+m(X), 0.282) with
+m(X) = 0.35 + 1.15X.
+16
+Table 1: Controlled Matched-(ˆµ, ˆσ) Ablation (20 Paired Seeds; Lower Is Better for NLL, CRPS, and WIS; Target
+Cov95 = 95.0%). Left columns report Oracle (µ, σ) illustrating Theorem 1; right columns report independently
+Estimated (ˆµ, ˆσ) fitted on ntrain = 1,500 via B-spline Ridge and 5-fold OOF log-residual scale. Normalized Empirical
+Pool and Normalized CPS share the identical KDE NLL and 400-point grid CRPS computations by construction
+and differ in the finite-sample conformal rank shift applied to WIS and Cov95. Bold marks the best value per metric
+column within each regime.
+Oracle (µ, σ) Estimated (ˆµ, ˆσ)
+Regime Estimator (Identical ˆµ, ˆσ) NLL CRPS WIS Cov95 NLL CRPS WIS Cov95
+A: Skewed Raw Residual Pool (2002) 1.2328 0.5142 0.4639 95.1% 1.2291 0.5137 0.4635 95.2%
+Heavy- Parametric Gaussian 1.1500 0.4973 0.4467 94.0% 1.1714 0.4995 0.4490 94.1%
+Tailed Parametric Laplace 1.0585 0.4926 0.4438 93.2% 1.0746 0.4953 0.4465 93.1%
+Parametric Student-t (MLE) 1.0671 0.4925 0.4437 94.5% 1.0794 0.4951 0.4464 94.3%
+Normalized Empirical Pool 0.9600 0.4784 0.4289 94.9% 0.9760 0.4807 0.4312 95.0%
+Normalized CPS 0.9600 0.4784 0.4289 95.1% 0.9760 0.4807 0.4312 95.2%
+Mondrian Norm. CPS (4 bins) 0.9790 0.4798 0.4302 95.3% 0.9874 0.4807 0.4314 95.3%
+B: Exact Raw Residual Pool (2002) 1.3905 0.5577 0.5011 95.2% 1.3943 0.5619 0.5048 95.0%
+Gaussian Parametric Gaussian 1.1520 0.5212 0.4650 95.2% 1.1552 0.5246 0.4680 95.1%
+Parametric Laplace 1.2011 0.5239 0.4685 98.5% 1.2023 0.5274 0.4715 98.3%
+Parametric Student-t (MLE) 1.1521 0.5212 0.4650 95.3% 1.1552 0.5246 0.4680 95.2%
+Normalized Empirical Pool 1.1555 0.5213 0.4651 95.1% 1.1577 0.5247 0.4681 95.0%
+Normalized CPS 1.1555 0.5213 0.4651 95.2% 1.1577 0.5247 0.4681 95.2%
+Mondrian Norm. CPS (4 bins) 1.1615 0.5225 0.4663 95.4% 1.1615 0.5254 0.4689 95.5%
+C: Shape Raw Residual Pool (2002) 1.2607 0.5249 0.4736 94.9% 1.2655 0.5231 0.4720 95.3%
+Shift Parametric Gaussian 1.1570 0.5011 0.4502 93.9% 1.1587 0.5006 0.4497 94.2%
+(X-Skew) Parametric Laplace 1.1233 0.4997 0.4489 95.8% 1.1336 0.4992 0.4484 95.9%
+Parametric Student-t (MLE) 1.1059 0.4987 0.4479 94.3% 1.1139 0.4979 0.4473 94.5%
+Normalized Empirical Pool 1.1073 0.4987 0.4479 94.9% 1.1111 0.4978 0.4471 94.8%
+Normalized CPS 1.1073 0.4987 0.4479 95.1% 1.1111 0.4978 0.4470 95.0%
+Mondrian Norm. CPS (4 bins) 0.9854 0.4847 0.4347 95.2% 0.9914 0.4816 0.4320 95.2%
+• Unimodal Heavy-Tailed Location–Scale: The heteroscedastic skewed Student-t4.5 process
+of Regime A, where global location–scale normalization is structurally matched.
+All methods share an identical local-kernel conditional quantile base forecaster shrunk by 0.78
+around the conditional median to emulate an under-dispersed distributional foundation model (Raw
+Dist. Base). We evaluate held-out CRPS via exact finite-sample CORP isotonic decomposition
+(CRPS = UNC+MCB−DSC, verifying maximum algebraic identity error ≤ 1.5×10−15 across all 280
+regime–method–seed evaluations), 9-level WIS (α ∈ {0.10, . . . , 0.90}), multi-level fold-wise AMCE
+across all 9 nominal levels, 90% empirical coverage, and tail-floored NLL. ScoreGuidedConformal
+selects among all 7 candidate families via 5-fold OOF CRPS strictly inside Dtr before untouched
+calibration on Dcal.
+Figure 2(a) and Table 2 make Theorem 2 visually unmistakable. On the bimodal pitchfork,
+single-shape Residual CPS cuts multi-level AMCE from 16.37 pp to 1.93 pp (89.4% Cov90), yet
+collapses conditional discrimination by more than half (DSC : 0.1733 → 0.0827, ∆DSC = +0.0906)
+and increases MCB to 0.0704, degrading CRPS by +20.3% (0.5551 → 0.6680) and WIS by +20.1%.
+By contrast, ScoreGuidedConformal automatically selects localized Mondrian Norm. CPS on 17/20
+seeds and scaled CQR (ρ=1) on 3/20 seeds (0/20 Residual CPS), cutting CRPS to 0.5211 (−6.1%
+vs. Raw, −22.0% vs. Residual CPS) and achieving the lowest NLL (0.8415) with 91.1% coverage.
+On the unimodal heavy-tailed process, ScoreGuidedConformal automatically switches, selecting
+Norm. CPS on 13/20 seeds (with 0/20 Residual CPS), matching the regime-optimal Norm. CPS
+17
+0.0 0.2 0.4 0.6 0.8 1.0
+Held-Out CRPS (lower is better)
+ScoreGuided
+(Ours)
+Mondrian CPS
+Norm. CPS
+DCP
+Split CQR
+Raw Base
+Residual CPS
+0.521
+0.521
+0.536
+0.541
+0.541
+0.555
+0.668 (+20%)
+(a) Bimodal Law: Exact CORP CRPS Breakdown
+Irreducible floor DSC loss (shape) MCB (miscalib.)
+0 2 4 6 8 10 12 14
+Multi-Level Fold/Dataset AMCE (pp, lower is better)
+0.92
+0.96
+1.00
+1.04
+1.08
+1.12
+1.16WIS Relative to Raw (lower is better)
+WIS tax (> 1.00)
+Improves WIS (< 1.00)
+Chronos-3 +CQRTabular OOF / CPS
+ACI (γ = 0.02)
+○ Raw   ● +CQR   × +ACI
+(b) Cross-Modality Score vs. AMCE Pareto
+Chronos-3 (TS)
+Chronos-Bolt (TS)
+TimesFM-3.0 (TS)
+T0-Gamma (TS)
+Tabular 240-cell
+Figure 2: (a) Bimodal conditional pitchfork (R ̸⊥ X, 20 paired seeds; error bars ±1.96 SE): exact CORP CRPS
+decomposition (CRPS = UNC + MCB − DSC, max identity error 7.8 × 10−16) showing why single-shape Res. CPS
+worsens CRPS by +20.3% (0.555 → 0.668) via severe discrimination collapse (DSC : 0.173 → 0.083), whereas
+ScoreGuidedConformal automatically avoids residual pooling and achieves 0.521 CRPS with minimal MCB. (b) Cross-
+modality Proper-Score vs. Multi-Level Fold-AMCE Pareto frontier across 407 time-series datasets (Chronos-3,
+Chronos-Bolt, TimesFM-3.0, T0-Gamma; open = Raw, solid = CQR, dotted to × = ACI CQR) and 240 real tabular
+cells (Raw → CQR Add → AS OOF Sort → CPS Fair).
+within 0.0001 CRPS (0.4884 vs. 0.4883) while attaining the best multi-level AMCE (1.45 pp).
+5.3 Break-Even Validation and Cross-Modality Tabular Pareto
+Theorem 3 and Corollary 2 make two directly testable predictions: first, the uniform one-SD
+threshold √Dn should remain a tight approximation under realistic non-uniform residual laws;
+second, on real exchangeable split-CQR benchmarks, the sign and magnitude of WIS improvement
+should separate cleanly across z = |b − τ|/
+√
+Dncal = 1.
+Non-uniform residual laws (Gaussian and Laplace). Figure 3(a) computes exact numerical
+break-even coverage errors at τ = 0.90 for symmetric Gaussian and Laplace outcomes against the
+Uniform closed form √Dn. Because decaying tails make over-wide intervals slightly less costly to
+contract than under-wide intervals are to expand, the two branches bracket √Dn closely: at n = 99
+(√D99 = 2.99 pp), Gaussian break-even is 3.25 pp under-coverage (1.09×) and 2.77 pp over-coverage
+(0.93×), while Laplace is 3.34 pp (1.12×) and 2.73 pp (0.91×). By n = 999 (√D999 = 0.95 pp),
+both laws lie within ±3.3% of √Dn (0.93–0.98 pp). Thus, the one-SD rule transfers quantitatively
+beyond uniform toy distributions.
+Real-world tabular evaluation (240 cells, 48 dataset–model pairs). We next examine ordi-
+nary additive split CQR against raw multi-quantile predictions across 240 full-size real regression cells
+spanning 12 standard tabular benchmarks (abalone, airfoil, california housing, concrete,
+cpu small, diabetes, energy efficiency, kin8nm, red wine, space ga, superconduct,
+white wine; calibration sizes ncal ∈ [89, 4,253]), 4 early-stopped base learners (CatBoost,
+LightGBM, XGBoost, and Quantile Random Forest), and 5 random splits per dataset–model pair.
+18
+Table 2: Exact CORP MCB–DSC Decomposition and ScoreGuidedConformal Across 20 Paired Seeds (ntr = 1,000,
+ncal = 500, ntest = 1,500; Max Identity Error |CRPS − (UNC + MCB − DSC)| ≤ 1.5 × 10−15). Lower is better for
+CRPS, MCB, WIS, AMCE, and NLL; higher is better for DSC; target Cov90 = 90.0%. Bold marks the single best
+value per metric column within each regime.
+Regime Method CRPS UNC MCB DSC WIS AMCE (pp) Cov90 NLL
+Bimodal Raw Dist. Base 0.5551 0.6803 0.0481 0.1733 0.5825 16.37 69.4% 1.2045
+Pitchfork Residual CPS 0.6680 0.6803 0.0704 0.0827 0.6998 1.93 89.4% 1.5397
+(R ̸⊥ X) Norm. CPS 0.5360 0.6803 0.0330 0.1772 0.5619 2.01 90.3% 0.9363
+Mondrian Norm. CPS 0.5209 0.6803 0.0187 0.1781 0.5455 2.06 91.1% 0.8452
+Split CQR (ρ=0) 0.5414 0.6803 0.0327 0.1715 0.5695 1.86 90.0% 0.9798
+DCP 0.5409 0.6803 0.0340 0.1734 0.5673 3.60 77.4% 1.3250
+ScoreGuidedConformal 0.5211 0.6803 0.0187 0.1779 0.5470 2.05 91.1% 0.8415
+Unimodal Raw Dist. Base 0.4913 0.9652 0.0192 0.4931 0.5141 4.48 83.5% 1.1306
+Heavy- Residual CPS 0.5227 0.9652 0.0515 0.4939 0.5557 1.56 89.9% 1.2975
+Tailed Norm. CPS 0.4883 0.9652 0.0174 0.4944 0.5248 1.47 89.8% 1.0268
+Mondrian Norm. CPS 0.4898 0.9652 0.0185 0.4939 0.5253 1.47 90.3% 1.1295
+Split CQR (ρ=0) 0.4896 0.9652 0.0175 0.4932 0.5128 1.62 90.0% 1.1345
+DCP 0.4889 0.9652 0.0170 0.4933 0.5115 1.55 89.0% 1.1417
+ScoreGuidedConformal 0.4884 0.9652 0.0173 0.4940 0.5219 1.45 89.8% 1.0577
+To avoid reusing the target split’s own test outcomes when estimating raw coverage, for each cell
+(d, m, s) we compute the leave-one-split-out 90% coverage ¯b(−s) 90 from the other four splits of the
+same dataset (noting that training and calibration rows overlap across splits, so splits are not
+independent) and form z(−s) 90 = |¯b(−s) 90 − 0.90|/ √ Dncal.
+Figure 3(b) illustrates both the directional agreement with Corollary 2 and the limits of what
+this benchmark can resolve. Because training and calibration rows overlap across the 5 random
+splits of each dataset, the 240 cells are not statistically independent; accordingly, the dataset-level
+rank correlation between raw initial coverage error and WIS gain (ρs = 0.874, p = 0.0002 across the
+12 independent datasets) is the primary robust empirical finding, whereas the raw cell-level counts
+remain strictly descriptive. Specifically, in the sub-threshold bin (z(−s) 90 ≤ 1, n = 15 cells), split CQR
+wins on 7/15 (46.7%) cells with slightly negative median (−0.02%) and mean (−0.12% ± 0.12%)
+WIS gain; above z = 1 (n = 225 cells), split CQR wins on 196/225 (87.1%) cells with +1.06%
+median and +2.26% mean gain. Three further caveats reinforce why these cell counts are descriptive
+rather than a sharp test of the boundary location: (i) all 15 sub-threshold cells come from just three
+dataset–model pairs (QuantileForest on diabetes, energy efficiency, and space ga, 5 splits
+each, winning 2/5, 3/5, and 2/5), confounding the contrast with the base learner; (ii) because raw
+base models are heavily miscalibrated on average (mean raw 90% coverage 83.4%), CQR already
+wins in 203/240 (84.6%) cells overall, so predicting improvement via z(−s) 90 > 1 achieves 204/240
+(85.0%) sign accuracy—just one cell above always conformalizing; and (iii) descriptively, raw initial
+coverage error |¯b(−s) 90 −0.90| correlates more strongly with gain magnitude than z(−s) 90 does (ρs = 0.731
+vs. 0.471 across 240 cells, 0.801 vs. 0.518 across 48 pairs, and 0.874 [p = 0.0002] vs. 0.371 [p = 0.236]
+across the 12 datasets) because ncal correlates negatively with gain here (ρs = −0.256). This is
+consistent with Theorem 3, which governs the sign of expected gain rather than its magnitude,
+and confirms that locating the boundary empirically requires benchmarks populated densely near
+|b − τ| ≈ √Dn.
+Cross-modality tabular Pareto: 240 regression cells and TabArena-v0.1 classification
+foundation models. Table 3 summarizes the full multi-method Pareto trade-off across both
+19
+20 50 100 200 500 1000
+Calibration sample size n (log scale)
+0
+2
+4
+6
+8Break-even |b − 0.90| (pp)
+CQR improves WIS
+CQR degrades WIS
+(a) Split-CQR Break-Even Boundary (τ = 0.90)
+Normal (under / over)
+Laplace (under / over)
+Uniform exact √Dnn = 33
+n = 222
+n = 899
+≤ 1 (1, 3] (3, 6] (6, 12] > 12
+Leave-one-split-out ratio z(−s) 90 = | ̄b(−s) 90 − 0.90|/√Dncal
+−1
+0
+1
+2
+3
+4
+5
+6
+Mean Rel. WIS Gain (% ↑)
+47% win
+(n=15)
+70% win
+(n=10)
+74% win
+(n=62)
+93% win
+(n=135) 100% win
+(n=18)
+Break-even (z = 1)
+(b) Real Tabular CQR (240 Cells, 48 Pairs)
+Figure 3: Break-even analysis of split CQR (τ = 0.90). (a) Exact Uniform threshold √Dn (blue, annotated at
+general-n thresholds n = 33, 222, 899) versus numerical break-even initial coverage errors under symmetric Gaussian
+(coral) and Laplace (indigo) laws across n ∈ [29, 999]; for every n ≥ 99, both non-uniform laws remain within ±12% of√Dn (±3.3% at n = 999). (b) Descriptive leave-one-split-out breakdown across 240 real tabular regression cells (12
+datasets × 4 learners × 5 splits; error bars show ±1.96 SE across cells). The 15 sub-threshold cells (z(−s) 90 ≤ 1, all
+from three QuantileForest pairs) show 46.7% wins and −0.12% mean gain, whereas cells with z(−s) 90 > 1 show 87.1%
+wins and +2.26% mean gain.
+tabular regression (all 240 cells, adding 48-cluster paired 95% bootstrap CIs, 3-level fold-wise AMCE
+across 50%/80%/90%, worst-slab coverage WSC90, and conditional coverage error CondCE90) and
+tabular binary classification on TabArena-v0.1 (21 classifiers including tabular foundation models
+TabPFN v2 and TabICL across 5 post-hoc calibrators; Manokhin and Grønhaug, 2026). Two patterns
+stand out:
+1. Tabular regression Pareto (Panel A): Every conformal wrapper reduces 3-level fold-
+wise AMCE sharply from 9.84 pp down to 2.12–3.34 pp. Out-of-fold score-guided scale
+selection (AS OOF Sort, selecting scale interpolation ρ ∈ [0, 1] inside training folds, and its
+Mondrian counterpart MS OOF Strict) achieves the highest dataset-level win rate (85.4%),
+lowest conditional coverage error (3.13 pp), and tighter geometric Rel-WIS (0.9755, 48-cluster
+95% CI [0.9670, 0.9834]) than fixed additive or multiplicative CQR, whereas unregularized
+DCP degrades geometric Rel-WIS (1.0102, winning 49.6%).
+2. Tabular classification FMs validate Theorem 4 (Panel B): Across all 21 TabArena-v0.1
+classifiers (including TabPFN v2 and TabICL), Venn–Abers conformal calibration ranks first in
+both expected log-loss reduction (−14.17%, 63.2% win rate) and Brier score (−4.14%, 54.2%
+win rate) with the fewest extreme degradations—mirroring its O(N −1/2) finite-sample oracle
+inequality—whereas Platt scaling behaves like a coin toss (49.8% win rate) and unconstrained
+isotonic regression degrades expected log-loss on average. Consistent with Corollary 2, already
+well-calibrated learners (TabICL, CatBoost) still frequently match or edge out split-calibrated
+variants when initial miscalibration lies below the finite-sample estimation floor.
+20
+Table 3: Cross-Modality Tabular Pareto Summary. Panel A reports geometric Rel-WIS (vs. Raw = 1.0000, with
+48-cluster 95% bootstrap CIs), win rate, 3-level fold-wise AMCE (50%/80%/90%), Cov90, worst-slab coverage (WSC90),
+and conditional coverage error (CondCE90) across all 240 real tabular regression cells. Panel B reproduces the TabArena-
+v0.1 binary classification calibration benchmark (21 classifiers including TabPFN v2 and TabICL × 5 calibrators, 5-fold
+stratified CV; Manokhin and Grønhaug, 2026). Bold marks the single best value per column in each panel.
+Panel A: 240-Cell Tabular Regression Pareto (12 Datasets × 4 Learners × 5 Splits)
+Method gRel-WIS 48-Cluster 95% CI Win AMCE3 (pp) Cov90 WSC90 CondCE90 (pp)
+Raw 1.0000 — — 9.84 83.4% 82.1% 9.03
+CPS Fair 0.9674 [0.9374, 1.0001] 60.4% 2.12 89.7% 89.1% 4.12
+CQR Add 0.9785 [0.9708, 0.9856] 84.6% 3.34 91.1% 90.1% 3.44
+CQR r (Scaled) 0.9798 [0.9725, 0.9864] 84.6% 3.16 90.7% 89.6% 3.55
+AS OOF Sort (OOF-ρ) 0.9755 [0.9670, 0.9834] 85.4% 3.13 90.6% 89.4% 3.19
+MS OOF Strict (Mond.-OOF) 0.9760 [0.9671, 0.9836] 83.8% 3.16 90.9% 90.2% 3.13
+DCP 1.0102 [0.9957, 1.0285] 49.6% 3.30 88.5% 87.5% 4.15
+Panel B: TabArena-v0.1 Tabular Classification FM Calibration (21 Classifiers incl. TabPFN v2 & TabICL; Manokhin and Grønhaug, 2026)
+Calibrator Family ∆Log-Loss Win (LL) ∆Brier Win (Br) ROC AUC / Stability Note
+Venn--Abers Conformal −14.17% 63.2% −4.14% 54.2% Preserved; fewest extreme losses
+Beta Calibration Parametric −13.70% 67.1% −3.91% 57.5% +0.062%; strong on TabPFN v2
+Platt Scaling Parametric −9.75% 49.8% — — Coin toss (49.8% LL wins)
+Isotonic Regression Nonparam. Degrades — −3.74% 52.5% Worsens mean log-loss
+5.4 Time-Series Foundation Models Across 407 Post-Cutoff Datasets (Fold-Level
+AMCE)
+To test the outcome-space regime boundary of Section 4 on real non-stationary series, we re-analyze
+the 407-dataset rolling one-step-ahead foundation-model evaluation (postcutoff 407) originally
+introduced in Manokhin (2026). The benchmark spans 7 equally weighted domain pillars (Energy
+& Weather n = 55, Mobility & Traffic n = 59, Macroeconomics n = 30, Retail & Health n = 73,
+Cloud & IoT n = 36, High-Frequency Telemetry n = 60, Multi-Asset Finance n = 94), with causal
+rolling forecasts over ntest ≤ 100 test steps following a causal warmup window of up to 40 steps and
+cross-learning disabled.
+At each step, models emit 11 central prediction intervals at α ∈ {0.02, 0.05, 0.10, 0.20, 0.30,
+0.40, 0.50, 0.60, 0.70, 0.80, 0.90} plus the median (23 quantiles total), scored via the standard Weighted
+Interval Score WIS(y) = 1 K+1/2 ( 1 2|y − ˆm| + ∑K k=1 αk 2 ISαk([lk, uk], y) ) (K = 11). Per-dataset mean
+WIS is normalized by a fixed causal Naive-Diff split-conformal baseline (baseline = 1.000), clipped
+to [0.01, 100.0] (assigning 100.0 to non-finite outputs with zero silent drops), and aggregated as a
+7-pillar geometric mean (Rel-WIS Index). While each per-dataset raw WIS obeys the proper-score
+properties of Section 4, a geometric mean of ratios is a nonlinear operational aggregation rather
+than a strictly proper scoring rule. Table 4 reports all six third-party public foundation models (raw
+and wrapped by causal CQR, ScaledCQR, and ACI CQR with γ = 0.02; Gibbs and Cand`es, 2021),
+nominal (unadjusted) paired pillar-stratified 95% bootstrap CIs (1,000 resamples) and dataset-level
+win rates for CQR and ScaledCQR, fault-free common-subset scores (Ok-Only), and threshold-free
+calibration diagnostics computed directly over the fault-free series (nok = 406 for Chronos-3 Base,
+1 non-finite fault; nok = 407, 0 faults for all other models). Following Landsgesell et al. (2026), we
+replace binary five-point boundary indicators with dataset-level multi-level Absolute Marginal
+Coverage Error (AMCE11, averaging |ˆcd,α − (1 − α)| across all 11 interval levels per dataset
+before averaging over datasets, preventing opposite-sign cancellation across series and eliminating
+IEEE-754 floating-point boundary artifacts at exact 100% coverage), alongside 95%-level AMCE95,
+mean Cov95, and separate exact integer rates for under-coverage (100 h < 90 n, column <90%) and
+ceiling saturation (h = n, column =100%).
+Table 4 and Figure 2(b) deliver an empirical test of Section 4 across all 6 ×3 = 18 model–wrapper
+21
+Table 4: Complete Raw vs. Causal Conformalized Public Foundation Models on postcutoff 407 (407 Datasets, 7
+Equal-Weighted Pillars; predictions and provenance from Manokhin, 2026). Calibration columns (AMCE11 across all
+11 levels, AMCE95, Cov95, exact integer under-coverage 100h < 90n, and exact ceiling rate h = n) are computed over
+all fault-free datasets per model (nok = 406 for Chronos-3 Base, 1 non-finite fault; nok = 407 for all others). Nominal
+paired Wrapper/Raw 95% bootstrap CIs and win rates are omitted (“—”) for ACI CQR, which trades WIS for 95%
+coverage tracking across all 6 models. Bold marks the single best value per column.
+Base Model Wrapper Rel-WIS Ok-Only Paired 95% CI Win AMCE11 AMCE95 Cov95 <90% =100%
+Chronos-3 Base (1f) Raw 0.6225 0.6162 — — 7.35 4.40 99.2% 0.5% 63.3%
++ CQR 0.6025 0.5963 [−4.2%,−2.3%] 72.2% 6.94 3.11 95.1% 6.9% 11.3%
++ ScaledCQR 0.6072 0.6010 [−3.9%,−0.8%] 68.0% 6.76 2.83 95.4% 4.4% 11.6%
++ ACI CQR 0.6288 0.6224 — — 13.05 1.62 95.6% 1.0% 6.9%
+TimesFM-3.0 (0f) Raw 0.6200 0.6200 — — 5.82 3.86 92.5% 20.1% 5.7%
++ CQR 0.6250 0.6250 [+0.3%, +1.5%] 31.9% 4.74 2.25 95.3% 3.4% 6.9%
++ ScaledCQR 0.6433 0.6433 [+2.1%, +5.7%] 27.0% 4.61 2.19 95.6% 2.9% 8.1%
++ ACI CQR 0.6699 0.6699 — — 11.44 1.20 95.5% 0.0% 3.9%
+T0-Gamma (0f) Raw 0.6210 0.6210 — — 5.25 2.82 96.5% 2.2% 11.3%
++ CQR 0.6237 0.6237 [−0.0%, +0.9%] 26.0% 4.28 2.55 94.7% 5.9% 4.4%
++ ScaledCQR 0.6362 0.6362 [+0.8%, +5.1%] 21.6% 4.08 2.38 95.2% 4.4% 5.2%
++ ACI CQR 0.6625 0.6625 — — 11.05 1.31 95.2% 0.7% 3.2%
+TiRex-35M (0f) Raw 0.6422 0.6422 — — 5.57 3.34 93.0% 16.5% 4.9%
++ CQR 0.6463 0.6463 [+0.1%, +1.3%] 31.4% 4.45 2.47 94.8% 5.9% 4.7%
++ ScaledCQR 0.6638 0.6638 [+2.0%, +5.0%] 21.1% 4.20 2.14 95.3% 3.9% 5.4%
++ ACI CQR 0.6956 0.6956 — — 10.96 1.24 95.3% 0.5% 3.2%
+Chronos-2 (0f) Raw 0.7029 0.7029 — — 6.48 2.91 97.0% 1.7% 18.2%
++ CQR 0.6997 0.6997 [−1.0%, +0.1%] 35.9% 4.78 2.95 94.3% 8.8% 3.9%
++ ScaledCQR 0.7159 0.7159 [−0.1%, +5.0%] 29.2% 4.56 2.48 95.0% 4.7% 5.4%
++ ACI CQR 0.7534 0.7534 — — 11.51 1.26 95.2% 1.2% 3.4%
+Chronos-Bolt (0f) Raw 0.8254 0.8254 — — 7.16 3.42 94.3% 12.5% 11.8%
++ CQR 0.8119 0.8119 [−2.7%,−0.6%] 41.5% 4.90 2.67 94.7% 7.6% 6.1%
++ ScaledCQR 0.8203 0.8203 [−2.3%, +1.4%] 39.8% 4.63 2.35 95.2% 5.4% 6.9%
++ ACI CQR 0.8530 0.8530 — — 11.50 1.26 95.3% 0.2% 3.9%
+cells: outcome-space conformalization lowers Rel-WIS in 5 of 18 cells (3 of 6 under CQR, 2 of 6
+under ScaledCQR) and raises Rel-WIS in 13 of 18 cells, demonstrating the empirical boundary
+condition separating score-improving regimes from score-taxed regimes. Replacing binary coverage
+flags with multi-level fold-wise AMCE11 and exact integer tail rates reveals three concrete insights:
+• Multi-level AMCE11 separates score-improving from score-taxed models: The two
+architectures whose Rel-WIS strictly improves with 95% CIs excluding zero under causal
+CQR are precisely the two models with the worst raw multi-level miscalibration: Chronos-3
+Base (Raw AMCE11 = 7.35 pp, AMCE95 = 4.40 pp, 63.3% ceiling hits; CQR lowers Rel-
+WIS by −3.2%, CI [−4.2%,−2.3%], winning 72.2% of datasets) and Chronos-Bolt (Raw
+AMCE11 = 7.16 pp, AMCE95 = 3.42 pp; CQR slashes AMCE11 by −31.6% to 4.90 pp and
+lowers Rel-WIS by −1.6%, CI [−2.7%,−0.6%]). While pooled mean Cov95 (94.3%) made
+Chronos-Bolt appear well-calibrated at a single level, opposite-sign under-coverage (12.5%
+below 90%) and ceiling saturation (11.8% at 100%) plus inner-quantile miscalibration concealed
+its true 7.16 pp grid-wide AMCE (noting that CQR still wins on only 41.5% of individual
+Chronos-Bolt series, reflecting the gap between a per-series single-level theorem and an
+11-level geometric index).
+• Already well-calibrated FMs pay a modest calibration tax: On T0-Gamma (Raw
+AMCE11 = 5.25 pp), TiRex-35M (5.57 pp), and TimesFM-3.0 (5.82 pp), causal CQR improves
+22
+AMCE11 by 1.0–1.1 pp and slashes TimesFM-3.0 severe under-coverage from 20.1% to 3.4%,
+at a modest +0.4% to +0.8% Rel-WIS cost; on Chronos-2 (6.48 pp), CQR straddles zero
+([−1.0%, +0.1%]). ScaledCQR improves AMCE11 further on all six models (down to 4.08 pp
+on T0-Gamma) while paying +2.4% to +3.8% Rel-WIS on the three well-calibrated architectures
+due to noisy local-scale division.
+• Single-step-size ACI CQR exposes a multi-level trade-off: Across all six architectures,
+fixed-γ ACI CQR (γ = 0.02) delivers the tightest 95% calibration (AMCE95 = 1.20–1.62 pp,
+driving under-coverage < 90% down to 0.0%–1.2%), yet inflates 11-level AMCE11 to 10.96–
+13.05 pp because γ = 0.02 is mis-scaled for inner levels (α ∈ [0.40, 0.90]), directly explaining
+why ACI CQR worsens Rel-WIS on all 6 models (+1.0% to +8.3%).
+6 Related Work, Formal Verification, and Limitations
+Standardized-Residual Pooling, Volatility Normalization, and Local Error Distributions.
+Theorem 1 connects directly to recent work disentangling conditional volatility modeling from
+nonparametric innovation estimation. Wang et al. (2026a) (ProbRes) pools standardized residuals
+after learning conditional volatility without relying on conformal rank calibration for CDF recovery;
+Table 1 confirms under both oracle and estimated (ˆµ, ˆσ) that normalization plus nonparametric
+pooling drives the population proper-score improvement while conformal rank adjustment provides
+finite-sample coverage. For covariate-dependent shape shifts beyond location–scale (Regime C),
+Freitas et al. (2026) (NLED) models localized signed error distributions and similarly observes that
+an optional CPS layer improves coverage at a minimal CRPS trade-off, while Landsgesell et al.
+(2026) show empirically that residual-based CPS variants fail on bimodal conditional laws and
+that density-based and distance-based proper scoring rules separate into distinct clusters. Locally
+adaptive time-series intervals are further studied by Cho and Matteson (2026) (VCPI), Halkiewicz
+(2026) (ROCP), and Aviv et al. (2026).
+PIT Recalibration, Isotonic Calibration, and Conformal Predictive Densities. Non-
+conformal monotone recalibration (Kuleshov et al., 2018) and Isotonic Distributional Regression
+(Henzi et al., 2021) implement probability-space and stochastic-order calibration directly; in binary
+classification, Fawcett and Niculescu-Mizil (2007) proved the equivalence of isotonic PAV calibration
+and the ROC convex hull, and Kot lowski et al. (2017) established leave-one-out permutation bounds
+for online isotonic regression underlying Theorem 4. Recent theoretical studies further sharpen the
+distinctions in Section 4.1: Wang et al. (2026b) (CPIT) applies affine location–scale bias correction
+prior to conformal PIT calibration, mirroring Theorem 1; Allen et al. (2025) shows that in-sample
+conformal binning and conformal isotonic distributional regression yield out-of-sample calibration
+bounds complementing Proposition 1; and Tudor et al. (2026) studies Lebesgue predictive density
+recovery from stepwise conformal predictive distributions for log-score evaluation.
+Formal Verification, Reproducibility, and Declarations. To verify the finite combinatorial
+and algebraic cores independently of floating-point arithmetic, our supplementary archive includes a
+standalone Lean 4.35 formal verification suite (lean/ConformalScoresUnified.lean and kernel
+audit log lean/CHECKS UNIFIED.txt) compiled with -DwarningAsError=true, zero sorry, and
+zero custom axioms beyond Lean’s core logic (propext, Classical.choice, Quot.sound). The file
+checks 58 finite theorems in total, of which 53 certify the exact discrete cores of this paper: the finite
+combinatorial ROC AUC telescoping identity and realized adjacent-pair bound (15 theorems), Brier
+23
+bias–variance and Venn–Abers pointwise penalty and oracle bounds (14 theorems), CQR moment,
+threshold, one-SD sample-size, and optimal shrinkage identities plus the n ≥ 4 rank-calibrator CRPS
+threshold (14 theorems), and the exact 1/945 scale-mismatch CRPS and quantile-loss counterexample
+(10 theorems), alongside 5 companion theorems on multi-quantile rearrangement. We emphasize
+explicitly that this formalization certifies the finite combinatorial, discrete-expectation, and exact
+rational-arithmetic layers rather than measure-theoretic continuous integrals or asymptotic limits.
+All simulation and empirical scripts (run matched ablation.py, run score guided bimodal.py,
+run breakeven empirical test.py, verify prop2 boundary.py) are archived at https://gi
+thub.com/valeman/conformalforecasting; per-dataset provenance for postcutoff 407 is
+archived in Manokhin (2026) (doi:10.5281/zenodo.25602340). Competing Interests: The author
+maintains open-source conformal software (conformalforecasting, pyconformal) and authored
+the postcutoff 407 (Manokhin, 2026) and TabArena-v0.1 calibration (Manokhin and Grønhaug,
+2026) studies re-analyzed in Section 5; no first-party forecasting model is evaluated in Table 4 or
+Table 3.
+Limitations. First, Theorem 1 is a population log-score identity for fixed (ˆµ, ˆσ) and finite
+divergences; in finite-sample non-stationary time series, online estimation error and distribution
+shift leave positive excess regret. Second, exact finite-sample distribution-free coverage (including
+Theorem 3, Theorem 4, and Proposition 5) requires exchangeability (or i.i.d. draws for the closed-
+form Beta moments); the causal rolling wrappers in Table 4 operate under non-stationarity without
+static exchangeability. Third, applying the one-SD break-even rule as an automated pre-test requires
+estimating the unknown initial coverage error |b − τ| on an independent validation split (and
+Corollary 2(2) shows that optimal shrinkage λ⋆ trades away exact finite-sample coverage). Fourth,
+our foundation-model synthesis evaluates outcome-space CQR, ScaledCQR, and ACI CQR on time
+series alongside TabArena-v0.1 classification FMs and 240 GBDT/forest regression cells; GPU
+fine-tuned distributional tabular regression foundation models (such as TabPFN-2.5 and TabICL-v2)
+and non-conformal isotonic PIT baselines on the same 407 time series remain active companion
+benchmark work.
+7 Conclusion
+Post-hoc conformal recalibration improves or degrades proper scoring rules depending on the
+interplay between miscalibration reduction and discrimination cost. Its effect is governed exactly
+by the miscalibration–discrimination balance of Theorem 2: expected proper score improves if
+and only if ∆MCB > ∆DSC. Across our theoretical and empirical results, three operational
+laws follow: (1) structural representation dictates ∆DSC—location–scale normalization removes
+heteroscedasticity while ScoreGuidedConformal preserves exact finite-sample split validity and
+prevents single-shape discrimination collapse on bimodal conditional distributions (−22.0% CRPS
+vs. residual CPS); (2) scoring-rule geometry separates log-score from raw-scale CRPS and WIS
+(+1/945 to +30.5% divergence under scale heterogeneity unless scale-stratified); and (3) finite-
+sample estimation cost sets concrete break-even boundaries—initial coverage error must exceed one
+standard deviation √Dn for split CQR, Venn–Abers guarantees an O(N −1/2) finite-sample oracle
+bound across all monotone recalibrators (ranking first across 21 TabArena-v0.1 classifiers), and
+multi-level fold-wise AMCE11 isolates both which foundation models gain proper-score improvements
+(Chronos-3 Base and Chronos-Bolt) and why single-step-size ACI CQR trades multi-level WIS for
+95% tracking. Treating distribution-free validity and proper-score risk as explicit, measurable
+quantities replaces blanket claims with verifiable deployment rules.
+24
+References
+S. Allen, G. Gavrilopoulos, A. Henzi, G.-R. Kleger, and J. F. Ziegel. In-sample calibration yields
+conformal calibration guarantees. arXiv preprint arXiv:2503.03841, 2025.
+A. N. Angelopoulos, E. J. Cand`es, and R. J. Tibshirani. Conformal PID control for time series
+prediction. In Advances in Neural Information Processing Systems (NeurIPS), 2023.
+S. Arnold and J. Ziegel. Isotonic conditional laws. Bernoulli, 31(2):1140–1159, 2025.
+G. Aviv, Y. Shavit, and J. Goldberger. Instance-dependent conformal prediction with temporal
+adaptation for time-series forecasting. arXiv preprint arXiv:2612.15806, 2026.
+R. F. Barber, E. J. Cand`es, A. Ramdas, and R. J. Tibshirani. Conformal prediction beyond
+exchangeability. Annals of Statistics, 51(2):816–845, 2023.
+O. Besbes and O. Mouchtaki. How big should your data really be? Data-driven newsvendor:
+Learning one sample at a time. arXiv preprint arXiv:2107.02742, 2023.
+H. Bostr¨om, U. Johansson, and T. L¨ofstr¨om. Mondrian conformal predictive distributions. In
+Proceedings of COPA, PMLR 152, 2021.
+J. Br¨ocker. Reliability, sufficiency, and the decomposition of proper scores. Quarterly Journal of the
+Royal Meteorological Society, 135(643):1512–1519, 2009.
+J. B. Cho and D. S. Matteson. Volatility-corrected prediction intervals: Locally adaptive uncertainty
+quantification for probabilistic time-series forecasting. arXiv preprint arXiv:2610.31621, 2026.
+T. M. Cover and J. A. Thomas. Elements of Information Theory. Wiley-Interscience, 2nd edition,
+2006.
+T. Dimitriadis, T. Gneiting, and A. I. Jordan. Stable reliability diagrams for probabilistic classifiers.
+Proceedings of the National Academy of Sciences, 118(8):e2016191118, 2021.
+T. Fawcett and A. Niculescu-Mizil. PAV and the ROC convex hull. Machine Learning, 68(1):97–106,
+2007.
+C. A. T. Ferro, D. S. Richardson, and A. P. Weigel. On the effect of ensemble size on the discrete
+and continuous ranked probability scores. Meteorological Applications, 15(1):19–24, 2008.
+B. Freitas, Y. Msaid, and T. A. Almeida. A general framework for post-hoc predictive distributions
+on fixed regression models via local error distributions. arXiv preprint arXiv:2612.02727, 2026.
+I. Gibbs and E. Cand`es. Adaptive conformal inference under distribution shift. In Advances in
+Neural Information Processing Systems (NeurIPS), 2021.
+T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. Journal of
+the American Statistical Association, 102(477):359–378, 2007.
+T. Gneiting and R. Ranjan. Combining predictive distributions. Electronic Journal of Statistics,
+7:1747–1782, 2013.
+S. M. S. Halkiewicz. Rolling-origin conformal prediction under local stationarity and weak dependence.
+arXiv preprint arXiv:2605.08422, 2026.
+25
+A. Henzi, J. F. Ziegel, and T. Gneiting. Isotonic distributional regression. Journal of the Royal
+Statistical Society: Series B, 83(5):963–993, 2021.
+W. Kot lowski, W. M. Koolen, and A. Malek. Random permutation online isotonic regression. In
+Advances in Neural Information Processing Systems (NeurIPS), 30:4181–4190, 2017.
+V. Kuleshov, N. Fenner, and S. Ermon. Accurate uncertainties for deep learning using calibrated
+regression. In Proceedings of the 35th International Conference on Machine Learning (ICML),
+PMLR 80:2796–2804, 2018.
+J. Landsgesell, P. Knoll, and T. Wenzel. Distributional regression with tabular foundation models:
+Evaluating probabilistic predictions via proper scoring rules. arXiv preprint arXiv:2603.08206,
+2026.
+J. Lei, M. G’Sell, A. Rinaldo, R. J. Tibshirani, and L. Wasserman. Distribution-free predictive
+inference for regression. Journal of the American Statistical Association, 113(523):1094–1111,
+2018.
+V. Manokhin. Causal conformal forecasting: Formalizing filtration-admissible uncertainty quan-
+tification, black-box leakage auditing, and empirical evidence across 743 datasets. Zenodo,
+doi:10.5281/zenodo.25602340, 2026.
+V. Manokhin and D. Grønhaug. Classifier calibration at scale: An empirical study of model-agnostic
+post-hoc methods. arXiv preprint arXiv:2601.19944, 2026.
+A. H. Murphy. A new vector partition of the probability score. Journal of Applied Meteorology,
+12(4):595–600, 1973.
+H. Papadopoulos, K. Proedrou, V. Vovk, and A. Gammerman. Inductive confidence machines for
+regression. In ECML, pages 345–356, 2002.
+H. Papadopoulos, A. Gammerman, and V. Vovk. Normalized nonconformity measures for regression
+conformal prediction. In IASTED AIA, pages 64–69, 2008.
+H. Papadopoulos, V. Vovk, and A. Gammerman. Regression conformal prediction with nearest
+neighbours. Journal of Artificial Intelligence Research, 40:815–840, 2011.
+T. Robertson, F. T. Wright, and R. L. Dykstra. Order Restricted Statistical Inference. John Wiley
+& Sons, 1988.
+Y. Romano, E. Patterson, and E. J. Cand`es. Conformalized quantile regression. In Advances in
+Neural Information Processing Systems (NeurIPS), 2019.
+G. Shafer and V. Vovk. A tutorial on conformal prediction. Journal of Machine Learning Research,
+9:371–421, 2008.
+D. A. Tudor, D. Kurowicka, B. Negyesi, and V. Zoller. Retrieving predictive densities from conformal
+predictive distributions. arXiv preprint arXiv:2609.23350, 2026.
+V. Vovk. Conditional validity of inductive conformal predictors. In Proceedings of the Asian
+Conference on Machine Learning (ACML), PMLR 25:475–490, 2012.
+V. Vovk and I. Petej. Venn–Abers predictors. In Proceedings of the 30th Conference on Uncertainty
+in Artificial Intelligence (UAI), pages 829–838, 2014.
+26
+V. Vovk, A. Gammerman, and G. Shafer. Algorithmic Learning in a Random World. Springer,
+2005.
+V. Vovk, J. Shen, V. Manokhin, and M.-g. Xie. Nonparametric predictive distributions based on
+conformal prediction. Machine Learning, 108(3):445–474, 2019.
+V. Vovk, I. Petej, I. Nouretdinov, V. Manokhin, and A. Gammerman. Computationally efficient
+versions of conformal predictive distributions. Neurocomputing, 397:292–308, 2020.
+V. Vovk, I. Petej, P. Toccaceli, A. Gammerman, E. Ahlberg, and L. Carlsson. Conformal calibrators.
+In Proceedings of COPA, PMLR 128:84–99, 2020.
+V. Vovk. Universal predictive systems. Pattern Recognition, 126:108536, 2022.
+T. Wang, Y. Zhang, and B. Wang. ProbRes: Volatility learning for probabilistic time-series
+forecasting. arXiv preprint arXiv:2606.02117, 2026.
+W.-T. Wang, S. Tzeng, Y.-T. Fan, and H.-C. Huang. Calibrated predictive distributions from
+sample-based generators. arXiv preprint arXiv:2609.19035, 2026.
+C. Xu and Y. Xie. Sequential predictive conformal inference for time series. In Proceedings of the
+40th International Conference on Machine Learning (ICML), PMLR 202:38707–38727, 2023.
+27

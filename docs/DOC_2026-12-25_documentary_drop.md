@@ -80,3 +80,19 @@ normalized them (conformal->Vovk) and not where it hasn't (kernel smoothing->Nad
 canon, not mathematical descent.
 Also: fixed precedence bug in hsa-watch.sh state-update line (seen|h['id'] genexp)
 that had blocked state persistence; second run confirms idempotent.
+
+## B-A6: break-even core of Zenodo 25668088 verified (2026-12-28)
+probes/hsa_b/b_a6/ba6_conformal.py (output data/ba6/ba6_results.txt):
+- Theorem 3(2) exact uniform break-even law REPRODUCES: W ~ Beta(k,n+1-k), invariant
+  E[IS] = 103/110 (symbolic + MC), gain(b) = ((b-tau)^2 - Dn)/(2*alpha) matches MC for
+  b in {0,0.09,0.5,0.82,1.0}; worsening [0.09,0.91] = +389/11000 exact.
+- Normalization: worked examples imply IS_alpha = 0.5*(length + (2/alpha)penalty)
+  (half standard IS). Under that reading the paper is internally consistent.
+- Corollary 2(1): sqrt(Dn) = 5.39/4.20/2.99/2.12/0.95pp at n=29..999 (claimed
+  5.4/4.2/3.0/2.1/0.95 OK); minimal n 39/229/899 integer-rank and 33/222/899 general
+  ALL CONFIRMED in exact Fraction arithmetic; thresholds bind exactly (n=32 sqrt=5.013pp
+  vs n=33 4.937pp etc.). PITFALL: float ceil/equality on (n+1)*tau breaks these scans.
+- Corollary 2(2) shrinkage lam*=e^2/(e^2+v) and excess formula verified by MC.
+- Theorem 2(2) PAV identity: algebraic telescoping with PAV-optimality content (standard);
+  not independently re-proved. Not yet checked: Prop 3 (n>=4), Prop 4 (AUC identity),
+  Thm 4 (Venn-Abers oracle ineq).

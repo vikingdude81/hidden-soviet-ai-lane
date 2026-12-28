@@ -1,0 +1,22 @@
+n=9 alpha=0.2 k=8: Dn=4/275 sqrt(Dn)=0.120605
+predicted invariant E[IS_half] = 103/110 (0.936364) | claimed 103/110 = 0.936364
+b=0.00: E[IS_half]=0.93663 gain_sim=+1.56408 gain_pred=+1.56364 E[W]=0.79997 (Beta mean 0.8000)
+b=0.09: E[IS_half]=0.93648 gain_sim=+1.22433 gain_pred=+1.22389 E[W]=0.79997 (Beta mean 0.8000)
+b=0.50: E[IS_half]=0.93647 gain_sim=+0.18854 gain_pred=+0.18864 E[W]=0.80011 (Beta mean 0.8000)
+b=0.82: E[IS_half]=0.93607 gain_sim=-0.03545 gain_pred=-0.03536 E[W]=0.79996 (Beta mean 0.8000)
+b=1.00: E[IS_half]=0.93610 gain_sim=+0.06390 gain_pred=+0.06364 E[W]=0.79993 (Beta mean 0.8000)
+claimed worsening [0.09,0.91] = 389/11000 = 0.035364; predicted = 0.035364
+
+Corollary 2(1) sqrt(Dn), integer-rank sizes:
+  n=29: 5.39pp  (claimed 5.4,4.2,3.0,2.1,0.95)
+  n=49: 4.20pp  (claimed 5.4,4.2,3.0,2.1,0.95)
+  n=99: 2.99pp  (claimed 5.4,4.2,3.0,2.1,0.95)
+  n=199: 2.12pp  (claimed 5.4,4.2,3.0,2.1,0.95)
+  n=999: 0.95pp  (claimed 5.4,4.2,3.0,2.1,0.95)
+  e=0.050: min integer-rank n=39 | min general n=33  (claimed 39/229/899 and 33/222/899)
+  e=0.020: min integer-rank n=229 | min general n=222  (claimed 39/229/899 and 33/222/899)
+  e=0.010: min integer-rank n=899 | min general n=899  (claimed 39/229/899 and 33/222/899)
+
+Corollary 2(2):
+  b=0.7: lam*=0.4074 excess_sim=0.01487 excess_pred=0.01481 < min(e2,v)/(2a)=0.02500
+  b=0.75: lam*=0.1467 excess_sim=0.00533 excess_pred=0.00533 < min(e2,v)/(2a)=0.00625
